@@ -312,7 +312,7 @@ footer{margin-top:28px;font-size:17px;color:var(--gull)}
       </g>
     </svg></div>
     <div class="gk-hva">Skinnsofaen din blir som&nbsp;ny</div>
-    <p class="gk-lov">Mens du er på fjellet og slapper av, vasker og pleier jeg skinnsofaen din. Gled deg til en skinnende sofa når du kommer&nbsp;hjem!</p>
+    <p class="gk-lov">Mens du feirer jul på fjellet og slapper av, vasker og pleier jeg skinnsofaen din hjemme. Gled deg til en skinnende sofa når du kommer&nbsp;hjem!</p>
     <div class="gk-liste-tittel">Dette gjør jeg</div>
     <ol class="gk-liste">
       <li>Støvsuger i alle kriker og kroker</li>
@@ -320,11 +320,11 @@ footer{margin-top:28px;font-size:17px;color:var(--gull)}
       <li>Tørker av og lar sofaen tørke i ro og fred</li>
       <li>Smører inn med beskyttelseskrem</li>
     </ol>
-    <div class="gk-gyldig">Gyldig: neste gang du er på fjellet</div>
+    <div class="gk-gyldig">Skjer nå i julen · klar når du kommer&nbsp;hjem</div>
     <div class="gk-klem">Klem fra Fredrik ♥</div>
   </div>
   <div class="knapper">
-    <a class="knapp" id="sms" href="sms:?body=Hei%20Fredrik!%20Jeg%20drar%20p%C3%A5%20fjellet%20">📱 Si fra når du drar på fjellet</a>
+    <a class="knapp" id="sms" href="sms:?body=Takk%2C%20Fredrik!%20Gleder%20meg%20til%20%C3%A5%20se%20sofaen%20n%C3%A5r%20jeg%20kommer%20hjem%20%E2%99%A5">📱 Send en takk til Fredrik</a>
     <p class="smsinfo">Åpner en melding du kan sende til Fredrik</p>
     <button class="knapp to" id="igjen">🔁 Se det en gang til</button>
     <button class="knapp to" id="lyd2" aria-pressed="true">🔊 Lyden er på</button>
@@ -352,7 +352,7 @@ $('#hilsen').innerHTML = 'God jul, ' + navn + '! 🎄';
 
 /* SMS uten mottaker: iPhone vil ha sms:&body=, Android sms:?body= */
 var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-$('#sms').href = 'sms:' + (IOS ? '&' : '?') + 'body=' + encodeURIComponent('Hei Fredrik! Jeg drar på fjellet ');
+$('#sms').href = 'sms:' + (IOS ? '&' : '?') + 'body=' + encodeURIComponent('Takk, Fredrik! Gleder meg til å se sofaen når jeg kommer hjem ♥');
 
 /* ---------- lyslenke ---------- */
 (function () { var box = $('#lenke'), farger = ['#ffd978', '#ff6b5e', '#ffd978', '#7be08f'], n = 10, h = '';
@@ -507,7 +507,7 @@ async function kjorShow() {
   gull(R.left + R.width / 2, R.top + R.height * .35, 46, 6);
   for (var i = 0; i < 9; i++) (function (n) { setTimeout(function () { if (ok()) { stjerne(R.left + R.width * (.1 + Math.random() * .8), R.top + R.height * (.1 + Math.random() * .7), R.width * (.05 + Math.random() * .06)); if (n % 3 === 1) ting(); } }, n * 170); })(i);
   await til(11400); if (!ok()) return;
-  tekst('Mens du er på fjellet og slapper av&nbsp;…'); $('#sofa').className = 'glad fjell';
+  tekst('Mens du feirer jul på fjellet&nbsp;…'); $('#sofa').className = 'glad fjell';
   await til(14300); if (!ok()) return;
   tekst('…&nbsp;kan du glede deg til en skinnende sofa når du kommer hjem&nbsp;✨'); $('#sofa').className = 'glad';
   stjerne(R.left + R.width * .2, R.top + R.height * .25, R.width * .08); stjerne(R.left + R.width * .8, R.top + R.height * .4, R.width * .07); ting();
