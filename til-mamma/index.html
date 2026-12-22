@@ -86,11 +86,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #sofa .lag{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
 .verktoy{position:absolute;top:0;left:0;width:27%;opacity:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 5px 5px rgba(0,0,0,.35))}
 #sofa .hopp{transition:opacity .7s}
-#sofa.fjell .hopp{opacity:0}
-#fjell{position:absolute;left:3%;right:3%;top:-12%;bottom:-6%;border-radius:18px;overflow:hidden;border:4px solid #d9b45c;opacity:0;transform:scale(.94);
-  transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.3,1);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(241,207,122,.3);pointer-events:none}
-#sofa.fjell #fjell{opacity:1;transform:none}
-#fjell svg{position:absolute;top:0;left:0;width:100%;height:100%}
 .royk{animation:royk 3s ease-in-out infinite}
 .royk.r2{animation-delay:1s}.royk.r3{animation-delay:2s}
 @keyframes royk{0%{transform:translate(0,6px);opacity:0}35%{opacity:.8}100%{transform:translate(10px,-16px);opacity:0}}
@@ -261,39 +256,6 @@ footer{margin-top:28px;font-size:17px;color:var(--gull)}
       <path d="M18 24Q32 16 44 22M24 38Q40 32 60 40M40 12Q46 26 40 50" fill="none" stroke="#a9c5d8" stroke-width="2" stroke-linecap="round"/>
       <path d="M14 30Q16 44 28 47" fill="none" stroke="#e0a6ad" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
     </svg></div>
-    <div id="fjell"><svg viewBox="0 0 320 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="g-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b3d"/><stop offset=".6" stop-color="#27467c"/><stop offset="1" stop-color="#6f8fbf"/></linearGradient>
-        <linearGradient id="g-fjell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f93b8"/><stop offset="1" stop-color="#4a5f8a"/></linearGradient>
-        <linearGradient id="g-sno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfdcf0"/></linearGradient>
-      </defs>
-      <rect width="320" height="250" fill="url(#g-himmel)"/>
-      <circle cx="262" cy="46" r="34" fill="#fff6d0" opacity=".12"/><circle cx="262" cy="46" r="19" fill="#fff6d0"/>
-      <g fill="#fff">
-        <circle cx="28" cy="26" r="1.5"/><circle cx="62" cy="54" r="1.1"/><circle cx="120" cy="34" r="1.3"/><circle cx="196" cy="58" r="1.1"/><circle cx="222" cy="22" r="1.4"/><circle cx="300" cy="90" r="1.1"/><circle cx="92" cy="80" r="1"/><circle cx="18" cy="84" r="1.2"/>
-        <path class="glimt" transform="translate(52 24) scale(.6)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
-        <path class="glimt g2" transform="translate(166 26) scale(.75)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
-        <path class="glimt g3" transform="translate(296 34) scale(.5)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
-      </g>
-      <path d="M-10 190L60 96L96 140L150 62L214 150L250 112L330 190Z" fill="url(#g-fjell)"/>
-      <path d="M150 62L178 101L164 96L152 108L140 94L126 100Z" fill="#fff"/>
-      <path d="M60 96L78 118L66 114L58 122L48 112Z" fill="#fff"/>
-      <path d="M250 112L270 132L256 128L248 136L236 127Z" fill="#fff"/>
-      <path d="M-10 250V176Q60 150 130 172Q210 196 330 160V250Z" fill="url(#g-sno)"/>
-      <path d="M-10 250V206Q90 186 190 208Q270 224 330 204V250Z" fill="#fff"/>
-      <g fill="#1f4d3a"><path d="M40 196L52 164L64 196Z"/><path d="M43 180L52 152L61 180Z"/><path d="M252 190L266 152L280 190Z"/><path d="M256 172L266 140L276 172Z"/><path d="M286 196L296 168L306 196Z"/></g>
-      <g fill="#fff"><path d="M48 166L52 152L56 166Z"/><path d="M261 156L266 140L271 156Z"/></g>
-      <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
-        <path class="royk" d="M176 152q-6-7 0-13q5-6 0-12"/><path class="royk r2" d="M176 152q-6-7 0-13q5-6 0-12"/><path class="royk r3" d="M176 152q-6-7 0-13q5-6 0-12"/>
-      </g>
-      <rect x="170" y="154" width="11" height="18" fill="#5a3a26"/>
-      <rect x="126" y="176" width="66" height="34" fill="#7a4a2a" stroke="#4a2a16" stroke-width="2"/>
-      <path d="M126 187H192M126 198H192" stroke="#4a2a16" stroke-opacity=".5" stroke-width="1.5"/>
-      <path d="M118 178L159 150L200 178Z" fill="#fff" stroke="#b9c9e2" stroke-width="2" stroke-linejoin="round"/>
-      <rect x="136" y="184" width="16" height="14" rx="1.5" fill="#ffd978" stroke="#4a2a16" stroke-width="2"/><path d="M144 184V198M136 191H152" stroke="#4a2a16" stroke-width="1.5"/>
-      <rect x="166" y="186" width="13" height="24" rx="1.5" fill="#8c141d" stroke="#4a2a16" stroke-width="2"/>
-      <ellipse cx="144" cy="210" rx="20" ry="5" fill="#ffd978" opacity=".35"/>
-    </svg></div>
   </div>
 </section>
 
@@ -311,21 +273,11 @@ footer{margin-top:28px;font-size:17px;color:var(--gull)}
         <path transform="translate(306 80) scale(.7)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
       </g>
     </svg></div>
-    <div class="gk-hva">Skinnsofaen din blir som&nbsp;ny</div>
-    <p class="gk-lov">Mens du feirer jul på fjellet og slapper av, vasker og pleier jeg skinnsofaen din hjemme. Gled deg til en skinnende sofa når du kommer&nbsp;hjem!</p>
-    <div class="gk-liste-tittel">Dette gjør jeg</div>
-    <ol class="gk-liste">
-      <li>Støvsuger i alle kriker og kroker</li>
-      <li>Renser skinnet skånsomt</li>
-      <li>Tørker av og lar sofaen tørke i ro og fred</li>
-      <li>Smører inn med beskyttelseskrem</li>
-    </ol>
-    <div class="gk-gyldig">Skjer nå i julen · klar når du kommer&nbsp;hjem</div>
+    <div class="gk-hva">En skinnende ren sofa&nbsp;✨</div>
+    <p class="gk-lov">Julegaven din: Jeg vasker og pleier skinnsofaen din, så den blir som&nbsp;ny!</p>
     <div class="gk-klem">Klem fra Fredrik ♥</div>
   </div>
   <div class="knapper">
-    <a class="knapp" id="sms" href="sms:?body=Takk%2C%20Fredrik!%20Gleder%20meg%20til%20%C3%A5%20se%20sofaen%20n%C3%A5r%20jeg%20kommer%20hjem%20%E2%99%A5">📱 Send en takk til Fredrik</a>
-    <p class="smsinfo">Åpner en melding du kan sende til Fredrik</p>
     <button class="knapp to" id="igjen">🔁 Se det en gang til</button>
     <button class="knapp to" id="lyd2" aria-pressed="true">🔊 Lyden er på</button>
   </div>
@@ -349,10 +301,6 @@ var TEGN = !STILLE && !MINDRE;
 if (STILLE) { var st = document.createElement('style'); st.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}#fx{display:none}'; document.head.appendChild(st); }
 $('#til').innerHTML = 'Til ' + navn + ' 🎄';
 $('#hilsen').innerHTML = 'God jul, ' + navn + '! 🎄';
-
-/* SMS uten mottaker: iPhone vil ha sms:&body=, Android sms:?body= */
-var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-$('#sms').href = 'sms:' + (IOS ? '&' : '?') + 'body=' + encodeURIComponent('Takk, Fredrik! Gleder meg til å se sofaen når jeg kommer hjem ♥');
 
 /* ---------- lyslenke ---------- */
 (function () { var box = $('#lenke'), farger = ['#ffd978', '#ff6b5e', '#ffd978', '#7be08f'], n = 10, h = '';
@@ -507,9 +455,10 @@ async function kjorShow() {
   gull(R.left + R.width / 2, R.top + R.height * .35, 46, 6);
   for (var i = 0; i < 9; i++) (function (n) { setTimeout(function () { if (ok()) { stjerne(R.left + R.width * (.1 + Math.random() * .8), R.top + R.height * (.1 + Math.random() * .7), R.width * (.05 + Math.random() * .06)); if (n % 3 === 1) ting(); } }, n * 170); })(i);
   await til(11400); if (!ok()) return;
-  tekst('Mens du feirer jul på fjellet&nbsp;…'); $('#sofa').className = 'glad fjell';
+  tekst('God jul, ' + navn + '!&nbsp;🎄', 'stor');
+  gull(W * .5, H * .3, 50, 6); ting();
   await til(14300); if (!ok()) return;
-  tekst('…&nbsp;kan du glede deg til en skinnende sofa når du kommer hjem&nbsp;✨'); $('#sofa').className = 'glad';
+  tekst('Julegaven din: en skinnende ren sofa&nbsp;✨');
   stjerne(R.left + R.width * .2, R.top + R.height * .25, R.width * .08); stjerne(R.left + R.width * .8, R.top + R.height * .4, R.width * .07); ting();
   await til(17400); if (!ok()) return;
   visKort();
