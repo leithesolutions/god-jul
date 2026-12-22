@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f2a22">
+<title>🎁 Du har fått en gave!</title>
+<meta property="og:title" content="🎁 Du har fått en gave!">
+<meta property="og:description" content="Trykk for å åpne pakken 🎄">
+<style>
+:root{--gull:#f1cf7a;--gull2:#c9982f;--krem:#fff6e0;--gronn:#0f2a22;--rod:#b3202a;--brun:#3a2a18}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#07140f;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;color:var(--krem);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+/* ---------- bakgrunn, lyslenke, lerret ---------- */
+#bak{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 75% at 50% 0%,#24543f 0%,#0f2a22 52%,#07140f 100%)}
+#lenke{position:absolute;top:0;left:0;right:0;height:60px;z-index:3;pointer-events:none}
+#lenke svg{position:absolute;top:0;left:0;width:100%;height:50px}
+.paere{position:absolute;width:12px;height:15px;margin-left:-6px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:blunk 2.8s ease-in-out infinite}
+@keyframes blunk{50%{opacity:.35}}
+#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#fx.bak{z-index:1}
+#lyd{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:8;width:52px;height:52px;border-radius:50%;
+  background:rgba(7,20,15,.6);border:2px solid rgba(241,207,122,.6);font-size:24px;display:none}
+#hopp{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;
+  padding:10px 22px;border-radius:999px;background:rgba(7,20,15,.55);border:1px solid rgba(241,207,122,.5);font-size:16px;color:var(--krem);display:none}
+
+.scene{display:none;position:relative;z-index:2}
+.scene.on{display:flex}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;top:0;left:0;right:0;bottom:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:60px 20px 24px;cursor:pointer}
+.til{font-size:clamp(22px,6.4vw,28px);font-weight:700;color:var(--gull);letter-spacing:.02em}
+.gave{position:relative;width:min(52vw,210px,30vh);height:min(52vw,210px,30vh);margin:5vh auto 4vh;animation:vrikk 3s infinite}
+.gave::before{content:"";position:absolute;left:-30%;right:-30%;top:-30%;bottom:-30%;border-radius:50%;
+  background:radial-gradient(circle,rgba(241,207,122,.38) 0%,rgba(241,207,122,0) 65%)}
+.boks{position:absolute;left:8%;right:8%;bottom:0;height:68%;border-radius:10px;
+  background:linear-gradient(90deg,transparent 42%,#e2b84f 42%,#f8e39c 50%,#e2b84f 58%,transparent 58%),linear-gradient(135deg,#c8303a,#8c141d);
+  box-shadow:0 20px 44px rgba(0,0,0,.5),inset 0 -12px 0 rgba(0,0,0,.16)}
+.lokk{position:absolute;left:0;right:0;top:14%;height:21%;border-radius:9px;z-index:2;
+  background:linear-gradient(90deg,transparent 42%,#e9c257 42%,#fbe9a8 50%,#e9c257 58%,transparent 58%),linear-gradient(135deg,#d93a44,#a01822);
+  box-shadow:0 7px 0 rgba(0,0,0,.2)}
+.sloyfe{position:absolute;left:50%;bottom:78%;width:62%;margin-left:-31%}
+.sloyfe svg{display:block;width:100%;height:auto}
+@keyframes vrikk{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-5deg)}78%{transform:rotate(5deg)}82%{transform:rotate(-3deg)}86%{transform:rotate(2deg)}90%{transform:rotate(0)}}
+.gave.rist{animation:rist .6s ease-in-out}
+@keyframes rist{0%,100%{transform:none}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.gave.apen{animation:none}
+.gave.apen .lokk{animation:lokk .9s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes lokk{to{transform:translateY(-60vh) rotate(-28deg);opacity:0}}
+.gave.apen .boks{animation:boks .7s .1s ease-in forwards}
+@keyframes boks{to{transform:scale(1.4);opacity:0}}
+#intro h1{font-size:clamp(30px,8.8vw,44px);font-weight:700;line-height:1.12}
+#intro p{margin-top:10px;font-size:clamp(17px,4.8vw,20px);color:#d9e6dc}
+.trykk{position:relative;display:inline-block;margin-top:3.5vh;padding:17px 34px;border-radius:999px;font-weight:800;font-size:clamp(20px,5.8vw,24px);color:var(--brun);
+  background:linear-gradient(180deg,#fbe9a8,#e2b84f);box-shadow:0 6px 0 #9a7220,0 12px 26px rgba(0,0,0,.4)}
+.trykk::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:999px;border:3px solid var(--gull);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.25,1.55);opacity:0}}
+.fra{margin-top:3.5vh;font-size:clamp(18px,5vw,21px);color:var(--gull)}
+
+/* ---------- showet ---------- */
+#show{position:fixed;top:0;left:0;right:0;bottom:0;flex-direction:column;align-items:center;justify-content:center;padding:56px 0 64px;overflow:hidden}
+#tekst{position:relative;width:100%;height:27vh;min-height:120px;max-height:210px;flex:0 0 auto}
+.linje{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px;
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.22;font-size:clamp(26px,7.4vw,36px);color:var(--krem);
+  text-shadow:0 3px 14px rgba(0,0,0,.55);animation:inn .7s ease-out both}
+.linje.stor{font-size:clamp(38px,11.5vw,56px);color:var(--gull)}
+.linje.ut{animation:ut .35s ease-in forwards}
+@keyframes inn{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ut{from{opacity:1}to{transform:translateY(-14px);opacity:0}}
+#sofa{position:relative;width:min(90vw,430px,56vh);flex:0 0 auto;margin-top:2vh;margin-bottom:9vh;animation:sofainn 1s cubic-bezier(.2,.9,.3,1) both}
+@keyframes sofainn{from{transform:translateY(40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+#sofa.glad .hopp{animation:glad 1s ease-in-out}
+@keyframes glad{0%,100%{transform:none}30%{transform:translateY(-12px) rotate(-1.2deg)}60%{transform:translateY(0) rotate(1deg)}80%{transform:translateY(-4px)}}
+#glod{position:absolute;left:-12%;right:-12%;top:-28%;bottom:-18%;border-radius:50%;opacity:.25;transition:opacity 1.2s;
+  background:radial-gradient(closest-side,rgba(255,220,130,.55),rgba(255,220,130,0))}
+#sofa.glad #glod{opacity:1}
+#sofa svg{display:block;width:100%;height:auto;overflow:visible}
+#sofa .lag{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.verktoy{position:absolute;top:0;left:0;width:27%;opacity:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 5px 5px rgba(0,0,0,.35))}
+#sofa .hopp{transition:opacity .7s}
+#sofa.fjell .hopp{opacity:0}
+#fjell{position:absolute;left:3%;right:3%;top:-12%;bottom:-6%;border-radius:18px;overflow:hidden;border:4px solid #d9b45c;opacity:0;transform:scale(.94);
+  transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.3,1);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(241,207,122,.3);pointer-events:none}
+#sofa.fjell #fjell{opacity:1;transform:none}
+#fjell svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.royk{animation:royk 3s ease-in-out infinite}
+.royk.r2{animation-delay:1s}.royk.r3{animation-delay:2s}
+@keyframes royk{0%{transform:translate(0,6px);opacity:0}35%{opacity:.8}100%{transform:translate(10px,-16px);opacity:0}}
+.glimt{animation:blunk 2.4s ease-in-out infinite}
+.glimt.g2{animation-delay:.8s}.glimt.g3{animation-delay:1.6s}
+
+/* ---------- gavekortet ---------- */
+#kort{flex-direction:column;align-items:center;min-height:100vh;min-height:100svh;text-align:center;
+  padding:calc(70px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom))}
+#kort h2{font-size:clamp(28px,8vw,38px);font-weight:700;color:var(--krem);line-height:1.15;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.gavekort{position:relative;width:min(100%,400px);margin-top:22px;padding:26px 18px 24px;border-radius:20px;overflow:hidden;color:var(--brun);
+  border:6px solid transparent;
+  background:linear-gradient(170deg,#fffcf3,#f6e9cd) padding-box,linear-gradient(135deg,#a87420,#f7e39a 22%,#c9982f 45%,#fff3b8 62%,#b8862b 80%,#f3dc8c) border-box;
+  box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 40px rgba(241,207,122,.25)}
+#kort.on .gavekort{animation:kortinn 1s cubic-bezier(.2,.9,.3,1) both}
+@keyframes kortinn{from{transform:translateY(50px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.gavekort::before{content:"";position:absolute;top:7px;left:7px;right:7px;bottom:7px;border:1.5px solid #d4b062;border-radius:11px;pointer-events:none}
+.gavekort::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,250,220,.75) 50%,rgba(255,255,255,0));transform:translateX(-140%) skewX(-16deg);animation:skimmer 5s ease-in-out 1.2s infinite}
+@keyframes skimmer{0%{transform:translateX(-140%) skewX(-16deg)}45%,100%{transform:translateX(340%) skewX(-16deg)}}
+.gk-tittel{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(30px,9.4vw,42px);letter-spacing:.18em;padding-left:.18em;line-height:1.1;
+  color:#a87420;background:linear-gradient(100deg,#8a5a12,#d9a93a 28%,#f3d77a 46%,#b47d1e 62%,#8a5a12);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gk-pynt{display:flex;align-items:center;justify-content:center;margin:8px auto 4px;color:#c9982f;font-size:16px}
+.gk-pynt::before,.gk-pynt::after{content:"";height:1.5px;width:22%;margin:0 10px;background:linear-gradient(90deg,transparent,#c9982f)}
+.gk-pynt::after{background:linear-gradient(90deg,#c9982f,transparent)}
+.gk-sofa{width:54%;margin:6px auto 2px}
+.gk-sofa svg{display:block;width:100%;height:auto}
+.gk-hva{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(23px,6.6vw,28px);line-height:1.2;margin-top:6px}
+.gk-lov{margin-top:10px;font-size:clamp(18px,5.1vw,21px);line-height:1.4}
+.gk-liste{list-style:none;counter-reset:n;margin:10px auto 0;padding:0 12px 6px;text-align:left}
+.gk-liste-tittel{font-weight:800;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:#8a5a12;margin-top:16px;padding-top:14px;border-top:1.5px solid #dcc48a;text-align:center}
+.gk-liste li{counter-increment:n;position:relative;padding:5px 0 9px 44px;font-size:clamp(18px,5vw,20px);line-height:1.3}
+.gk-liste li::before{content:counter(n);position:absolute;left:0;top:2px;width:31px;height:31px;border-radius:50%;text-align:center;line-height:31px;font-weight:800;font-size:17px;
+  color:#fffaf0;background:linear-gradient(135deg,#d9a93a,#a87420)}
+.gk-gyldig{display:inline-block;margin-top:12px;padding:9px 18px;border-radius:999px;border:2px dashed #c9982f;font-weight:700;font-size:clamp(17px,4.8vw,19px);background:rgba(255,255,255,.5)}
+.gk-klem{margin-top:16px;font-family:"Snell Roundhand","Segoe Script","Dancing Script","Brush Script MT",cursive;font-size:clamp(28px,8vw,34px);font-weight:700;color:#8c141d;line-height:1.2}
+.knapper{width:min(100%,400px);margin-top:26px}
+.knapp{display:block;width:100%;margin-top:14px;padding:19px 16px;border-radius:18px;font-weight:800;font-size:clamp(19px,5.4vw,22px);line-height:1.2;text-decoration:none;text-align:center;
+  color:var(--brun);background:linear-gradient(180deg,#fbe9a8,#e2b84f);box-shadow:0 6px 0 #9a7220}
+.knapp:active{transform:translateY(3px);box-shadow:0 3px 0 #9a7220}
+.knapp.to{color:var(--krem);background:rgba(255,246,224,.1);border:2px solid rgba(241,207,122,.55);box-shadow:none;padding:16px}
+.smsinfo{margin-top:10px;font-size:16px;color:#cfe0d4;line-height:1.35}
+footer{margin-top:28px;font-size:17px;color:var(--gull)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="g-rygg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf803a"/><stop offset="1" stop-color="#9a5021"/></linearGradient>
+    <linearGradient id="g-sete" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98d45"/><stop offset="1" stop-color="#a65825"/></linearGradient>
+    <linearGradient id="g-bunn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a85a26"/><stop offset="1" stop-color="#7a3d17"/></linearGradient>
+    <linearGradient id="g-arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cd7d38"/><stop offset="1" stop-color="#8c481d"/></linearGradient>
+    <linearGradient id="g-glans" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="sofaklipp">
+      <path d="M52 132V62Q52 30 84 30H236Q268 30 268 62V132Z"/>
+      <rect x="66" y="112" width="188" height="42" rx="12"/>
+      <rect x="40" y="146" width="240" height="34" rx="10"/>
+      <path d="M22 180V104Q22 78 47 78Q72 78 72 104V180Z"/>
+      <path d="M248 180V104Q248 78 273 78Q298 78 298 104V180Z"/>
+    </clipPath>
+  </defs>
+  <symbol id="sofaform" viewBox="0 0 320 210">
+    <rect x="46" y="174" width="15" height="24" rx="3" fill="#3b2314"/>
+    <rect x="259" y="174" width="15" height="24" rx="3" fill="#3b2314"/>
+    <path d="M52 132V62Q52 30 84 30H236Q268 30 268 62V132Z" fill="url(#g-rygg)" stroke="#5e2d10" stroke-width="2.5"/>
+    <path d="M92 58L109 84L126 58L143 84L160 58L177 84L194 58L211 84L228 58M109 84L126 110L143 84L160 110L177 84L194 110L211 84" fill="none" stroke="#5e2d10" stroke-opacity=".4" stroke-width="1.5"/>
+    <g fill="#6b3413">
+      <circle cx="92" cy="58" r="3.4"/><circle cx="126" cy="58" r="3.4"/><circle cx="160" cy="58" r="3.4"/><circle cx="194" cy="58" r="3.4"/><circle cx="228" cy="58" r="3.4"/>
+      <circle cx="109" cy="84" r="3.4"/><circle cx="143" cy="84" r="3.4"/><circle cx="177" cy="84" r="3.4"/><circle cx="211" cy="84" r="3.4"/>
+    </g>
+    <rect x="40" y="146" width="240" height="34" rx="10" fill="url(#g-bunn)" stroke="#5e2d10" stroke-width="2.5"/>
+    <rect x="66" y="112" width="96" height="42" rx="12" fill="url(#g-sete)" stroke="#5e2d10" stroke-width="2.5"/>
+    <rect x="158" y="112" width="96" height="42" rx="12" fill="url(#g-sete)" stroke="#5e2d10" stroke-width="2.5"/>
+    <path d="M78 146H150M170 146H242" stroke="#5e2d10" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M22 180V104Q22 78 47 78Q72 78 72 104V180Z" fill="url(#g-arm)" stroke="#5e2d10" stroke-width="2.5"/>
+    <path d="M248 180V104Q248 78 273 78Q298 78 298 104V180Z" fill="url(#g-arm)" stroke="#5e2d10" stroke-width="2.5"/>
+    <circle cx="47" cy="104" r="17" fill="#d48743" stroke="#5e2d10" stroke-width="2"/><circle cx="47" cy="104" r="3.4" fill="#6b3413"/>
+    <circle cx="273" cy="104" r="17" fill="#d48743" stroke="#5e2d10" stroke-width="2"/><circle cx="273" cy="104" r="3.4" fill="#6b3413"/>
+  </symbol>
+</svg>
+
+<div id="bak"></div>
+<div id="lenke" aria-hidden="true"><svg viewBox="0 0 360 50" preserveAspectRatio="none"><path d="M0 6Q90 44 180 14Q270 44 360 6" fill="none" stroke="#06100c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+
+<section id="intro" class="scene on" role="button" tabindex="0" aria-label="Trykk for å åpne gaven">
+  <div class="til serif" id="til">Til mamma 🎄</div>
+  <div class="gave" id="gave">
+    <div class="lokk"><div class="sloyfe"><svg viewBox="0 0 120 60" aria-hidden="true">
+      <path d="M60 46C40 10 8 2 6 24C4 46 38 50 60 46Z" fill="#f1cf7a" stroke="#a87420" stroke-width="3"/>
+      <path d="M60 46C80 10 112 2 114 24C116 46 82 50 60 46Z" fill="#f1cf7a" stroke="#a87420" stroke-width="3"/>
+      <path d="M60 44C46 30 26 22 18 26M60 44C74 30 94 22 102 26" fill="none" stroke="#a87420" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="60" cy="46" rx="11" ry="10" fill="#fbe9a8" stroke="#a87420" stroke-width="3"/>
+    </svg></div></div>
+    <div class="boks"></div>
+  </div>
+  <h1 class="serif">Du har fått en gave!</h1>
+  <p>Skru gjerne på lyden 🔊</p>
+  <div><span class="trykk">Trykk for å åpne</span></div>
+  <div class="fra serif">Fra Fredrik ♥</div>
+</section>
+
+<section id="show" class="scene" aria-live="polite">
+  <div id="tekst"></div>
+  <div id="sofa">
+    <div id="glod"></div>
+    <div class="hopp">
+      <svg viewBox="0 0 320 210" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <ellipse cx="160" cy="197" rx="176" ry="17" fill="#7c1820" stroke="#c9982f" stroke-width="2"/>
+        <ellipse cx="160" cy="197" rx="150" ry="11" fill="none" stroke="#c9982f" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="5 6"/>
+        <ellipse cx="160" cy="196" rx="134" ry="7" fill="#000" opacity=".28"/>
+        <use href="#sofaform" xlink:href="#sofaform"/>
+      </svg>
+      <svg class="lag" viewBox="0 0 320 210" aria-hidden="true">
+        <g id="slitt">
+          <g fill="#77736c" opacity=".55">
+            <path d="M52 132V62Q52 30 84 30H236Q268 30 268 62V132Z"/>
+            <rect x="40" y="146" width="240" height="34" rx="10"/>
+            <rect x="66" y="112" width="96" height="42" rx="12"/><rect x="158" y="112" width="96" height="42" rx="12"/>
+            <path d="M22 180V104Q22 78 47 78Q72 78 72 104V180Z"/><path d="M248 180V104Q248 78 273 78Q298 78 298 104V180Z"/>
+          </g>
+          <g fill="#3a2716" opacity=".3">
+            <ellipse cx="128" cy="133" rx="17" ry="6"/><ellipse cx="214" cy="127" rx="13" ry="5"/><ellipse cx="172" cy="72" rx="15" ry="9"/><ellipse cx="46" cy="140" rx="9" ry="14"/><ellipse cx="274" cy="150" rx="8" ry="12"/>
+          </g>
+          <path d="M98 44l13 9M203 44l9 11m5-10l7 9M88 124l20 6M190 138l26-5M34 120l9 14M262 126l12-9M120 98l10 5M236 70l8 12" fill="none" stroke="#efe3cf" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/>
+          <g fill="#f3ead8" opacity=".75">
+            <circle cx="80" cy="46" r="1.6"/><circle cx="150" cy="40" r="1.4"/><circle cx="240" cy="52" r="1.7"/><circle cx="100" cy="118" r="1.5"/><circle cx="140" cy="122" r="1.2"/><circle cx="226" cy="120" r="1.6"/>
+            <circle cx="186" cy="119" r="1.3"/><circle cx="60" cy="160" r="1.5"/><circle cx="200" cy="162" r="1.4"/><circle cx="120" cy="165" r="1.3"/><circle cx="262" cy="98" r="1.4"/><circle cx="38" cy="96" r="1.5"/>
+          </g>
+        </g>
+        <g id="skum" fill="#fff" opacity="0">
+          <circle cx="90" cy="60" r="8"/><circle cx="100" cy="54" r="5.5"/><circle cx="82" cy="52" r="4.5"/>
+          <circle cx="176" cy="66" r="9"/><circle cx="188" cy="72" r="6"/><circle cx="166" cy="74" r="5"/>
+          <circle cx="236" cy="96" r="7"/><circle cx="228" cy="90" r="4.5"/>
+          <circle cx="112" cy="128" r="8"/><circle cx="124" cy="134" r="5.5"/><circle cx="102" cy="136" r="4.5"/>
+          <circle cx="204" cy="134" r="8.5"/><circle cx="216" cy="128" r="5"/>
+          <circle cx="44" cy="124" r="7"/><circle cx="52" cy="132" r="4.5"/><circle cx="274" cy="128" r="7"/><circle cx="266" cy="136" r="4.5"/>
+          <circle cx="150" cy="164" r="6"/><circle cx="160" cy="168" r="4"/>
+        </g>
+        <g id="blank" opacity="0">
+          <g fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".6">
+            <path d="M86 40Q160 34 234 40" stroke-width="3.5"/>
+            <path d="M80 121Q112 116 148 121M172 121Q204 116 240 121" stroke-width="4"/>
+            <path d="M36 97Q47 87 58 97M262 97Q273 87 284 97" stroke-width="3.5"/>
+            <path d="M58 155H262" stroke-width="2.5" stroke-opacity=".3"/>
+            <path d="M30 120V160M290 120V160" stroke-width="2.5" stroke-opacity=".3"/>
+          </g>
+          <g fill="#fff8dc">
+            <path transform="translate(248 46)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
+            <path transform="translate(76 118) scale(.7)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
+            <path transform="translate(196 104) scale(.55)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
+          </g>
+        </g>
+        <g clip-path="url(#sofaklipp)"><rect id="glans" x="-30" y="0" width="60" height="210" fill="url(#g-glans)" transform="translate(-200 0)"/></g>
+      </svg>
+    </div>
+    <div class="verktoy" id="svamp"><svg viewBox="0 0 80 60" aria-hidden="true">
+      <rect x="5" y="8" width="70" height="40" rx="10" fill="#ffd65a" stroke="#b98a1a" stroke-width="2.5"/>
+      <path d="M15 8H65Q75 8 75 18V21H5V18Q5 8 15 8Z" fill="#5fae6b" stroke="#3b7d47" stroke-width="2.5"/>
+      <g fill="#e3b234"><circle cx="20" cy="31" r="3"/><circle cx="34" cy="37" r="2.4"/><circle cx="47" cy="30" r="3.2"/><circle cx="61" cy="36" r="2.6"/><circle cx="30" cy="27" r="1.6"/><circle cx="56" cy="27" r="1.6"/></g>
+      <g fill="#fff" stroke="#cfe3ee" stroke-width="1"><circle cx="16" cy="49" r="7"/><circle cx="29" cy="52" r="5.5"/><circle cx="44" cy="50" r="8"/><circle cx="58" cy="53" r="5.5"/><circle cx="68" cy="48" r="5"/></g>
+    </svg></div>
+    <div class="verktoy" id="klut"><svg viewBox="0 0 80 60" aria-hidden="true">
+      <path d="M8 20Q20 3 40 10Q60 1 72 16Q80 34 68 50Q48 59 30 52Q10 57 5 40Q3 28 8 20Z" fill="#f6fafc" stroke="#8fb0c6" stroke-width="2.5"/>
+      <path d="M18 24Q32 16 44 22M24 38Q40 32 60 40M40 12Q46 26 40 50" fill="none" stroke="#a9c5d8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M14 30Q16 44 28 47" fill="none" stroke="#e0a6ad" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+    </svg></div>
+    <div id="fjell"><svg viewBox="0 0 320 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b3d"/><stop offset=".6" stop-color="#27467c"/><stop offset="1" stop-color="#6f8fbf"/></linearGradient>
+        <linearGradient id="g-fjell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f93b8"/><stop offset="1" stop-color="#4a5f8a"/></linearGradient>
+        <linearGradient id="g-sno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfdcf0"/></linearGradient>
+      </defs>
+      <rect width="320" height="250" fill="url(#g-himmel)"/>
+      <circle cx="262" cy="46" r="34" fill="#fff6d0" opacity=".12"/><circle cx="262" cy="46" r="19" fill="#fff6d0"/>
+      <g fill="#fff">
+        <circle cx="28" cy="26" r="1.5"/><circle cx="62" cy="54" r="1.1"/><circle cx="120" cy="34" r="1.3"/><circle cx="196" cy="58" r="1.1"/><circle cx="222" cy="22" r="1.4"/><circle cx="300" cy="90" r="1.1"/><circle cx="92" cy="80" r="1"/><circle cx="18" cy="84" r="1.2"/>
+        <path class="glimt" transform="translate(52 24) scale(.6)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
+        <path class="glimt g2" transform="translate(166 26) scale(.75)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
+        <path class="glimt g3" transform="translate(296 34) scale(.5)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
+      </g>
+      <path d="M-10 190L60 96L96 140L150 62L214 150L250 112L330 190Z" fill="url(#g-fjell)"/>
+      <path d="M150 62L178 101L164 96L152 108L140 94L126 100Z" fill="#fff"/>
+      <path d="M60 96L78 118L66 114L58 122L48 112Z" fill="#fff"/>
+      <path d="M250 112L270 132L256 128L248 136L236 127Z" fill="#fff"/>
+      <path d="M-10 250V176Q60 150 130 172Q210 196 330 160V250Z" fill="url(#g-sno)"/>
+      <path d="M-10 250V206Q90 186 190 208Q270 224 330 204V250Z" fill="#fff"/>
+      <g fill="#1f4d3a"><path d="M40 196L52 164L64 196Z"/><path d="M43 180L52 152L61 180Z"/><path d="M252 190L266 152L280 190Z"/><path d="M256 172L266 140L276 172Z"/><path d="M286 196L296 168L306 196Z"/></g>
+      <g fill="#fff"><path d="M48 166L52 152L56 166Z"/><path d="M261 156L266 140L271 156Z"/></g>
+      <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+        <path class="royk" d="M176 152q-6-7 0-13q5-6 0-12"/><path class="royk r2" d="M176 152q-6-7 0-13q5-6 0-12"/><path class="royk r3" d="M176 152q-6-7 0-13q5-6 0-12"/>
+      </g>
+      <rect x="170" y="154" width="11" height="18" fill="#5a3a26"/>
+      <rect x="126" y="176" width="66" height="34" fill="#7a4a2a" stroke="#4a2a16" stroke-width="2"/>
+      <path d="M126 187H192M126 198H192" stroke="#4a2a16" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M118 178L159 150L200 178Z" fill="#fff" stroke="#b9c9e2" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="136" y="184" width="16" height="14" rx="1.5" fill="#ffd978" stroke="#4a2a16" stroke-width="2"/><path d="M144 184V198M136 191H152" stroke="#4a2a16" stroke-width="1.5"/>
+      <rect x="166" y="186" width="13" height="24" rx="1.5" fill="#8c141d" stroke="#4a2a16" stroke-width="2"/>
+      <ellipse cx="144" cy="210" rx="20" ry="5" fill="#ffd978" opacity=".35"/>
+    </svg></div>
+  </div>
+</section>
+
+<section id="kort" class="scene">
+  <h2 class="serif" id="hilsen">God jul, mamma! 🎄</h2>
+  <div class="gavekort">
+    <div class="gk-tittel">GAVEKORT</div>
+    <div class="gk-pynt" aria-hidden="true">★</div>
+    <div class="gk-sofa"><svg viewBox="0 0 320 210" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <use href="#sofaform" xlink:href="#sofaform"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".6"><path d="M86 40Q160 34 234 40" stroke-width="3.5"/><path d="M80 121Q112 116 148 121M172 121Q204 116 240 121" stroke-width="4"/><path d="M36 97Q47 87 58 97M262 97Q273 87 284 97" stroke-width="3.5"/></g>
+      <g fill="#d9a93a">
+        <path transform="translate(292 40) scale(1.5)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
+        <path transform="translate(26 52)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
+        <path transform="translate(306 80) scale(.7)" d="M0-10L2.2-2.2L10 0L2.2 2.2L0 10L-2.2 2.2L-10 0L-2.2-2.2Z"/>
+      </g>
+    </svg></div>
+    <div class="gk-hva">Skinnsofaen din blir som&nbsp;ny</div>
+    <p class="gk-lov">Mens du er på fjellet og slapper av, vasker og pleier jeg skinnsofaen din. Gled deg til en skinnende sofa når du kommer&nbsp;hjem!</p>
+    <div class="gk-liste-tittel">Dette gjør jeg</div>
+    <ol class="gk-liste">
+      <li>Støvsuger i alle kriker og kroker</li>
+      <li>Renser skinnet skånsomt</li>
+      <li>Tørker av og lar sofaen tørke i ro og fred</li>
+      <li>Smører inn med beskyttelseskrem</li>
+    </ol>
+    <div class="gk-gyldig">Gyldig: neste gang du er på fjellet</div>
+    <div class="gk-klem">Klem fra Fredrik ♥</div>
+  </div>
+  <div class="knapper">
+    <a class="knapp" id="sms" href="sms:?body=Hei%20Fredrik!%20Jeg%20drar%20p%C3%A5%20fjellet%20">📱 Si fra når du drar på fjellet</a>
+    <p class="smsinfo">Åpner en melding du kan sende til Fredrik</p>
+    <button class="knapp to" id="igjen">🔁 Se det en gang til</button>
+    <button class="knapp to" id="lyd2" aria-pressed="true">🔊 Lyden er på</button>
+  </div>
+  <footer class="serif">God jul! 🎄</footer>
+</section>
+
+<canvas id="fx"></canvas>
+<button id="lyd" aria-label="Lyd av eller på">🔊</button>
+<button id="hopp">Hopp over ›</button>
+
+<script>
+"use strict";
+window.addEventListener('error', function (e) { console.error('FEIL: ' + e.message + ' @' + e.lineno); });
+var $ = function (s) { return document.querySelector(s); };
+var q = new URLSearchParams(location.search);
+var esc = function (s) { return s.replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var navn = esc((q.get('navn') || '').trim().slice(0, 24)) || 'mamma';
+var STILLE = !!q.get('stille');
+var MINDRE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var TEGN = !STILLE && !MINDRE;
+if (STILLE) { var st = document.createElement('style'); st.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}#fx{display:none}'; document.head.appendChild(st); }
+$('#til').innerHTML = 'Til ' + navn + ' 🎄';
+$('#hilsen').innerHTML = 'God jul, ' + navn + '! 🎄';
+
+/* SMS uten mottaker: iPhone vil ha sms:&body=, Android sms:?body= */
+var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+$('#sms').href = 'sms:' + (IOS ? '&' : '?') + 'body=' + encodeURIComponent('Hei Fredrik! Jeg drar på fjellet ');
+
+/* ---------- lyslenke ---------- */
+(function () { var box = $('#lenke'), farger = ['#ffd978', '#ff6b5e', '#ffd978', '#7be08f'], n = 10, h = '';
+  for (var i = 0; i < n; i++) { var x = (i + .5) / n * 360, t = (x % 180) / 180, v = x < 180 ? [6, 44, 14] : [14, 44, 6];
+    var y = (1 - t) * (1 - t) * v[0] + 2 * t * (1 - t) * v[1] + t * t * v[2];
+    h += '<span class="paere" style="left:' + (x / 3.6).toFixed(1) + '%;top:' + (y + 1).toFixed(1) + 'px;--c:' + farger[i % 4] + ';animation-delay:' + (i * .37 % 2.8).toFixed(2) + 's"></span>'; }
+  box.insertAdjacentHTML('beforeend', h); })();
+
+/* ---------- lerret: snø, gullgnister, stjerner, bobler, støv (én rAF-løkke) ---------- */
+var fx = $('#fx'), g = fx.getContext('2d');
+var W = 0, H = 0, P = [], SNO = [], snoPaa = false, loopPaa = false, forrige = 0, ramme = 0;
+var showPaa = false, s0 = 0, R = {left: 0, top: 0, width: 1, height: 1};
+var GULL = ['#ffe9a8', '#f7d774', '#e8b84a', '#fff6d8'];
+var tilf = function (a) { return a[Math.random() * a.length | 0]; };
+function maal() { var r = $('#sofa').getBoundingClientRect(); if (r.width) R = r; }
+function storrelse() { var d = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; fx.width = W * d; fx.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); maal(); }
+addEventListener('resize', storrelse); storrelse();
+function loop() { if (!loopPaa) { loopPaa = true; forrige = performance.now(); requestAnimationFrame(tikk); } }
+function leggTil(p) { if (!TEGN) return; if (P.length > 260) P.shift(); P.push(p); loop(); }
+function sno() { if (!TEGN || snoPaa) return; snoPaa = true; SNO = [];
+  var n = W < 400 ? 42 : 56;
+  for (var i = 0; i < n; i++) SNO.push({x: Math.random() * W, y: -Math.random() * H, r: 1.2 + Math.random() * 2.6, vy: .5 + Math.random() * .9, ph: Math.random() * 6, a: .35 + Math.random() * .5});
+  loop(); }
+function gull(x, y, n, fart) { for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, v = fart * (.25 + Math.random() * .9);
+  leggTil({t: 'g', x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - fart * .25, s: 1.4 + Math.random() * 2.2, c: tilf(GULL), liv: 1, f: .009 + Math.random() * .009, ph: Math.random() * 6}); } }
+function stjerne(x, y, s) { leggTil({t: 'x', x: x, y: y, s: s, liv: 1, f: .022, rot: Math.random() * .6}); }
+function boble(x, y) { leggTil({t: 'b', x: x + (Math.random() - .5) * R.width * .16, y: y + (Math.random() - .3) * R.height * .14, r: 3 + Math.random() * 6, vx: (Math.random() - .5) * .7, vy: -.25 - Math.random() * .7, liv: 1, f: .011 + Math.random() * .012}); }
+function stov() { leggTil({t: 'd', x: R.left + R.width * (.15 + Math.random() * .7), y: R.top + R.height * (.12 + Math.random() * .55), r: 7 + Math.random() * 8, vx: (Math.random() - .5) * .5, vy: -.3 - Math.random() * .3, liv: 1, f: .013}); }
+function stjerneform(x, y, r, rot) { g.beginPath(); for (var i = 0; i < 8; i++) { var rr = i % 2 ? r * .24 : r, a = rot + i * Math.PI / 4; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fill(); }
+function tikk(na) {
+  var k = Math.min(3, (na - forrige) / 16.67); if (!(k > 0)) k = 1; forrige = na; ramme++;
+  if (showPaa) oppdater(na - s0);
+  if (TEGN) {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#fff';
+    for (var j = 0; j < SNO.length; j++) { var s = SNO[j]; s.ph += .018 * k; s.y += s.vy * k; s.x += Math.sin(s.ph) * .45 * k;
+      if (s.y > H + 6) { s.y = -6; s.x = Math.random() * W; }
+      g.globalAlpha = s.a; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.3); g.fill(); }
+    for (var i = P.length - 1; i >= 0; i--) { var p = P[i]; p.liv -= p.f * k;
+      if (p.liv <= 0) { P.splice(i, 1); continue; }
+      if (p.t === 'g') { p.vy += .055 * k; p.vx *= .975; p.vy *= .975; p.x += p.vx * k; p.y += p.vy * k; p.ph += .3 * k;
+        g.globalAlpha = Math.min(1, p.liv * 2) * (.65 + .35 * Math.sin(p.ph)); g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.3); g.fill(); }
+      else if (p.t === 'x') { var u = Math.sin(p.liv * Math.PI); p.rot += .012 * k;
+        g.globalAlpha = u * .55; g.fillStyle = '#f7d774'; stjerneform(p.x, p.y, p.s * u * 1.25, p.rot);
+        g.globalAlpha = u; g.fillStyle = '#fffdf2'; stjerneform(p.x, p.y, p.s * u * .8, p.rot); }
+      else if (p.t === 'b') { p.x += p.vx * k; p.y += p.vy * k; var rr = p.r * (1.25 - p.liv * .25);
+        g.globalAlpha = Math.min(1, p.liv * 3) * .28; g.fillStyle = '#fff'; g.beginPath(); g.arc(p.x, p.y, rr, 0, 6.3); g.fill();
+        g.globalAlpha = Math.min(1, p.liv * 3) * .9; g.strokeStyle = '#fff'; g.lineWidth = 1.3; g.stroke();
+        g.beginPath(); g.arc(p.x - rr * .35, p.y - rr * .35, rr * .22, 0, 6.3); g.fill(); }
+      else { p.x += p.vx * k; p.y += p.vy * k;
+        g.globalAlpha = Math.sin(p.liv * Math.PI) * .3; g.fillStyle = '#cdbfa6'; g.beginPath(); g.arc(p.x, p.y, p.r * (2 - p.liv), 0, 6.3); g.fill(); }
+    }
+    g.globalAlpha = 1;
+  }
+  if (showPaa || snoPaa || P.length) requestAnimationFrame(tikk); else { loopPaa = false; g.clearRect(0, 0, W, H); }
+}
+
+/* ---------- lyd: spilledåse og bjeller, laget i nettleseren ---------- */
+var AC = null, master = null, mus = null, mutet = false, stoy = null;
+var hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+function lydStart() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}  // iPhone: spill selv om lydløs-bryteren er på
+  try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); var c = AC.createDynamicsCompressor(); master = AC.createGain(); master.gain.value = mutet ? 0 : .8; master.connect(c); c.connect(AC.destination); }
+    AC.resume(); } catch (e) { AC = null; } }
+function stoyBuf() { if (stoy) return stoy; var b = AC.createBuffer(1, AC.sampleRate * .3 | 0, AC.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return stoy = b; }
+function env(gn, t, a, top, ned) { gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(Math.max(.0002, top), t + a); gn.gain.exponentialRampToValueAtTime(.0001, t + a + ned); }
+function sinus(t, f, vol, ned, ut) { var o = AC.createOscillator(), gn = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t); env(gn, t, .004, vol, ned); o.connect(gn); gn.connect(ut || master); o.start(t); o.stop(t + ned + .06); return o; }
+function klang(t, m, vol, ut) { var f = hz(m); sinus(t, f, vol, 1.1, ut); sinus(t, f * 4, vol * .2, .3, ut); }          // spilledåse-tone
+function bjelle(t, vol, ut) { var s = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); s.buffer = stoyBuf(); f.type = 'bandpass'; f.frequency.value = 7000; f.Q.value = 4;
+  env(gn, t, .002, vol, .07); s.connect(f); f.connect(gn); gn.connect(ut || master); s.start(t); s.stop(t + .1); }
+function ting(t, stor) { if (!AC) return; t = t || AC.currentTime;
+  if (stor) { [84, 88, 91, 96, 100].forEach(function (m, i) { sinus(t + i * .07, hz(m), .09, 1.3); sinus(t + i * .07, hz(m) * 2.76, .02, .5); }); }
+  else { var m = tilf([96, 98, 100, 103]); sinus(t, hz(m), .07, .8); sinus(t, hz(m) * 2.76, .018, .35); } }
+function bobleLyd() { if (!AC) return; var t = AC.currentTime, f = 380 + Math.random() * 420, o = sinus(t, f, .035, .09); o.frequency.exponentialRampToValueAtTime(f * 2.1, t + .08); }
+function harpe(t) { [72, 76, 79, 84, 88, 91].forEach(function (m, i) { klang(t + i * .08, m, .1); }); }
+/* «Jingle Bells» (J. L. Pierpont, 1857, fri bruk), refrenget: [tone, antall slag] */
+var MEL = [[76,1],[76,1],[76,2], [76,1],[76,1],[76,2], [76,1],[79,1],[72,1.5],[74,.5], [76,4],
+  [77,1],[77,1],[77,1.5],[77,.5], [77,1],[76,1],[76,1],[76,.5],[76,.5], [76,1],[74,1],[74,1],[76,1], [74,2],[79,2],
+  [76,1],[76,1],[76,2], [76,1],[76,1],[76,2], [76,1],[79,1],[72,1.5],[74,.5], [76,4],
+  [77,1],[77,1],[77,1.5],[77,.5], [77,1],[76,1],[76,1],[76,.5],[76,.5], [79,1],[79,1],[77,1],[74,1], [72,4]];
+var AKK = { C: [60, 67], F: [60, 69], D: [62, 66], G: [59, 67] };
+var TAKT = ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'];
+function musikk(fra) { if (!AC) return; stoppMusikk();
+  mus = AC.createGain(); mus.gain.value = 1; mus.connect(master);
+  var B = 60 / 150, t = fra;
+  MEL.forEach(function (n) { klang(t, n[0] + 12, .15, mus); t += n[1] * B; });
+  TAKT.forEach(function (a, i) { var tt = fra + i * 4 * B, v = i > 13 ? .5 : 1;
+    klang(tt, AKK[a][0], .075, mus); klang(tt + 2 * B, AKK[a][1], .06, mus);
+    for (var s = 0; s < 4; s++) bjelle(tt + s * B, (s % 2 ? .02 : .032) * v, mus); });
+  [72, 76, 79, 84].forEach(function (m, i) { klang(t + i * .09, m + 12, .08, mus); }); }
+function stoppMusikk() { if (!mus) return; var m = mus; mus = null; try { m.gain.setValueAtTime(m.gain.value, AC.currentTime); m.gain.linearRampToValueAtTime(0, AC.currentTime + .15); setTimeout(function () { m.disconnect(); }, 400); } catch (e) {} }
+function lydKnapp() { mutet = !mutet; $('#lyd').textContent = mutet ? '🔇' : '🔊'; $('#lyd2').textContent = mutet ? '🔇 Lyden er av' : '🔊 Lyden er på'; $('#lyd2').setAttribute('aria-pressed', String(!mutet));
+  if (!AC && !mutet) lydStart(); if (master) master.gain.setValueAtTime(mutet ? 0 : .8, AC.currentTime); }
+$('#lyd').onclick = lydKnapp; $('#lyd2').onclick = lydKnapp;
+
+/* ---------- showet ---------- */
+var kjoring = 0, tingNr = 0, sisteBoble = 0;
+var svamp = $('#svamp'), klut = $('#klut'), slitt = $('#slitt'), skum = $('#skum'), blank = $('#blank'), glans = $('#glans');
+var vent = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+var kl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+function scene(id) { ['intro', 'show', 'kort'].forEach(function (s) { $('#' + s).classList.toggle('on', s === id); });
+  $('#hopp').style.display = id === 'show' ? 'block' : 'none'; $('#lyd').style.display = id === 'show' ? 'block' : 'none'; fx.classList.remove('bak'); }
+function tekst(html, kls) { var box = $('#tekst');
+  Array.prototype.forEach.call(box.querySelectorAll('.linje'), function (o) { o.classList.add('ut'); setTimeout(function () { o.remove(); }, 340); });
+  var d = document.createElement('div'); d.className = 'linje ' + (kls || ''); d.innerHTML = html; box.appendChild(d); }
+function sett(el, navnP, v) { if (el['_' + navnP] !== v) { el['_' + navnP] = v; if (navnP === 'transform' && el === glans) el.setAttribute('transform', v); else el.style[navnP] = v; } }
+/* banene til svampen og kluten, som andel av sofaens bredde og høyde */
+var SV = [[-.25,.3],[.25,.26],[.76,.32],[.28,.48],[.74,.58],[.3,.72],[1.3,.6]];
+var KL = [[1.25,.3],[.72,.27],[.28,.35],[.7,.5],[.28,.62],[.62,.74],[-.3,.6]];
+function flytt(el, v, p, t, sirkel) {
+  if (p <= 0 || p >= 1 || MINDRE) { sett(el, 'opacity', '0'); return null; }
+  var s = p * (v.length - 1), i = Math.min(v.length - 2, s | 0), f = s - i, e = f * f * (3 - 2 * f);
+  var x = v[i][0] + (v[i + 1][0] - v[i][0]) * e + Math.sin(t * .021) * .03, y = v[i][1] + (v[i + 1][1] - v[i][1]) * e + (sirkel ? Math.cos(t * .021) * .045 : Math.sin(t * .011) * .012);
+  var tw = R.width * .27, th = tw * .75;
+  sett(el, 'opacity', '1');
+  sett(el, 'transform', 'translate3d(' + (x * R.width - tw / 2).toFixed(1) + 'px,' + (y * R.height - th / 2).toFixed(1) + 'px,0) rotate(' + (Math.sin(t * .009) * 9).toFixed(1) + 'deg)');
+  return [R.left + x * R.width, R.top + y * R.height];
+}
+var T_SVAMP = 3900, T_KLUT = 7100, T_GLANS = 9500, TING = [.26, .52, .8];
+function oppdater(t) {
+  var pS = (t - T_SVAMP) / 2900, pK = (t - T_KLUT) / 2300, gl = (t - T_GLANS) / 1300;
+  var a = flytt(svamp, SV, pS, t, false);
+  if (a) { if (ramme % 2 === 0) boble(a[0], a[1]); if (t - sisteBoble > 170) { sisteBoble = t; bobleLyd(); } }
+  var b = flytt(klut, KL, pK, t, true);
+  if (b && tingNr < TING.length && pK > TING[tingNr]) { tingNr++; stjerne(b[0], b[1] - R.height * .12, R.width * .07); ting(); }
+  sett(slitt, 'opacity', (1 - .45 * kl(pS) - .55 * kl(pK)).toFixed(2));
+  sett(skum, 'opacity', (kl(pS * 2.5) * (1 - kl(pK * 1.4)) * .95).toFixed(2));
+  sett(blank, 'opacity', kl(pK * 1.3 - .25).toFixed(2));
+  sett(glans, 'transform', gl > 0 && gl < 1 ? 'translate(' + (-60 + gl * 470).toFixed(0) + ' 0) skewX(-18)' : 'translate(-200 0)');
+  if (t > 1500 && t < T_SVAMP - 200 && ramme % 11 === 0) stov();
+}
+function nullstill() { tingNr = 0; sisteBoble = 0; $('#tekst').innerHTML = ''; $('#sofa').className = ''; oppdater(0); }
+
+async function kjorShow() {
+  var id = ++kjoring, ok = function () { return id === kjoring; };
+  lydStart(); nullstill();
+  s0 = performance.now();
+  var til = function (ms) { return vent(Math.max(0, ms - (performance.now() - s0))); };
+  var gave = $('#gave'); gave.className = 'gave rist'; if (AC) harpe(AC.currentTime + .05);
+  await til(650); if (!ok()) return;
+  gave.className = 'gave apen'; gull(W / 2, H * .45, 70, 7); stjerne(W * .3, H * .36, 22); stjerne(W * .7, H * .4, 18); stjerne(W * .5, H * .28, 26);
+  if (AC) { ting(0, true); musikk(AC.currentTime + .55); } sno();
+  await til(1300); if (!ok()) return;
+  scene('show'); maal(); showPaa = true; loop();
+  tekst('Litt slitt etter mange år?');
+  await til(3700); if (!ok()) return;
+  tekst('Nå skal den få seg en skikkelig spa-dag!');
+  await til(7000); if (!ok()) return;
+  tekst('Og litt god pleiekrem …');
+  await til(T_GLANS); if (!ok()) return;
+  tekst('✨ Som ny! ✨', 'stor'); $('#sofa').className = 'glad'; ting(0, true);
+  gull(R.left + R.width / 2, R.top + R.height * .35, 46, 6);
+  for (var i = 0; i < 9; i++) (function (n) { setTimeout(function () { if (ok()) { stjerne(R.left + R.width * (.1 + Math.random() * .8), R.top + R.height * (.1 + Math.random() * .7), R.width * (.05 + Math.random() * .06)); if (n % 3 === 1) ting(); } }, n * 170); })(i);
+  await til(11400); if (!ok()) return;
+  tekst('Mens du er på fjellet og slapper av&nbsp;…'); $('#sofa').className = 'glad fjell';
+  await til(14300); if (!ok()) return;
+  tekst('…&nbsp;kan du glede deg til en skinnende sofa når du kommer hjem&nbsp;✨'); $('#sofa').className = 'glad';
+  stjerne(R.left + R.width * .2, R.top + R.height * .25, R.width * .08); stjerne(R.left + R.width * .8, R.top + R.height * .4, R.width * .07); ting();
+  await til(17400); if (!ok()) return;
+  visKort();
+}
+function visKort() {
+  showPaa = false; scene('kort'); scrollTo(0, 0); sno();
+  gull(W * .5, H * .22, 60, 7); stjerne(W * .16, H * .2, 20); stjerne(W * .86, H * .26, 24);
+  var id = kjoring; setTimeout(function () { if (id === kjoring) fx.classList.add('bak'); }, 2600);   // snøen legger seg bak kortet, så teksten er lett å lese
+}
+function start() { if (!$('#gave').classList.contains('apen') && !$('#gave').classList.contains('rist')) kjorShow(); }
+$('#intro').addEventListener('click', start);
+$('#intro').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } });
+$('#hopp').addEventListener('click', function () { kjoring++; visKort(); });
+$('#igjen').addEventListener('click', function () { kjoring++; stoppMusikk(); showPaa = false; $('#gave').className = 'gave'; scene('intro'); scrollTo(0, 0); setTimeout(kjorShow, 500); });
+
+// testmodus: ?demo=kort viser gavekortet rett, ?demo=show kjører showet uten trykk, &stille=1 skrur av animasjoner
+if (STILLE) setInterval(function () { if (showPaa) { ramme++; oppdater(performance.now() - s0); } }, 50);   // testen har nesten ingen rAF-bilder
+if (q.get('demo') === 'kort') visKort();
+if (q.get('demo') === 'show') kjorShow();
+</script>
+</body>
+</html>
