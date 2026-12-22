@@ -333,7 +333,7 @@ footer b{color:#fff}
     <div id="nedtelling"></div>
   </div>
   <div class="passer" id="passer"></div>
-  <p class="hint">👆 Trykk på et pass for å snu det</p>
+  <p class="hint">👆 Trykk på en billett for å snu den</p>
   <div class="knapper">
     <a class="knapp gronn" href="https://open.spotify.com/search/Vengaboys%20We're%20Going%20To%20Ibiza" target="_blank" rel="noopener">🎵 Spill «We're Going to Ibiza!»</a>
     <a class="knapp" id="kalender" href="#">📅 Legg det i kalenderen</a>
@@ -345,7 +345,7 @@ footer b{color:#fff}
 <canvas id="fx"></canvas>
 <div id="blitz"></div>
 <button id="lyd" aria-label="Lyd av eller på">🔊</button>
-<button id="hopp">Hopp til passene ›</button>
+<button id="hopp">Hopp til billettene ›</button>
 
 <script>
 "use strict";
@@ -512,23 +512,23 @@ function pass(o) { return `
 <div class="heng" style="--d:${o.d}s">
   <div class="snor"></div>
   <div class="rom"><div class="vipp">
-  <div class="kort ${o.tema}" role="button" tabindex="0" aria-label="Backstage-pass ${o.nr} av 2. Trykk for å snu">
+  <div class="kort ${o.tema}" role="button" tabindex="0" aria-label="Konsertbillett ${o.nr} av 2. Trykk for å snu">
     <div class="side forside">
-      <div class="band"><div class="hull"></div><div class="aa">BACKSTAGE · ALL ACCESS</div></div>
+      <div class="band"><div class="hull"></div><div class="aa">KONSERTBILLETT · CLUB SHOW</div></div>
       <div class="kropp">
         <div class="vb">VENGABOYS</div>
         <div class="under">♪ Club show · Sentralen ♪</div>
         <div class="midt"><svg class="pbuss" viewBox="0 0 240 120"><use href="#bussform"/></svg>
-          <svg class="vip" viewBox="0 0 100 100"><polygon points="${STJ}"/><circle cx="50" cy="50" r="29"/><text x="50" y="59" transform="rotate(-10 50 50)">VIP</text></svg></div>
+          <svg class="vip" viewBox="0 0 100 100"><polygon points="${STJ}"/><circle cx="50" cy="50" r="29"/><text x="50" y="59" transform="rotate(-10 50 50)">LIVE</text></svg></div>
         <div class="felt">
-          <div class="fane">PASS ${o.nr} AV 2 · ${o.tag}</div>
+          <div class="fane">BILLETT ${o.nr} AV 2 · ${o.tag}</div>
           <div class="rad"><span>Navn</span><b class="hand">${o.navn}</b></div>
           <div class="rad"><span>Dato</span><b>Fredag 22.01.2027</b></div>
           <div class="rad"><span>Sted</span><b>Sentralen, Oslo</b></div>
           <div class="for2">Gjelder for to: deg og meg <i>♥</i></div>
         </div>
       </div>
-      <div class="ticker"><div>★ ALL ACCESS ★ HELE KVELDEN ★ VIP ★ ALL ACCESS ★ HELE KVELDEN ★ VIP&nbsp;</div></div>
+      <div class="ticker"><div>★ VENGABOYS LIVE ★ CLUB SHOW ★ SENTRALEN ★ VENGABOYS LIVE ★ CLUB SHOW ★ SENTRALEN&nbsp;</div></div>
       <div class="holo"></div><div class="glans"></div>
     </div>
     <div class="side bakside">
@@ -639,8 +639,8 @@ function bygg() { const c = [], pa = (b, f) => c.push({t: b * B, f});
   pa(21, () => { chip('📍 Sentralen, Oslo'); glimtRundt(W / 2, H * .77, W * .4, 5); });
   pa(22, () => { chip('📅 Fredag 22. januar 2027', 'rosa'); glimtRundt(W / 2, H * .84, W * .4, 5); rakett(W * .3, H * .2, B); });
   pa(23, () => rakett(W * .72, H * .18, B));
-  pa(24, () => { bortOrd(); const d = ord(`<span class="o">${ordvis('…\u00a0og du har')}<br><span class="b gull">BACKSTAGE-PASS! 🎟️</span></span>`, 'liten', 32); tilpass(d.querySelector('.gull'), .84);
-    blitz('#fff3b0', .5); konfetti(W / 2, H * .36, 80, 15); konfetti(W / 2, -10, 40, 6, 3, Math.PI / 2, 1); ring(W / 2, H * .34, '#ffe600', 5, 15); });
+  // beat 24: bare fest, ingen «backstage-pass»-tekst (de har vanlige billetter, Fredrik 22.12)
+  pa(24, () => { blitz('#fff3b0', .5); konfetti(W / 2, H * .36, 80, 15); konfetti(W / 2, -10, 40, 6, 3, Math.PI / 2, 1); ring(W / 2, H * .34, '#ffe600', 5, 15); });
   pa(25, () => { rakett(W * .2, H * .16, B); rakett(W * .8, H * .2, B * 1.5); });
   pa(28, () => { blitz('#fff', .45); visPass(); });
   return c; }
