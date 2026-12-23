@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* ---------- intro ---------- */
 #intro{position:fixed;top:0;left:0;right:0;bottom:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  padding:60px 20px 24px;cursor:pointer}
+  padding:60px 20px 24px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #intro.on > :not(.gave){animation:innopp .7s cubic-bezier(.2,.9,.3,1) both}
 #intro.on > :nth-child(3){animation-delay:.12s}
 #intro.on > :nth-child(4){animation-delay:.2s}
@@ -109,20 +109,40 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .gave.rist .lokk{animation:skrangl .1s ease-in-out infinite alternate}
 @keyframes skrangl{to{transform:translateY(-5px) rotate(2deg)}}
 .gave.apen .g{animation:none}
+/* pakk opp: riftene i papiret tegnes på et lerret over pakken, og en hånd viser at man skal sveipe */
+#papir{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;transition:opacity .2s}
+.gave.apen #papir{opacity:0}
+#intro.revet .gave:not(.rist):not(.apen) .g{animation:none}
+.hand{position:absolute;left:50%;top:56%;z-index:4;margin-left:-.5em;font-size:min(14vw,56px);line-height:1;pointer-events:none;
+  filter:drop-shadow(0 4px 5px rgba(0,0,0,.5));animation:hand 2.3s ease-in-out infinite;transition:opacity .25s}
+@keyframes hand{0%{transform:translate(-1.7em,.1em) rotate(-10deg);opacity:0}14%{opacity:1}66%{transform:translate(1.7em,-.1em) rotate(10deg);opacity:1}82%,100%{transform:translate(1.7em,-.1em) rotate(10deg);opacity:0}}
+#intro.rort .hand,#intro.gaar .hand{opacity:0;animation:none}
+#intro.mas .trykk{animation:mas .9s ease-in-out infinite}
+@keyframes mas{50%{transform:scale(1.09)}}
 .gave.apen .lokk{animation:lokk 1s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes lokk{to{transform:translate(30vw,-70vh) rotate(200deg);opacity:0}}
 .gave.apen .boks,.gave.apen .inni,.gave.apen .gskygge{animation:boks .6s .25s ease-in forwards}
 @keyframes boks{to{transform:scale(1.5);opacity:0}}
 #intro h1{font-size:clamp(30px,8.8vw,44px);font-weight:700;line-height:1.12;text-shadow:0 3px 16px rgba(0,0,0,.5)}
 #intro p{margin-top:10px;font-size:clamp(17px,4.8vw,20px);color:#d9e6dc}
-.trykk{position:relative;display:inline-block;margin-top:3.5vh;padding:17px 34px;border-radius:999px;font-weight:800;font-size:clamp(20px,5.8vw,24px);color:var(--brun);overflow:visible;
+.trykk{position:relative;display:inline-block;margin-top:3.5vh;padding:16px 20px;border-radius:999px;font-weight:800;font-size:clamp(15px,4.5vw,21px);white-space:nowrap;color:var(--brun);overflow:visible;
   background:linear-gradient(180deg,#fff3c4,#f1cf7a 45%,#dcae45);box-shadow:0 6px 0 #9a7220,0 12px 26px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.7)}
 .trykk::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:999px;border:3px solid var(--gull);animation:ring 1.8s ease-out infinite}
 @keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.25,1.55);opacity:0}}
 .fra{margin-top:3.5vh;font-size:clamp(18px,5vw,21px);color:var(--gull)}
 
 /* ---------- showet ---------- */
-#show{position:fixed;top:0;left:0;right:0;bottom:0;flex-direction:column;align-items:center;justify-content:center;padding:56px 0 64px;overflow:hidden}
+#show{position:fixed;top:0;left:0;right:0;bottom:0;flex-direction:column;align-items:center;justify-content:center;padding:56px 0 64px;overflow:hidden;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* «tørk sofaen selv»: et kort hint under sofaen og en hånd som viser bevegelsen */
+#tips{position:absolute;left:0;right:0;top:100%;margin-top:1.4vh;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+#tips.on{opacity:1;transform:none}
+#tips span{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:800;font-size:clamp(16px,4.6vw,20px);white-space:nowrap;color:var(--brun);
+  background:linear-gradient(180deg,#fff3c4,#f1cf7a 45%,#dcae45);box-shadow:0 4px 0 #9a7220,0 8px 18px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.7)}
+#tips.on span{animation:mas 1s ease-in-out infinite}
+#finger{position:absolute;left:40%;top:30%;z-index:3;font-size:min(14vw,56px);line-height:1;opacity:0;pointer-events:none;transition:opacity .3s;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+#finger.on{opacity:1;animation:torkehand 2.8s ease-in-out infinite}
+@keyframes torkehand{0%,100%{left:6%;top:16%}25%{left:70%;top:22%}50%{left:20%;top:46%}75%{left:72%;top:52%}}
 #tekst{position:relative;z-index:2;width:100%;height:27vh;min-height:120px;max-height:210px;flex:0 0 auto}
 .linje{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px;
   font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.22;font-size:clamp(26px,7.4vw,36px);color:var(--krem);
@@ -285,7 +305,7 @@ footer{margin-top:28px;font-size:17px;color:var(--gull)}
 <div id="varme"></div>
 <div id="lenke" aria-hidden="true"><svg viewBox="0 0 360 50" preserveAspectRatio="none"><path d="M0 6Q90 44 180 14Q270 44 360 6" fill="none" stroke="#06100c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
 
-<section id="intro" class="scene on" role="button" tabindex="0" aria-label="Trykk for å åpne gaven">
+<section id="intro" class="scene on" role="button" tabindex="0" aria-label="Sveip over pakken eller trykk for å åpne gaven">
   <div class="til serif" id="til">Til mamma 🎄</div>
   <div class="gave" id="gave">
     <div class="aura"></div><div class="kjegle"></div>
@@ -294,11 +314,13 @@ footer{margin-top:28px;font-size:17px;color:var(--gull)}
       <div class="boks"></div>
       <div class="inni"></div>
       <div class="lokk"><div class="sloyfe"><svg viewBox="0 0 120 78" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#sloyfeform" xlink:href="#sloyfeform"/></svg></div></div>
+      <canvas id="papir" aria-hidden="true"></canvas>
     </div>
+    <div class="hand" aria-hidden="true">👆</div>
   </div>
   <h1 class="serif">Du har fått en gave!</h1>
   <p>Skru gjerne på lyden 🔊</p>
-  <div><span class="trykk">Trykk for å åpne</span></div>
+  <div><span class="trykk">Sveip over pakken for å åpne 👆</span></div>
   <div class="fra serif">Fra Fredrik ♥</div>
 </section>
 
@@ -322,15 +344,18 @@ footer{margin-top:28px;font-size:17px;color:var(--gull)}
             <rect width="420" height="230" fill="#fff"/>
             <path id="sp1" d="" fill="none" stroke="#777" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>
             <path id="kp1" d="" fill="none" stroke="#000" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="fp1" d="" fill="none" stroke="#000" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
           </mask>
           <mask id="m-skum" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="230">
             <rect width="420" height="230" fill="#000"/>
             <path id="sp2" d="" fill="none" stroke="#fff" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
             <path id="kp2" d="" fill="none" stroke="#000" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="fp2" d="" fill="none" stroke="#000" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
           </mask>
           <mask id="m-blank" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="230">
             <rect width="420" height="230" fill="#000"/>
             <path id="kp3" d="" fill="none" stroke="#fff" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="fp3" d="" fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
           </mask>
         </defs>
         <g id="slitt" mask="url(#m-slitt)"><g clip-path="url(#sofaklipp)">
@@ -380,6 +405,8 @@ footer{margin-top:28px;font-size:17px;color:var(--gull)}
       <path d="M18 24Q32 16 44 22M24 38Q40 32 60 40M40 12Q46 26 40 50" fill="none" stroke="#a9c5d8" stroke-width="2" stroke-linecap="round"/>
       <path d="M14 30Q16 44 28 47" fill="none" stroke="#e0a6ad" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
     </svg></div>
+    <div id="finger" aria-hidden="true">👆</div>
+    <div id="tips"><span>Tørk sofaen ren med fingeren! 👆</span></div>
   </div>
 </section>
 
@@ -567,6 +594,9 @@ function dryss(t, n) { if (!AC) return; for (var i = 0; i < n; i++) sinus(t + i 
 function bobleLyd() { if (!AC) return; var t = AC.currentTime, f = 380 + Math.random() * 420, o = sinus(t, f, .035, .09); o.frequency.exponentialRampToValueAtTime(f * 2.1, t + .08); }
 function gniLyd() { if (!AC) return; var t = AC.currentTime, f = 900 + Math.random() * 250;   // kluten «piper» mot skinnet
   var o = sinus(t, f, .022, .1); o.frequency.exponentialRampToValueAtTime(f * 1.45, t + .09); var o2 = sinus(t + .13, f * 1.1, .018, .09); o2.frequency.exponentialRampToValueAtTime(f * 1.6, t + .21); }
+function riveLyd(v) { if (!AC || AC.state !== 'running') return; var t = AC.currentTime + .005, d = .1 + Math.random() * .1;   // papir som rives: filtrert støy som stiger i tone
+  var f = brus(t, 'bandpass', 1300 + Math.random() * 700, .2 * v, .008, d, .9); f.frequency.exponentialRampToValueAtTime(4200 + Math.random() * 1800, t + d);
+  brus(t, 'highpass', 5200, .06 * v, .004, d * .8, .7); }
 function harpe(t) { [60, 64, 67, 72, 76, 79, 84, 88, 91].forEach(function (m, i) { klang(t + i * .06, m, .085); }); }
 function popLyd(t) { var o = sinus(t, 260, .2, .16); o.frequency.exponentialRampToValueAtTime(70, t + .14); brus(t, 'highpass', 5000, .05, .004, .5); }
 /* «Jingle Bells» (J. L. Pierpont, 1857, fri bruk), refrenget: [tone, antall slag] */
@@ -578,9 +608,12 @@ var AKK = { C: [48, 55, 60, 64, 67], F: [53, 60, 60, 65, 69], D: [50, 57, 60, 62
 var TAKT = ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'];
 var TERS = {76: -4, 77: -3, 79: -3, 74: -3, 72: -5};
 /* første runde: enkel spilledåse mens sofaen vaskes. andre runde (fra «Som ny!»): klokkespill, understemme, myke akkorder og dombjeller */
-function musikk(fra) { if (!AC) return; stoppMusikk();
+var FORSPILL = 2;   // to takter rolig forspill, så det er god tid til å tørke sofaen selv før «Som ny!»
+function musikk(start) { if (!AC) return; stoppMusikk();
   mus = AC.createGain(); mus.gain.value = 1; mus.connect(torr);
-  var t = fra, slag = 0;
+  for (var fb = 0; fb < FORSPILL; fb++) (function (ti, siste) { klang(ti, 60, .07, mus); klang(ti + 2 * B, 67, .05, mus);
+    [72, 76, 79, siste ? 84 : 76].forEach(function (m, s) { klang(ti + s * B, m + 12, .05, mus); bjelle(ti + s * B, s % 2 ? .008 : .013, mus); }); })(start + fb * 4 * B, fb === FORSPILL - 1);
+  var fra = start + FORSPILL * 4 * B, t = fra, slag = 0;
   MEL.forEach(function (n) { var to = slag >= 32;
     klang(t, n[0] + 12, to ? .13 : .15, mus);
     if (to) { glock(t, n[0] + 24, .045, mus); klang(t, n[0] + 12 + TERS[n[0]], .065, mus); }
@@ -602,7 +635,7 @@ $('#lyd').onclick = lydKnapp; $('#lyd2').onclick = lydKnapp;
 /* ---------- showet ---------- */
 var kjoring = 0, tingNr = 0, sisteBoble = 0, sisteGni = -1;
 var svamp = $('#svamp'), klut = $('#klut'), slitt = $('#slitt'), skum = $('#skum'), glans = $('#glans');
-var SP = [$('#sp1'), $('#sp2')], KP = [$('#kp1'), $('#kp2'), $('#kp3')];
+var SP = [$('#sp1'), $('#sp2')], KP = [$('#kp1'), $('#kp2'), $('#kp3')], FP = [$('#fp1'), $('#fp2'), $('#fp3')];
 var vent = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 var kl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
 function scene(id) { sceneNaa = id; ['intro', 'show', 'kort'].forEach(function (s) { $('#' + s).classList.toggle('on', s === id); });
@@ -631,12 +664,48 @@ function flytt(el, v, p, t, sirkel) {
 }
 /* tidslinja følger musikken: «Som ny!» kommer akkurat når melodien starter på andre runde */
 var M0 = 1000, TAKTMS = 4 * B * 1000;
-var T_SVAMP = 3640, D_SVAMP = 3300, T_KLUT = 6940, D_KLUT = 3200, T_GLANS = M0 + 7 * TAKTMS, T_NY = M0 + 8 * TAKTMS, T_JUL = M0 + 10 * TAKTMS, T_GAVE = M0 + 12 * TAKTMS, T_KORT = M0 + 15 * TAKTMS;
+var D_SVAMP = 3300, T_GLANS = M0 + (7 + FORSPILL) * TAKTMS, T_NY = M0 + (8 + FORSPILL) * TAKTMS, T_JUL = M0 + (10 + FORSPILL) * TAKTMS, T_GAVE = M0 + (12 + FORSPILL) * TAKTMS, T_KORT = M0 + (15 + FORSPILL) * TAKTMS;
+/* «tørk sofaen selv»: fra T_TORK kan hun tørke med fingeren. Gjør hun ingenting, kommer svampen av seg selv (T_HJELP),
+   og senest ved T_FRIST tar kluten resten, så showet aldri stopper og «Som ny!» alltid treffer musikken */
+var T_TORK = 3640, T_HJELP = T_TORK + 4200, T_FRIST = T_GLANS - 1540, REN_NOK = .7;
+var tSvamp = Infinity, tKlut = Infinity, dKlut = 1500, fd = '', fSist = null, fCelle = [], fInne = 0, fMerket = 0, rent = 0, harTorket = false, fNede = false, fTing = 0, fLyd = 0, fGni = 0;
+var GX = 21, GY = 12;
+function iSofa(x, y) { return (x >= 34 && x <= 398 && y >= 20 && y <= 152) || (x >= 12 && x <= 68 && y >= 98 && y <= 194) || (x >= 28 && x <= 268 && y >= 112 && y <= 186) || (x >= 256 && x <= 408 && y >= 116 && y <= 208); }
+function fNull() { fd = ''; fSist = null; fCelle = []; fInne = 0; fMerket = 0; rent = 0; harTorket = false; fNede = false; fTing = 0; tSvamp = Infinity; tKlut = Infinity; dKlut = 1500;
+  for (var j = 0; j < GY; j++) for (var i = 0; i < GX; i++) { var inn = iSofa((i + .5) * 420 / GX, (j + .5) * 230 / GY); fCelle.push(inn ? 1 : 0); if (inn) fInne++; } }
+function fMerk(x, y) { for (var j = 0; j < GY; j++) for (var i = 0; i < GX; i++) { var n = j * GX + i; if (fCelle[n] !== 1) continue; var dx = (i + .5) * 420 / GX - x, dy = (j + .5) * 230 / GY - y; if (dx * dx + dy * dy < 34 * 34) { fCelle[n] = 2; fMerket++; } } rent = fMerket / fInne; }
+/* ett punkt til på fingerens vei (i sofaens egne mål, 420 x 230). Gir true når noe nytt ble tørket */
+function gniTil(x, y, ny) {
+  if (ny || !fSist) { fd += 'M' + x.toFixed(0) + ' ' + y.toFixed(0) + 'l.1 .1'; fMerk(x, y); }
+  else { var dx = x - fSist[0], dy = y - fSist[1], d = Math.sqrt(dx * dx + dy * dy); if (d < 4) return false;
+    fd += 'L' + x.toFixed(0) + ' ' + y.toFixed(0); var n = Math.ceil(d / 14); for (var k = 1; k <= n; k++) fMerk(fSist[0] + dx * k / n, fSist[1] + dy * k / n); }
+  fSist = [x, y]; return true; }
+function pleie() { $('#tips').classList.remove('on'); $('#finger').classList.remove('on'); if (!showPaa) return;
+  tekst(L3); if (rent >= REN_NOK) { vibrer([15, 40, 15]); gull(R.left + R.width / 2, R.top + R.height * .45, 30, 6); if (AC) { ting(0, 7); dryss(AC.currentTime + .05, 10); } } }
+function gniHer(e, ny) { var t = performance.now() - s0;
+  if (!showPaa || t < T_TORK - 300 || t >= T_NY - 100) { fNede = false; return; }
+  var x = (e.clientX - R.left) / R.width * 420, y = (e.clientY - R.top) / R.height * 230;
+  if (tKlut === Infinity) { if (!gniTil(x, y, ny)) return; harTorket = true; $('#finger').classList.remove('on');
+    boble(e.clientX, e.clientY); boble(e.clientX, e.clientY); if (ramme % 3 === 0) stjerne(e.clientX + (Math.random() - .5) * 40, e.clientY + (Math.random() - .5) * 40, 7 + Math.random() * 8);
+    if (t - fLyd > 150) { fLyd = t; bobleLyd(); } if (t - fGni > 420) { fGni = t; gniLyd(); }
+    var trinn = rent * 8 | 0; if (trinn > fTing) { fTing = trinn; ting(0, trinn - 1); vibrer(10); gull(e.clientX, e.clientY, 8, 3); stjerne(e.clientX, e.clientY - 20, R.width * .07); } }
+  else if (iSofa(x, y)) {   // etterpå: hun kan pusse videre, og da glitrer det
+    if (ny || Math.random() < .35) { stjerne(e.clientX + (Math.random() - .5) * 30, e.clientY + (Math.random() - .5) * 30, 8 + Math.random() * 10); gull(e.clientX, e.clientY, 2, 2); }
+    if (t - fGni > 380) { fGni = t; gniLyd(); } } }
+fNull();
 var L1 = 'Litt slitt etter mange år?', L2 = 'Nå skal den få seg en skikkelig spa-dag!', L3 = 'Og litt god pleiekrem …';
 var L4 = '✨&nbsp;<span class="gt">Som ny!</span>&nbsp;✨', L5 = '<span class="gt">God jul, ' + navn + '!</span>&nbsp;🎄', L6 = 'Julegaven din: en skinnende ren sofa&nbsp;✨';
 function oppdater(t) {
-  var pS = (t - T_SVAMP) / D_SVAMP, pK = (t - T_KLUT) / D_KLUT, gl = (t - T_GLANS) / (T_NY - T_GLANS + 500);
-  var a = flytt(svamp, SV, pS, t, false);
+  if (tKlut === Infinity) {
+    if (tSvamp === Infinity && !harTorket && t >= T_HJELP) tSvamp = T_HJELP;
+    if (t >= T_TORK && (rent >= REN_NOK || t >= T_FRIST)) { tKlut = rent >= REN_NOK ? Math.min(t, T_FRIST) : T_FRIST; dKlut = Math.max(1500, Math.min(4200, T_GLANS - 250 - tKlut)); pleie(); } }
+  var vask = t >= T_TORK && tKlut === Infinity;
+  if (vask !== tipsPaa) { tipsPaa = vask; $('#tips').classList.toggle('on', vask); }
+  var pek = vask && !harTorket && tSvamp === Infinity; if (pek !== fingerPaa) { fingerPaa = pek; $('#finger').classList.toggle('on', pek); }
+  for (var fi = 0; fi < 3; fi++) sett(FP[fi], 'd', fd);
+  var pS = (Math.min(t, tKlut) - tSvamp) / D_SVAMP, pK = (t - tKlut) / dKlut, gl = (t - T_GLANS) / (T_NY - T_GLANS + 500);
+  if (!(pS > 0)) pS = 0; if (!(pK > -9)) pK = -1;
+  var a = flytt(svamp, SV, t >= tKlut ? 2 : pS, t, false);
   if (a) { if (ramme % 2 === 0) boble(a[0], a[1]); if (t - sisteBoble > 150) { sisteBoble = t; bobleLyd(); } }
   var b = flytt(klut, KL, pK, t, true);
   if (b) { var seg = pK * (KL.length - 1) | 0; if (seg !== sisteGni) { sisteGni = seg; gniLyd(); }
@@ -647,9 +716,10 @@ function oppdater(t) {
   sett(slitt, 'opacity', ferdig.toFixed(2));
   sett(skum, 'opacity', ferdig.toFixed(2));
   sett(glans, 'transform', gl > 0 && gl < 1 ? 'translate(' + (-70 + ((gl * 2) % 1) * 580).toFixed(0) + ' 0) skewX(-18)' : 'translate(-200 0)');
-  if (t > 1500 && t < T_SVAMP - 200 && ramme % 11 === 0) stov();
+  if (t > 1500 && t < T_TORK - 200 && ramme % 11 === 0) stov();
 }
-function nullstill() { tingNr = 0; sisteBoble = 0; sisteGni = -1; $('#tekst').innerHTML = ''; $('#sofa').className = ''; fest(false); P = []; straaler = null; oppdater(0); }
+var tipsPaa = false, fingerPaa = false;
+function nullstill() { tingNr = 0; sisteBoble = 0; sisteGni = -1; fNull(); $('#tekst').innerHTML = ''; $('#sofa').className = ''; fest(false); P = []; straaler = null; oppdater(0); }
 
 async function kjorShow() {
   var id = ++kjoring, ok = function () { return id === kjoring; };
@@ -671,10 +741,9 @@ async function kjorShow() {
   tekst(L1);
   await til(2400); if (!ok()) return; maal();
   await til(3500); if (!ok()) return;
-  tekst(L2);
-  await til(6800); if (!ok()) return;
-  tekst(L3);
+  tekst(L2);   // herfra kan hun tørke sofaen selv; oppdater() viser hintet, og «Og litt god pleiekrem …» kommer når sofaen er ren
   await til(T_NY); if (!ok()) return;
+  fNede = false;
   maal(); var sx = R.left + R.width / 2, sy = R.top + R.height * .45;
   tekst(L4, 'stor'); $('#sofa').className = 'glad'; fest(true); blitz(); vibrer([25, 60, 25]);
   if (AC) { tingStor(AC.currentTime); dryss(AC.currentTime + .1, 22); }
@@ -700,10 +769,88 @@ function visKort() {
   var id = kjoring; setTimeout(function () { if (id === kjoring) fx.classList.add('bak'); }, 3200);   // snøen legger seg bak kortet, så teksten er lett å lese
 }
 function start() { if (!$('#gave').classList.contains('apen') && !$('#gave').classList.contains('rist')) kjorShow(); }
-$('#intro').addEventListener('click', start);
-$('#intro').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } });
+
+/* ---------- pakk opp gaven: sveip over pakken, så rives papiret langs fingeren. Trykk virker også (tre trykk åpner) ---------- */
+var pakke = (function () {
+  var intro = $('#intro'), gaveEl = $('#gave'), cv = $('#papir'), c = cv.getContext('2d'), aura = gaveEl.querySelector('.aura');
+  var S = 1, HW = 1, Dp = 1, form = null, RIFT = [], NC = 12, celle = [], inne = 1, merket = 0, riv = 0;
+  var klar = false, laast = false, frys = false, nede = false, rift = null, rekt = null, lengde = 0, dratt = 0, px = 0, py = 0, sx = 0, sy = 0, sistLyd = 0, masT = 0, klarT = 0, trykkNr = 0, fr = 11;
+  var STED = [[.32, .6], [.68, .78], [.5, .26], [.7, .5], [.3, .85]];
+  function sl() { fr = (fr * 16807) % 2147483647; return fr / 2147483647; }
+  function rrekt(p, x, y, w, h, r) { p.moveTo(x + r, y); p.arcTo(x + w, y, x + w, y + h, r); p.arcTo(x + w, y + h, x, y + h, r); p.arcTo(x, y + h, x, y, r); p.arcTo(x, y, x + w, y, r); p.closePath(); }
+  function iForm(x, y) { c.setTransform(1, 0, 0, 1, 0, 0); return c.isPointInPath(form, x, y); }
+  function maalOpp() { S = gaveEl.offsetWidth || 200; HW = S * .14; Dp = Math.min(2, window.devicePixelRatio || 1); cv.width = cv.height = Math.round(S * Dp);
+    form = new Path2D(); rrekt(form, S * .08, S * .32, S * .84, S * .68, 10); rrekt(form, 0, S * .14, S, S * .21, 9);   // esken og lokket
+    celle = []; inne = 0; merket = 0;
+    for (var j = 0; j < NC; j++) for (var i = 0; i < NC; i++) { var inn = iForm((i + .5) * S / NC, (j + .5) * S / NC); celle.push(inn ? 1 : 0); if (inn) inne++; }
+    if (!inne) inne = 1; }
+  function merk(x, y, f) { var rad = HW * f * 1.08; for (var j = 0; j < NC; j++) for (var i = 0; i < NC; i++) { var n = j * NC + i; if (celle[n] !== 1) continue;
+    var dx = (i + .5) * S / NC - x, dy = (j + .5) * S / NC - y; if (dx * dx + dy * dy < rad * rad) { celle[n] = 2; merket++; } } }
+  function rpkt(x, y) { return {x: x, y: y, a: .82 + sl() * .36, b: .82 + sl() * .36, ka: 2 + sl() * 5, kb: 2 + sl() * 5}; }
+  function sti(r, kant) { var p = r.p, n = p.length, i, q;
+    if (r.blob) { q = p[0]; for (i = 0; i < r.blob.length; i++) { var bl = r.blob[i], an = i / r.blob.length * 6.283, rr = HW * 1.45 * bl.r + (kant ? bl.k : 0); c[i ? 'lineTo' : 'moveTo'](q.x + Math.cos(an) * rr, q.y + Math.sin(an) * rr); } c.closePath(); return; }
+    if (n < 2) return; var V = [], Hh = [];
+    for (i = 0; i < n; i++) { var A = p[Math.max(0, i - 1)], Bp = p[Math.min(n - 1, i + 1)], dx = Bp.x - A.x, dy = Bp.y - A.y, d = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / d, ny = dx / d;
+      var sp = Math.min(1, (i + .6) / 2.2, (n - .4 - i) / 2.2); q = p[i]; var wa = HW * q.a * sp + (kant ? q.ka : 0), wb = HW * q.b * sp + (kant ? q.kb : 0);
+      V.push(q.x + nx * wa, q.y + ny * wa); Hh.push(q.x - nx * wb, q.y - ny * wb); }
+    c.moveTo(V[0], V[1]); for (i = 2; i < V.length; i += 2) c.lineTo(V[i], V[i + 1]); for (i = Hh.length - 2; i >= 0; i -= 2) c.lineTo(Hh[i], Hh[i + 1]); c.closePath(); }
+  function tegn() { c.setTransform(Dp, 0, 0, Dp, 0, 0); c.clearRect(0, 0, S, S); if (!RIFT.length) return;
+    c.save(); c.clip(form);
+    c.fillStyle = '#fff8ea'; c.beginPath(); RIFT.forEach(function (r) { sti(r, 1); }); c.fill();                     // den hvite, revne papirkanten
+    var gr = c.createRadialGradient(S * .5, S * .58, 0, S * .5, S * .58, S * .62); gr.addColorStop(0, '#fffef4'); gr.addColorStop(.5, '#ffe48a'); gr.addColorStop(1, '#f2ad2e');
+    c.beginPath(); RIFT.forEach(function (r) { sti(r, 0); }); c.strokeStyle = 'rgba(150,84,10,.45)'; c.lineWidth = 2.4; c.lineJoin = 'round'; c.stroke(); c.fillStyle = gr; c.fill();   // lyset inni
+    c.restore(); }
+  function strimler(x, y, ux, uy, n) { for (var i = 0; i < n; i++) { var s = Math.random() < .5 ? 1 : -1, v = 2.5 + Math.random() * 4;
+    leggTil({t: 'k', x: x, y: y, vx: -uy * s * v + ux * 2, vy: ux * s * v + uy * 2 - 2.5, w: 12 + Math.random() * 14, h: 4 + Math.random() * 5, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, fl: Math.random() * 6.28, vfl: .12 + Math.random() * .2,
+      c: Math.random() < .75 ? '#c62b36' : '#f1cf7a', c2: '#fff6e6', wob: Math.random() * 6.28, liv: 1, f: .012});
+    papir(x, y, (Math.random() - .5) * 5, -1 - Math.random() * 4, .014); } }
+  function riveFx(cx, cy, ux, uy, d) { var na = performance.now(); if (na - sistLyd > 110) { sistLyd = na; riveLyd(Math.min(1, .5 + d / 40)); vibrer(12); } strimler(cx, cy, ux, uy, d > 30 ? 3 : 1); }
+  function masStart() { clearTimeout(masT); masT = setTimeout(function () { if (!laast && sceneNaa === 'intro') { intro.classList.add('mas'); intro.classList.remove('rort'); } }, 6000); }
+  function pkt(e) { return [(e.clientX - rekt.left) * S / rekt.width, (e.clientY - rekt.top) * S / rekt.height]; }
+  function sjekk(sluppet) { aura.style.transform = 'scale(' + (1 + merket / inne * .45).toFixed(2) + ')';
+    if (frys || laast) return; if (merket / inne >= .58 || riv >= 2.9) klar = true; if (!klar) return;
+    if (sluppet || (AC && AC.state === 'running')) aapne(); else if (!klarT) klarT = setTimeout(aapne, 900); }   // på mobil låses lyden opp først når fingeren slipper
+  function aapne() { if (laast || sceneNaa !== 'intro') return; laast = true; nede = false; clearTimeout(klarT); klarT = 0; clearTimeout(masT); aura.style.transform = ''; intro.classList.remove('mas'); intro.classList.add('rort'); start(); }
+  function ned(e) { if (laast || sceneNaa !== 'intro' || (e.pointerType === 'mouse' && e.button)) return; lydStart();
+    intro.classList.add('rort', 'revet'); intro.classList.remove('mas'); masStart(); rekt = cv.getBoundingClientRect(); if (!rekt.width) return;
+    nede = true; var p = pkt(e); px = sx = p[0]; py = sy = p[1]; dratt = 0; lengde = 0; rift = {p: [rpkt(px, py)]}; RIFT.push(rift); if (iForm(px, py)) merk(px, py, 1); }
+  function dra(e) { if (!nede || laast) return; var p = pkt(e), dx = p[0] - px, dy = p[1] - py, d = Math.sqrt(dx * dx + dy * dy); if (d < 6) return;
+    dratt += d; var n = Math.ceil(d / (HW * .6)); for (var k = 1; k <= n; k++) merk(px + dx * k / n, py + dy * k / n, 1);
+    rift.p.push(rpkt(p[0], p[1])); px = p[0]; py = p[1];
+    if (iForm(px, py)) { lengde += d; riveFx(e.clientX, e.clientY, dx / d, dy / d, d); }
+    tegn(); sjekk(false); }
+  function trykk(x, y, cx, cy) { if (!iForm(x, y)) { var s = STED[trykkNr % STED.length]; x = s[0] * S; y = s[1] * S; cx = rekt.left + x * rekt.width / S; cy = rekt.top + y * rekt.height / S; } trykkNr++;
+    var b = []; for (var i = 0; i < 13; i++) b.push({r: .8 + sl() * .45, k: 2 + sl() * 5}); RIFT.push({p: [{x: x, y: y}], blob: b}); merk(x, y, 1.45); riv += 1; tegn(); riveFx(cx, cy, 0, -1, 40); }
+  function opp(e, avbrutt) { lydStart(); if (!nede || laast) { nede = false; return; } nede = false;
+    if (dratt < 10 && !avbrutt) { RIFT.pop(); trykk(sx, sy, e.clientX, e.clientY); } else riv += Math.min(1, lengde / (S * .5));
+    rift = null; sjekk(true); }
+  function nullstill() { RIFT = []; riv = 0; klar = false; laast = frys; nede = false; trykkNr = 0; fr = 11; clearTimeout(klarT); klarT = 0; aura.style.transform = ''; intro.classList.remove('rort', 'revet', 'mas'); maalOpp(); tegn(); masStart(); }
+  intro.addEventListener('pointerdown', ned); intro.addEventListener('pointermove', dra);
+  intro.addEventListener('pointerup', function (e) { opp(e, false); }); intro.addEventListener('pointercancel', function (e) { opp(e, true); });
+  intro.addEventListener('touchend', function () { lydStart(); }, {passive: true});
+  intro.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lydStart(); aapne(); } });
+  addEventListener('resize', function () { if (sceneNaa === 'intro' && !laast && gaveEl.offsetWidth !== S) nullstill(); });
+  nullstill();
+  /* testkroker: ?riv=0.5 fryser papiret med den andelen revet, ?demo=sveip og ?demo=trykk sender ekte pekerhendelser */
+  function send(type, x, y) { intro.dispatchEvent(new PointerEvent(type, {bubbles: true, clientX: x, clientY: y, pointerId: 1, pointerType: 'touch', isPrimary: true})); }
+  return { nullstill: nullstill,
+    frysVed: function (andel) { frys = laast = true; intro.classList.add('rort', 'revet'); clearTimeout(masT);
+      for (var rad = 0; rad < 8 && merket / inne < andel; rad++) { var r = {p: []}, y0 = S * (.26 + .2 * (rad % 4)) + (rad > 3 ? S * .1 : 0); RIFT.push(r);
+        for (var k = 0; k <= 26 && merket / inne < andel; k++) { var u = rad % 2 ? 1 - k / 26 : k / 26, x = S * (-.05 + 1.1 * u), y = y0 + Math.sin(k * .7 + rad) * S * .03; r.p.push(rpkt(x, y)); merk(x, y, 1); } }
+      tegn(); sjekk(false); console.log('TEST revet=' + (merket / inne).toFixed(2)); },
+    demoSveip: function () { var r = gaveEl.getBoundingClientRect(), steg = [];
+      [.3, .58, .86].forEach(function (ry, n) { var y = r.top + r.height * ry, x = 0; for (var k = 0; k <= 12; k++) { var u = n % 2 ? 1 - k / 12 : k / 12; x = r.left + r.width * (-.08 + 1.16 * u); steg.push([k ? 'pointermove' : 'pointerdown', x, y + Math.sin(k) * 5]); } steg.push(['pointerup', x, y]); });
+      steg.forEach(function (s, i) { setTimeout(function () { send(s[0], s[1], s[2]); if (s[0] === 'pointerup') console.log('TEST sveip ferdig, revet=' + (merket / inne).toFixed(2) + ' aapnet=' + laast); }, 400 + i * 30); }); },
+    demoTrykk: function () { var r = $('.trykk').getBoundingClientRect(); for (var i = 0; i < 3; i++) (function (i) { setTimeout(function () { send('pointerdown', r.left + 30, r.top + 10); send('pointerup', r.left + 30, r.top + 10); console.log('TEST trykk ' + (i + 1) + ', revet=' + (merket / inne).toFixed(2) + ' aapnet=' + laast); }, 400 + i * 350); })(i); } };
+})();
+
+/* fingeren på sofaen i showet */
+$('#show').addEventListener('pointerdown', function (e) { if (!showPaa || (e.pointerType === 'mouse' && e.button)) return; maal(); fNede = true; gniHer(e, true); });
+$('#show').addEventListener('pointermove', function (e) { if (fNede) gniHer(e, false); });
+$('#show').addEventListener('pointerup', function () { fNede = false; });
+$('#show').addEventListener('pointercancel', function () { fNede = false; });
 $('#hopp').addEventListener('click', function () { kjoring++; visKort(); });
-$('#igjen').addEventListener('click', function () { kjoring++; stoppMusikk(); showPaa = false; fest(false); P = []; $('#gave').className = 'gave'; $('#intro').classList.remove('gaar'); scene('intro'); scrollTo(0, 0); setTimeout(kjorShow, 500); });
+$('#igjen').addEventListener('click', function () { kjoring++; stoppMusikk(); showPaa = false; fest(false); P = []; nullstill(); $('#gave').className = 'gave'; $('#intro').classList.remove('gaar'); scene('intro'); scrollTo(0, 0); pakke.nullstill(); });
 document.addEventListener('visibilitychange', function () { if (!AC) return; try { if (document.hidden) AC.suspend(); else AC.resume(); } catch (e) {} });
 sno();
 
@@ -712,8 +859,20 @@ if (STILLE) setInterval(function () { if (showPaa) { ramme++; oppdater(performan
 if (q.get('demo') === 'kort') visKort();
 if (q.get('demo') === 'show') kjorShow();
 if (q.get('demo') === 'sofa') { var tt = +q.get('t') || 0; scene('show'); maal(); oppdater(tt);   // ?demo=sofa&t=ms: sofaen og teksten akkurat da
-  var fase = tt >= T_GAVE ? [L6, ''] : tt >= T_JUL ? [L5, 'stor'] : tt >= T_NY ? [L4, 'stor'] : tt >= 6800 ? [L3, ''] : tt >= 3500 ? [L2, ''] : [L1, ''];
+  var mt = +q.get('tork') || 0;   // &tork=0.4: en fast fingervei som har tørket den andelen av sofaen
+  for (var rd = 0; rd < 6 && rent < mt; rd++) for (var kk = 0; kk <= 40 && rent < mt; kk++) { var uu = rd % 2 ? 1 - kk / 40 : kk / 40; gniTil(20 + uu * 380, 48 + rd * 30 + Math.sin(kk * .5) * 8, kk === 0); }
+  if (mt) { harTorket = true; oppdater(tt); console.log('TEST rent=' + rent.toFixed(2)); }
+  var fase = tt >= T_GAVE ? [L6, ''] : tt >= T_JUL ? [L5, 'stor'] : tt >= T_NY ? [L4, 'stor'] : tKlut < Infinity ? [L3, ''] : tt >= 3500 ? [L2, ''] : [L1, ''];
   tekst(fase[0], fase[1]); if (tt >= T_NY) { $('#sofa').className = 'glad'; fest(true); } }
+// ?riv=0.5 fryser innpakningen halvveis revet. ?demo=sveip sveiper tre ganger over pakken og ?demo=trykk trykker tre ganger (ekte pekerhendelser, så showet starter).
+// ?demo=tork kjører showet og tørker sofaen med en fast fingervei (ekte pekerhendelser); ?demo=sofa&t=8000&tork=0.4 fryser sofaen midt i tørkingen
+if (q.get('riv')) pakke.frysVed(+q.get('riv'));
+if (q.get('demo') === 'sveip') pakke.demoSveip();
+if (q.get('demo') === 'trykk') pakke.demoTrykk();
+if (q.get('demo') === 'tork') { kjorShow(); (function () { var show = $('#show'), n = 0;
+  function send(type, u, v) { maal(); show.dispatchEvent(new PointerEvent(type, {bubbles: true, clientX: R.left + R.width * u, clientY: R.top + R.height * v, pointerId: 1, pointerType: 'touch', isPrimary: true})); }
+  [.25, .45, .65, .82].forEach(function (v, rad) { for (var k = 0; k <= 14; k++) (function (k, i) { setTimeout(function () { var u = rad % 2 ? 1 - k / 14 : k / 14; send(k ? 'pointermove' : 'pointerdown', .04 + u * .92, v + Math.sin(k) * .03);
+    if (k === 14) { send('pointerup', .5, v); console.log('TEST tork rad ' + (rad + 1) + ', rent=' + rent.toFixed(2) + ' klut=' + (tKlut < Infinity)); } }, T_TORK + 900 + i * 60); })(k, n++); }); })(); }
 </script>
 </body>
 </html>

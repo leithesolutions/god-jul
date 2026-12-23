@@ -86,7 +86,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .scene.on{display:flex}
 
 /* ---------- intro ---------- */
-#intro{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 22px 24px;cursor:pointer}
+#intro{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 22px 24px;cursor:pointer;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* pakk opp: riftene i papiret tegnes på et lerret over pakken, og en hånd viser at man skal sveipe */
+#papir{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transition:opacity .25s}
+.gave.rist #papir{animation:rist2 .94s linear both}
+@keyframes rist2{0%{transform:rotate(0)}8%{transform:rotate(-3deg)}16%{transform:rotate(3deg)}24%{transform:rotate(-4deg)}32%{transform:rotate(5deg)}40%{transform:rotate(-6deg)}48%{transform:rotate(7deg)}56%{transform:rotate(-8deg)}64%{transform:rotate(9deg)}72%{transform:rotate(-10deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-10deg)}100%{transform:rotate(0)}}
+.gave.apen #papir{opacity:0}
+#intro.revet .gave:not(.rist):not(.apen),#intro.revet .gave:not(.rist):not(.apen) .g3{animation:none}
+.hand{position:absolute;left:50%;top:50%;z-index:4;margin-left:-.5em;font-size:min(14vw,56px);line-height:1;pointer-events:none;
+  filter:drop-shadow(0 4px 5px rgba(4,8,40,.6));animation:hand 2.3s ease-in-out infinite;transition:opacity .25s}
+@keyframes hand{0%{transform:translate(-1.7em,.1em) rotate(-10deg);opacity:0}14%{opacity:1}66%{transform:translate(1.7em,-.1em) rotate(10deg);opacity:1}82%,100%{transform:translate(1.7em,-.1em) rotate(10deg);opacity:0}}
+#intro.rort .hand,#intro.gaar .hand{opacity:0;animation:none}
+#intro.mas .trykk{animation:puls .7s infinite,mas .7s ease-in-out infinite}
+@keyframes mas{50%{transform:scale(1.12) rotate(-2deg)}}
 #intro.on > :not(.gave){animation:innopp .6s cubic-bezier(.2,.9,.3,1) both}
 #intro.on > :nth-child(3){animation-delay:.12s}
 #intro.on > :nth-child(4){animation-delay:.2s}
@@ -150,7 +163,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes vekk{from{opacity:1;transform:none}to{opacity:0;transform:scale(2.4)}}
 #intro h1{font-size:clamp(29px,8.6vw,44px);font-weight:900;line-height:1.08;text-shadow:3px 3px 0 var(--mork),0 0 26px rgba(255,255,255,.35)}
 #intro p{margin-top:12px;font-size:clamp(17px,4.8vw,20px);font-weight:600;color:#e4ecff;text-shadow:1px 1px 0 var(--mork)}
-.trykk{display:inline-block;position:relative;overflow:hidden;margin-top:22px;padding:16px 32px;border-radius:999px;font-weight:900;font-size:clamp(20px,5.6vw,23px);color:var(--mork);
+.trykk{display:inline-block;position:relative;overflow:hidden;margin-top:22px;padding:15px 18px;border-radius:999px;font-weight:900;font-size:clamp(15px,4.4vw,20px);white-space:nowrap;color:var(--mork);
   background:linear-gradient(#ffec8f,var(--gul) 55%,#ffc42e);border:3px solid var(--mork);box-shadow:0 6px 0 var(--mork),0 0 0 0 rgba(255,216,74,.8);animation:puls 1.3s infinite,dunk 1.3s ease-in-out infinite}
 .trykk::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:skinn 2.6s ease-in-out infinite}
 @keyframes skinn{0%,50%{left:-70%}100%{left:140%}}
@@ -159,7 +172,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .fra{max-width:100%;margin-top:24px;font-size:clamp(18px,5vw,21px);font-weight:800;font-style:italic;color:#fff;text-shadow:2px 2px 0 var(--mork);overflow-wrap:anywhere}
 
 /* ---------- showet ---------- */
-#show{position:fixed;inset:0;overflow:hidden}
+#show{position:fixed;inset:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* boblespillet før finalen: store bobler som stiger opp fra stampen og sprekker når man trykker på dem */
+#pb{position:absolute;inset:0;pointer-events:none}
+.pb{position:absolute;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;pointer-events:auto;cursor:pointer;touch-action:none;will-change:transform;
+  border:2.5px solid #eaffff;box-shadow:0 0 18px rgba(140,250,255,.75),inset -5px -7px 12px rgba(255,255,255,.35),inset 4px 5px 10px rgba(20,159,192,.25);
+  background:radial-gradient(circle at 31% 27%,#fff 0 8%,rgba(255,255,255,0) 19%),radial-gradient(circle at 68% 74%,rgba(255,255,255,.5) 0 4%,rgba(255,255,255,0) 12%),radial-gradient(circle,rgba(190,250,255,.2) 0 50%,rgba(140,240,255,.62) 82%,rgba(255,255,255,.9) 100%)}
+.pb{animation:pbinn .3s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pbinn{from{scale:.2;opacity:0}}
+.pb.popp{pointer-events:none;animation:pbpopp .22s ease-out forwards}
+@keyframes pbpopp{to{scale:1.55;opacity:0}}
+.tips{display:inline-block;padding:9px 20px;border-radius:999px;background:var(--mork);color:#fff;border:3px solid var(--gul);font-weight:900;font-size:clamp(19px,5.6vw,26px);white-space:nowrap;
+  box-shadow:0 0 22px rgba(255,216,74,.6);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both,tipspuls .94s ease-in-out .5s infinite}
+@keyframes tipspuls{50%{transform:scale(1.09)}}
 #show.rist{animation:skjelv .3s linear}
 @keyframes skjelv{0%,100%{transform:none}20%{transform:translate(-9px,6px)}40%{transform:translate(8px,-7px)}60%{transform:translate(-6px,-5px)}80%{transform:translate(5px,6px)}}
 #ord{position:absolute;inset:0}
@@ -287,7 +312,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* rolig modus: prefers-reduced-motion */
 .rolig .nl,.rolig #skudd,.rolig .fyrlys,.rolig .stral,.rolig .sol,.rolig .gull i,.rolig .trykk::after,.rolig .gave,.rolig .g3,.rolig .straale,.rolig .kule svg,.rolig .paere,.rolig .trykk,.rolig .stj,.rolig #maane,.rolig .bolge,.rolig #speil,.rolig .gk-spa,.rolig .glans::before,
-.rolig .spa .hode,.rolig .spa .damp,.rolig .spa .boble,.rolig .spa .flamme,.rolig .spa .lp{animation:none!important}
+.rolig .spa .hode,.rolig .spa .damp,.rolig .spa .boble,.rolig .spa .flamme,.rolig .spa .lp,.rolig .hand,.rolig #papir,.rolig .pb,.rolig #intro.mas .trykk{animation:none!important}
+.rolig .tips{animation:tone .35s both!important}
 .rolig #kort.on .gavekort,.rolig #kort.on .til{animation:tone .35s both!important}
 .rolig .ord .o,.rolig .ord .b,.rolig .kt,.rolig .chip,.rolig .gull,.rolig #spav.inn{animation:tone .35s both!important}
 .rolig .boom .o::before,.rolig .boom .o::after{display:none}
@@ -324,7 +350,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </div>
 <div id="lenke" aria-hidden="true"><svg viewBox="0 0 360 50" preserveAspectRatio="none"><path d="M0 6Q90 44 180 14Q270 44 360 6" fill="none" stroke="#49c07c" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
 
-<section id="intro" class="scene on" role="button" tabindex="0" aria-label="Trykk for å åpne gaven">
+<section id="intro" class="scene on" role="button" tabindex="0" aria-label="Sveip over pakken eller trykk for å åpne gaven">
   <div class="til" id="til">Til dere 🎄</div>
   <div class="gave" id="gave">
     <div class="stral"></div><div class="aura"></div><div class="kjegle"></div>
@@ -338,10 +364,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
           <ellipse cx="60" cy="46" rx="12" ry="11" fill="#fff3a8" stroke="#0a1436" stroke-width="4"/>
         </svg></div></div>
     </div>
+    <canvas id="papir" aria-hidden="true"></canvas>
+    <div class="hand" aria-hidden="true">👆</div>
   </div>
   <h1>Dere har fått en julegave!</h1>
   <p>Skru gjerne på lyden 🔊</p>
-  <div><span class="trykk">Trykk for å åpne</span></div>
+  <div><span class="trykk">Sveip over pakken for å åpne 👆</span></div>
   <div class="fra" id="fra1">Fra Fredrik ♥</div>
 </section>
 
@@ -350,6 +378,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div id="spa"><div class="sol" id="spasol" style="--y:46%;--c:rgba(170,250,255,.26)"></div><div id="spaz"><div id="spav"><div id="spaglod"></div><div id="spab" class="spa"></div></div></div></div>
   <div id="ord" aria-live="polite"></div>
   <div id="info"></div>
+  <div id="pb" aria-hidden="true"></div>
 </section>
 
 <section id="kort" class="scene">
@@ -389,7 +418,7 @@ const navnRa = ren(q.get('navn'), 40);          // navnene står bare i lenken, 
 const fraRa = ren(q.get('fra'), 40) || 'Fredrik';
 const MIDDAG = q.get('middag') === '1';
 const MINDRE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STILLE = !!q.get('stille'), FX = !!q.get('fx');
+const STILLE = !!q.get('stille'), FX = !!q.get('fx'), DEMO = q.get('demo');
 if (MINDRE) document.documentElement.classList.add('rolig');
 $('#til').textContent = $('#til2').textContent = 'Til ' + (navnRa || 'dere') + ' 🎄';
 $('#fra1').textContent = 'Fra ' + fraRa + ' ♥';
@@ -568,6 +597,7 @@ function tegn(dt) {
 let rom = null, romB = null;
 let AC = null, master = null, mutet = false, stoy = null, UT = null, sfx = null, mus = null, pump = null, ekko = null, t0AC = 0, mKlokke = null, mBeat = 0;
 const B = 60 / 128, hz = m => 440 * Math.pow(2, (m - 69) / 12), SLUTT = 80;
+const E = 16;   // boblespillet: 16 taktslag (7,5 s) mellom «Spaopphold for to!» og finalen. Det går alltid videre av seg selv
 function lydStart() {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}  // iPhone: spill selv om lydløs-bryteren er på
   try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); const c = AC.createDynamicsCompressor(); master = AC.createGain(); master.gain.value = mutet ? 0 : .8; master.connect(c); c.connect(AC.destination); }
@@ -611,6 +641,11 @@ function glitter(t) { for (let i = 0; i < 9; i++) tone(t + i * .045, hz(84 + [0,
 function plask(t, v = 1) { const f = brus(t, 'bandpass', 2600, .55 * v, .24, .004, .8); f.frequency.exponentialRampToValueAtTime(450, t + .24); brus(t + .03, 'highpass', 5200, .13 * v, .32, .01); }
 function bobleLyd(t, m = 72, v = 1) { const o = AC.createOscillator(), gn = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(hz(m), t); o.frequency.exponentialRampToValueAtTime(hz(m) * 2.4, t + .09); env(gn, t, .004, .17 * v, .1); o.connect(gn); gn.connect(UT); o.start(t); o.stop(t + .22); }
 function smell() { if (!lydGaar() || !sfx) return; UT = sfx; const t = AC.currentTime + .01; brus(t, 'lowpass', 900, .16, .28); brus(t + .05, 'highpass', 4000, .04, .5); }
+function riveLyd(v = 1) { if (!lydGaar()) return; UT = master; const t = AC.currentTime + .005, d = rnd(.1, .2);   // papir som rives: filtrert støy som stiger i tone
+  const f = brus(t, 'bandpass', rnd(1300, 2000), .22 * v, d, .008, .9); f.frequency.exponentialRampToValueAtTime(rnd(4200, 6000), t + d); brus(t, 'highpass', 5200, .07 * v, d * .8, .004); }
+const POPPTONER = [72, 74, 76, 79, 81, 84, 86, 88, 91, 93, 96];
+function poppLyd(n) { if (!lydGaar()) return; UT = sfx || master; const t = AC.currentTime + .005, m = POPPTONER[(n - 1) % POPPTONER.length] + (st / B >= 48 ? 2 : 0);
+  bobleLyd(t, m - 12, 1.3); klokketone(t, m, .13, .5); brus(t, 'highpass', 6000, .05, .05, .001); }
 function spaLyd() { if (!lydGaar()) return; UT = sfx || master; const t = AC.currentTime + .01; plask(t, .5); [72, 79, 76, 84, 81, 88].forEach((m, i) => bobleLyd(t + .08 + i * .07, m, .8)); klokketone(t + .55, 96, .1); }
 /* «Jingle Bells» (J. L. Pierpont, 1857, fri bruk), refrenget i dansetakt: [tone, antall slag] */
 const MELJ = [[76,1],[76,1],[76,2], [76,1],[76,1],[76,2], [76,1],[79,1],[72,1.5],[74,.5], [76,4],
@@ -659,13 +694,14 @@ function sfxPlan(fra) { const S = (b, f) => { if (b * B >= fra - .02) { UT = sfx
   S(16, t => { spark(t, true); plask(t, 1); glitter(t + .1); tada(t); glitter(t + B); });
   S(17.6, t => svisj(t));
   const BM = [72, 79, 76, 84, 74, 81, 77, 86];
-  for (let b = 16.5, i = 0; b < 24; b += .5, i++) S(b, t => bobleLyd(t, BM[i % 8], .45));
+  for (let b = 16.5, i = 0; b < 24 + E; b += .5, i++) S(b, t => bobleLyd(t, BM[i % 8], b < 24 ? .45 : .3));
   S(20, t => plingKort(t, 88)); if (MIDDAG) S(22, t => plingKort(t, 84));
-  S(23, t => stigning(t, B, .16));
-  S(24, t => { spark(t, true); plask(t, .8); fanfare(t); tada(t, 60, 1.1); klokketone(t, 96, .16, 1.4); glitter(t + B); });
-  S(26, t => glitter(t)); S(31, t => { stigning(t, B, .16); glitter(t); });
-  S(28, t => { pling(t); plask(t, .6); });
-  S(30, t => { [67, 72, 76, 79, 84].forEach((m, i) => tone(t + i * .06, hz(m), .25, 'square', .05, 4200)); krasj(t, .6); }); }
+  S(24, t => { pling(t); plask(t, .5); });   // boblespillet starter
+  S(E + 23, t => stigning(t, B, .16));
+  S(E + 24, t => { spark(t, true); plask(t, .8); fanfare(t); tada(t, 60, 1.1); klokketone(t, 96, .16, 1.4); glitter(t + B); });
+  S(E + 26, t => glitter(t)); S(E + 31, t => { stigning(t, B, .16); glitter(t); });
+  S(E + 28, t => { pling(t); plask(t, .6); });
+  S(E + 30, t => { [67, 72, 76, 79, 84].forEach((m, i) => tone(t + i * .06, hz(m), .25, 'square', .05, 4200)); krasj(t, .6); }); }
 function lydKnapp() { mutet = !mutet; $('#lyd').textContent = mutet ? '🔇' : '🔊'; $('#lyd2').textContent = mutet ? '🔇 Lyden er av' : '🔊 Lyden er på'; $('#lyd2').setAttribute('aria-pressed', String(!mutet));
   if (!AC && !mutet) lydStart(); if (master) master.gain.setValueAtTime(mutet ? 0 : .8, AC.currentTime); }
 $('#lyd').onclick = lydKnapp; $('#lyd2').onclick = lydKnapp;
@@ -701,7 +737,11 @@ function midt(el) { const r = el.getBoundingClientRect(); return {x: r.left + r.
 // vannflaten i en spa-tegning: midtpunkt og halv bredde på skjermen
 function vann(el) { const r = el.getBoundingClientRect(); return {x: r.left + r.width * .472, y: r.top + r.height * .46, b: r.width * .19, w: r.width, top: r.top, bunn: r.bottom}; }
 
-function bygg() { const c = [], pa = (b, f) => c.push({t: b * B, f});
+function bygg() { const c = [], naa = (b, f) => c.push({t: b * B, f}), pa = (b, f) => naa(b >= 24 ? b + E : b, f);   // alt fra finalen (slag 24) er flyttet E slag ut, for boblespillet ligger foran
+  naa(24, spillStart);
+  naa(30, () => { if (!poppet && PB.length) popp(PB[0], false); });   // ingen har trykket: én boble sprekker av seg selv, så de ser hva som skjer
+  naa(34, () => { if (!poppet && PB.length) popp(PB[0], false); });
+  naa(24 + E - .01, spillSlutt);
   pa(0, () => { $('#intro').classList.add('gaar'); gave.className = 'gave rist'; $('#lyd').style.display = 'block'; });
   pa(2, () => { gave.className = 'gave apen'; const r = gave.getBoundingClientRect(); gx = r.left + r.width / 2; gy = r.top + r.height * .42;
     blitz('#fff6c8', .75); if (!AV()) straaler = {x: gx, y: gy, liv: 1, rot: rnd(6)}; ring(gx, gy, '#fff', 7, 15); ring(gx, gy, '#ffd84a', 4, 9);
@@ -788,29 +828,142 @@ function idle(dt) { if (MINDRE || STILLE) return; idleA += dt; idleB += dt; idle
     if (idleC > .3) { idleC = 0; const v = vann($('#gkspa')); if (v.y > 0 && v.y < H) kantBobler(v, 1, .9); } }
   else if (sceneNaa === 'intro' && !showOn && idleB > .3) { idleB = 0; const r = gave.getBoundingClientRect(); glimtRundt(r.left + r.width / 2, r.top + r.height / 2, r.width * .8, 1); } }
 let sistR = performance.now();
-function loop(n) { requestAnimationFrame(loop); const dt = Math.min(.05, Math.max(0, (n - sistR) / 1000)); sistR = n; klokke(); puls(); idle(dt); if (!STILLE || FX) tegn(dt); }
+function loop(n) { requestAnimationFrame(loop); const dt = Math.min(.05, Math.max(0, (n - sistR) / 1000)); sistR = n; klokke(); puls(); idle(dt); spillTikk(dt); if (!STILLE || FX) tegn(dt); }
+
+/* ---------- boblespillet: «Trykk på boblene!» ---------- */
+const pbLag = $('#pb'); let PB = [], spillPaa = false, poppet = 0, sistPB = -1, sistPlask = 0, tipsEl = null;
+function nyPB(start) { if (!spaR) return; const d = Math.round(rnd(58, 84)), x0 = spaR.x + rnd(-spaR.b, spaR.b), xm = rnd(W * .14, W * .86), topp = H * .25, y0 = spaR.y - 6;
+  const p = {el: document.createElement('div'), d, x0, xm, y0, y: y0, topp, vy: rnd(44, 70), ph: rnd(6.28)};
+  if (start !== undefined) p.y = y0 - (y0 - topp - 30) * start;   // de første ligger allerede spredt utover, så det er noe å trykke på med en gang
+  p.el.className = 'pb'; p.el.style.setProperty('--d', d + 'px'); pbLag.appendChild(p.el); p.el._p = p; PB.push(p); plasser(p); }
+function plasser(p) { const u = glatt((p.y0 - p.y) / (p.y0 - p.topp) * 1.6); p.x = p.x0 + (p.xm - p.x0) * u + Math.sin(p.ph) * 7; p.el.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`; }
+function popp(p, bruker) { const i = PB.indexOf(p); if (i < 0) return; PB.splice(i, 1); p.el.classList.add('popp'); setTimeout(() => p.el.remove(), 240);
+  ring(p.x, p.y, '#eaffff', 3, 6); glimtRundt(p.x, p.y, p.d * .7, 4); for (let j = 0; j < 5; j++) boble(p.x + rnd(-p.d, p.d) * .4, p.y + rnd(-p.d, p.d) * .3, 1.3);
+  if (bruker) { poppet++; vibrer(12); poppLyd(poppet); konfetti(p.x, p.y, 7, 7); if (tipsEl) tipsEl.style.animationDuration = '.5s,1.88s'; if (DEMO) console.log('TEST popp=' + poppet + ' igjen=' + PB.length); }
+  else if (lydGaar()) { UT = sfx || master; bobleLyd(AC.currentTime + .005, 79, .8); } }
+function spillStart() { spillRydd(); spillPaa = true; sistPB = -1; spaR = vann(spab);
+  tipsEl = document.createElement('div'); tipsEl.className = 'tips'; tipsEl.textContent = 'Trykk på boblene! 👆'; $('#info').appendChild(tipsEl);
+  [.12, .3, .48, .66, .84, 1].forEach(s => nyPB(s)); }
+function spillSlutt() { spillPaa = false; if (tipsEl) { tipsEl.remove(); tipsEl = null; } PB.slice().forEach((p, i) => setTimeout(() => popp(p, false), SEN || STILLE ? 0 : i * 45)); }
+function spillRydd() { spillPaa = false; poppet = 0; PB = []; pbLag.innerHTML = ''; if (tipsEl) { tipsEl.remove(); tipsEl = null; } }
+function spillTikk(dt) { if (!PB.length && !spillPaa) return; if (frys || MINDRE || !klokkeGaar) return;
+  const steg = Math.floor(st / B * 2); if (spillPaa && steg !== sistPB) { sistPB = steg; if (PB.length < 9) nyPB(); }
+  for (let i = PB.length - 1; i >= 0; i--) { const p = PB[i]; p.y -= p.vy * dt; p.ph += dt * 2.2; if (p.y < p.topp) popp(p, false); else plasser(p); } }
+pbLag.addEventListener('pointerdown', e => { const p = e.target._p; if (p) { e.stopPropagation(); lydStart(); popp(p, true); } });
+// trykk i vannet eller på stampen: det plasker, og det kommer en boble til
+$('#show').addEventListener('pointerdown', e => { if (!spillPaa || !spaR) return; const n = performance.now(); if (n - sistPlask < 220 || e.clientY < spaR.y - spaR.w * .16 || e.clientY > spaR.bunn || Math.abs(e.clientX - spaR.x) > spaR.w * .5) return; sistPlask = n;
+  bobleSprut(spaR.x, spaR.y, spaR.b, 12, 2.4); ring(e.clientX, e.clientY, '#eaffff', 3, 7); vibrer(12); if (PB.length < 10 && !MINDRE) nyPB();
+  if (lydGaar()) { UT = sfx || master; plask(AC.currentTime + .005, .6); } });
 requestAnimationFrame(loop); setInterval(klokke, 100);   // reserve hvis nettleseren struper rAF
 
 function kjorShow(fra = 0) {
   lydStart(); stoppMusikk();
-  ordEl.innerHTML = ''; $('#info').innerHTML = ''; spav.className = ''; spaR = null; sistSteg = -1;
+  spillRydd(); ordEl.innerHTML = ''; $('#info').innerHTML = ''; spav.className = ''; spaR = null; sistSteg = -1;
   spasol.className = 'sol'; gullsol.className = 'sol'; holmer.className = ''; spaz.style.transform = ''; sistKam = '';
   $('#intro').classList.remove('gaar'); gave.className = 'gave'; lys(''); K = []; L = []; straaler = null;
   cues = bygg(); ci = 0; st = fra; kSist = performance.now(); acSist = -1; showOn = true; klokkeGaar = true;
   if (AC) { try { nyeBusser(); t0AC = AC.currentTime + .08 - fra; sfxPlan(fra); musikk(fra); } catch (e) { console.error('FEIL: lyd ' + e.message); } } }
 function visKort() {
-  showOn = false; scene('kort'); scrollTo(0, 0); lys('on dempet'); holmer.className = '';
+  showOn = false; spillRydd(); scene('kort'); scrollTo(0, 0); lys('on dempet'); holmer.className = '';
   if (!AV()) { regn(80); setTimeout(() => rakett(W * .24, H * .2, .5, '#f03a55', 1), 250); setTimeout(() => rakett(W * .76, H * .16, .5, 0, 2), 700); setTimeout(() => konfetti(W / 2, H * .3, 50, 12), 1000);
     setTimeout(() => { if (sceneNaa !== 'kort') return; const v = vann($('#gkspa')); kantBobler(v, 12, 2); }, 1400); }
   if (lydGaar() && sfx && !SEN) { UT = sfx; const t = AC.currentTime + .03; krasj(t, .5); pling(t); svisj(t + .15); }
   vibrer(30); }
 function start() { if (showOn || sceneNaa !== 'intro') return; kjorShow(0); }
-$('#intro').addEventListener('click', start);
-$('#intro').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } });
+
+/* ---------- pakk opp gaven: sveip over pakken, så rives papiret langs fingeren. Trykk virker også (tre trykk åpner) ---------- */
+const pakke = (() => {
+  const intro = $('#intro'), cv = $('#papir'), c = cv.getContext('2d'), aura = gave.querySelector('.aura');
+  let S = 1, HW = 1, Dp = 1, form = null, sider = [], kanter = [], RIFT = [], celle = [], inne = 1, merket = 0, riv = 0;
+  let klar = false, laast = false, fryst = false, nede = false, rift = null, rekt = null, lengde = 0, dratt = 0, px = 0, py = 0, sx = 0, sy = 0, sistLyd = 0, masT = 0, klarT = 0, trykkNr = 0, fr = 11;
+  const NC = 12, STED = [[.4, .7], [.64, .58], [.5, .36], [.36, .52], [.6, .76]];
+  const sl = () => { fr = (fr * 16807) % 2147483647; return fr / 2147483647; };
+  // esken står skrått i 3D (rotateX(-18deg) rotateY(-32deg), perspektiv 900 px): regn ut hvor hjørnene havner på skjermen
+  const proj = (x, y, z) => { const ay = -32 * Math.PI / 180, ax = -18 * Math.PI / 180, x1 = x * Math.cos(ay) + z * Math.sin(ay), z1 = -x * Math.sin(ay) + z * Math.cos(ay),
+    y2 = y * Math.cos(ax) - z1 * Math.sin(ax), z2 = y * Math.sin(ax) + z1 * Math.cos(ax), f = 900 / (900 - z2); return [S / 2 + x1 * f, S / 2 + y2 * f]; };
+  const kryss = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  function skrog(pts) { const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), ned = [], opp = [];
+    for (const q of p) { while (ned.length > 1 && kryss(ned[ned.length - 2], ned[ned.length - 1], q) <= 0) ned.pop(); ned.push(q); }
+    for (const q of p.slice().reverse()) { while (opp.length > 1 && kryss(opp[opp.length - 2], opp[opp.length - 1], q) <= 0) opp.pop(); opp.push(q); }
+    return ned.slice(0, -1).concat(opp.slice(0, -1)); }
+  function kloss(w, y1, y2) { const h = w / 2, P = []; for (const x of [-h, h]) for (const y of [y1, y2]) for (const z of [-h, h]) P.push(proj(x, y, z));
+    const sk = skrog(P); form.moveTo(sk[0][0], sk[0][1]); for (let i = 1; i < sk.length; i++) form.lineTo(sk[i][0], sk[i][1]); form.closePath();
+    sider.push([proj(h, y1, h), proj(h, y1, -h), proj(h, y2, -h), proj(h, y2, h)]);                       // den mørke høyresiden
+    kanter.push([proj(h, y1, h), proj(h, y2, h)], [proj(-h, y1, h), proj(h, y1, h), proj(h, y1, -h)]); }   // hjørnet foran og kanten øverst
+  const iForm = (x, y) => { c.setTransform(1, 0, 0, 1, 0, 0); return c.isPointInPath(form, x, y); };
+  function maalOpp() { S = gave.offsetWidth || 220; HW = S * .115; Dp = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(S * Dp);
+    form = new Path2D(); sider = []; kanter = []; kloss(S * .6, S * (.14 - .25), S * (.14 + .25)); kloss(S * .68, S * (-.155 - .065), S * (-.155 + .065));
+    celle = []; inne = 0; merket = 0;
+    for (let j = 0; j < NC; j++) for (let i = 0; i < NC; i++) { const inn = iForm((i + .5) * S / NC, (j + .5) * S / NC); celle.push(inn ? 1 : 0); if (inn) inne++; }
+    if (!inne) inne = 1; }
+  function merk(x, y, f) { const rad = HW * f * 1.08; for (let j = 0; j < NC; j++) for (let i = 0; i < NC; i++) { const n = j * NC + i; if (celle[n] !== 1) continue;
+    const dx = (i + .5) * S / NC - x, dy = (j + .5) * S / NC - y; if (dx * dx + dy * dy < rad * rad) { celle[n] = 2; merket++; } } }
+  const rpkt = (x, y) => ({x, y, a: .82 + sl() * .36, b: .82 + sl() * .36, ka: 2 + sl() * 5, kb: 2 + sl() * 5});
+  function sti(r, kant) { const p = r.p, n = p.length;
+    if (r.blob) { const q = p[0]; r.blob.forEach((bl, i) => { const an = i / r.blob.length * 6.283, rr = HW * 1.45 * bl.r + (kant ? bl.k : 0); c[i ? 'lineTo' : 'moveTo'](q.x + Math.cos(an) * rr, q.y + Math.sin(an) * rr); }); c.closePath(); return; }
+    if (n < 2) return; const V = [], Hh = [];
+    for (let i = 0; i < n; i++) { const A = p[Math.max(0, i - 1)], Bp = p[Math.min(n - 1, i + 1)], dx = Bp.x - A.x, dy = Bp.y - A.y, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
+      const sp = Math.min(1, (i + .6) / 2.2, (n - .4 - i) / 2.2), q = p[i], wa = HW * q.a * sp + (kant ? q.ka : 0), wb = HW * q.b * sp + (kant ? q.kb : 0);
+      V.push(q.x + nx * wa, q.y + ny * wa); Hh.push(q.x - nx * wb, q.y - ny * wb); }
+    c.moveTo(V[0], V[1]); for (let i = 2; i < V.length; i += 2) c.lineTo(V[i], V[i + 1]); for (let i = Hh.length - 2; i >= 0; i -= 2) c.lineTo(Hh[i], Hh[i + 1]); c.closePath(); }
+  function tegnRift() { c.setTransform(Dp, 0, 0, Dp, 0, 0); c.clearRect(0, 0, S, S); if (!RIFT.length) return;
+    c.save(); c.clip(form);
+    c.fillStyle = '#fffaf0'; c.beginPath(); RIFT.forEach(r => sti(r, 1)); c.fill();                                  // den hvite, revne papirkanten
+    const gr = c.createRadialGradient(S * .5, S * .55, 0, S * .5, S * .55, S * .5); gr.addColorStop(0, '#fffef2'); gr.addColorStop(.55, '#ffe56e'); gr.addColorStop(1, '#ffb31f');
+    c.beginPath(); RIFT.forEach(r => sti(r, 0)); c.strokeStyle = 'rgba(10,20,54,.55)'; c.lineWidth = 2.6; c.lineJoin = 'round'; c.stroke(); c.fillStyle = gr; c.fill();   // lyset inni
+    c.globalCompositeOperation = 'source-atop';                                                                     // behold eskens form i lyset: mørkere høyreside og kanter
+    c.fillStyle = 'rgba(214,112,0,.3)'; sider.forEach(s => { c.beginPath(); s.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0], q[1])); c.closePath(); c.fill(); });
+    c.strokeStyle = 'rgba(160,84,0,.5)'; c.lineWidth = 1.6; kanter.forEach(k => { c.beginPath(); k.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0], q[1])); c.stroke(); });
+    c.restore(); }
+  function strimler(x, y, ux, uy, n) { if (AV()) return; for (let i = 0; i < n; i++) { const s = Math.random() < .5 ? 1 : -1, v = rnd(2.5, 6.5);
+    if (K.length < MAXK) K.push({form: 0, x, y, vx: -uy * s * v + ux * 2, vy: ux * s * v + uy * 2 - 2.5, z: 1, gr: .15, w: rnd(12, 26), h: rnd(4, 9), r: rnd(6.28), vr: rnd(-.2, .2), fl: rnd(6.28), vfl: rnd(.12, .32),
+      c: Math.random() < .7 ? '#f03a55' : '#ffd84a', c2: '#fff', liv: 1, f: .012, wob: rnd(6.28), hale: null}); }
+    konfetti(x, y, n + 1, 6, 3.4, -Math.PI / 2, 0); }
+  function riveFx(cx, cy, ux, uy, d) { const na = performance.now(); if (na - sistLyd > 110) { sistLyd = na; riveLyd(Math.min(1, .5 + d / 40)); vibrer(12); } strimler(cx, cy, ux, uy, d > 30 ? 3 : 1); }
+  function masStart() { clearTimeout(masT); masT = setTimeout(() => { if (!laast && sceneNaa === 'intro') { intro.classList.add('mas'); intro.classList.remove('rort'); } }, 6000); }
+  const pkt = e => [(e.clientX - rekt.left) * S / rekt.width, (e.clientY - rekt.top) * S / rekt.height];
+  function sjekk(sluppet) { aura.style.transform = `scale(${(1 + merket / inne * .4).toFixed(2)})`;
+    if (fryst || laast) return; if (merket / inne >= .58 || riv >= 2.9) klar = true; if (!klar) return;
+    if (sluppet || lydGaar()) aapne(); else if (!klarT) klarT = setTimeout(aapne, 900); }   // på mobil låses lyden opp først når fingeren slipper
+  function aapne() { if (laast || sceneNaa !== 'intro' || showOn) return; laast = true; nede = false; clearTimeout(klarT); klarT = 0; clearTimeout(masT); aura.style.transform = ''; intro.classList.remove('mas'); intro.classList.add('rort'); start(); }
+  function ned(e) { if (laast || sceneNaa !== 'intro' || (e.pointerType === 'mouse' && e.button)) return; lydStart();
+    intro.classList.add('rort', 'revet'); intro.classList.remove('mas'); masStart(); rekt = cv.getBoundingClientRect(); if (!rekt.width) return;
+    nede = true; const p = pkt(e); px = sx = p[0]; py = sy = p[1]; dratt = 0; lengde = 0; rift = {p: [rpkt(px, py)]}; RIFT.push(rift); if (iForm(px, py)) merk(px, py, 1); }
+  function dra(e) { if (!nede || laast) return; const p = pkt(e), dx = p[0] - px, dy = p[1] - py, d = Math.hypot(dx, dy); if (d < 6) return;
+    dratt += d; const n = Math.ceil(d / (HW * .6)); for (let k = 1; k <= n; k++) merk(px + dx * k / n, py + dy * k / n, 1);
+    rift.p.push(rpkt(p[0], p[1])); px = p[0]; py = p[1];
+    if (iForm(px, py)) { lengde += d; riveFx(e.clientX, e.clientY, dx / d, dy / d, d); }
+    tegnRift(); sjekk(false); }
+  function trykk(x, y, cx, cy) { if (!iForm(x, y)) { const s = STED[trykkNr % STED.length]; x = s[0] * S; y = s[1] * S; cx = rekt.left + x * rekt.width / S; cy = rekt.top + y * rekt.height / S; } trykkNr++;
+    const b = []; for (let i = 0; i < 13; i++) b.push({r: .8 + sl() * .45, k: 2 + sl() * 5}); RIFT.push({p: [{x, y}], blob: b}); merk(x, y, 1.45); riv += 1; tegnRift(); riveFx(cx, cy, 0, -1, 40); }
+  function opp(e, avbrutt) { lydStart(); if (!nede || laast) { nede = false; return; } nede = false;
+    if (dratt < 10 && !avbrutt) { RIFT.pop(); trykk(sx, sy, e.clientX, e.clientY); } else riv += Math.min(1, lengde / (S * .4));
+    rift = null; sjekk(true); }
+  function nullstill() { RIFT = []; riv = 0; klar = false; laast = fryst; nede = false; trykkNr = 0; fr = 11; clearTimeout(klarT); klarT = 0; aura.style.transform = ''; intro.classList.remove('rort', 'revet', 'mas'); maalOpp(); tegnRift(); masStart(); }
+  intro.addEventListener('pointerdown', ned); intro.addEventListener('pointermove', dra);
+  intro.addEventListener('pointerup', e => opp(e, false)); intro.addEventListener('pointercancel', e => opp(e, true));
+  intro.addEventListener('touchend', () => lydStart(), {passive: true});
+  intro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lydStart(); aapne(); } });
+  addEventListener('resize', () => { if (sceneNaa === 'intro' && !laast && gave.offsetWidth !== S) nullstill(); });
+  nullstill();
+  /* testkroker: ?riv=0.5 fryser papiret med den andelen revet, ?demo=sveip og ?demo=trykk sender ekte pekerhendelser */
+  const send = (type, x, y) => intro.dispatchEvent(new PointerEvent(type, {bubbles: true, clientX: x, clientY: y, pointerId: 1, pointerType: 'touch', isPrimary: true}));
+  const andel = () => (merket / inne).toFixed(2);
+  return { nullstill,
+    frysVed(maal) { fryst = laast = true; intro.classList.add('rort', 'revet'); clearTimeout(masT);
+      for (let rad = 0; rad < 8 && merket / inne < maal; rad++) { const r = {p: []}, y0 = S * (.3 + .17 * (rad % 4)) + (rad > 3 ? S * .08 : 0); RIFT.push(r);
+        for (let k = 0; k <= 26 && merket / inne < maal; k++) { const u = rad % 2 ? 1 - k / 26 : k / 26, x = S * (.02 + .96 * u), y = y0 + Math.sin(k * .7 + rad) * S * .03; r.p.push(rpkt(x, y)); merk(x, y, 1); } }
+      tegnRift(); sjekk(false); console.log('TEST revet=' + andel()); },
+    demoSveip() { const r = gave.getBoundingClientRect(), steg = [];
+      [.36, .56, .76].forEach((ry, n) => { const y = r.top + r.height * ry; let x = 0; for (let k = 0; k <= 12; k++) { const u = n % 2 ? 1 - k / 12 : k / 12; x = r.left + r.width * (.02 + .96 * u); steg.push([k ? 'pointermove' : 'pointerdown', x, y + Math.sin(k) * 5]); } steg.push(['pointerup', x, y]); });
+      steg.forEach((s, i) => setTimeout(() => { send(s[0], s[1], s[2]); if (s[0] === 'pointerup') console.log('TEST sveip ferdig, revet=' + andel() + ' aapnet=' + laast); }, 400 + i * 30)); },
+    demoTrykk() { const r = $('.trykk').getBoundingClientRect(); for (let i = 0; i < 3; i++) setTimeout(() => { send('pointerdown', r.left + 30, r.top + 10); send('pointerup', r.left + 30, r.top + 10); console.log('TEST trykk ' + (i + 1) + ', revet=' + andel() + ' aapnet=' + laast); }, 400 + i * 350); } };
+})();
+
 $('#hopp').addEventListener('click', () => { showOn = false; if (AC && sfx) { drep(sfx); sfx = nyBuss(); } visKort(); });
+// «Se det en gang til»: tilbake til en hel, innpakket gave som må pakkes opp på nytt
 $('#igjen').addEventListener('click', () => { lydStart(); stoppMusikk(); drep(mus); mus = null; klokkeGaar = false; const p = $('#kort'); p.classList.add('farvel');
-  setTimeout(() => { p.classList.remove('farvel'); lys(''); K = []; L = []; $('#intro').classList.remove('gaar'); gave.className = 'gave inn'; scene('intro'); scrollTo(0, 0);
-    setTimeout(() => { if (sceneNaa === 'intro' && !showOn) kjorShow(0); }, 750); }, STILLE ? 0 : 360); });
+  setTimeout(() => { p.classList.remove('farvel'); lys(''); K = []; L = []; spillRydd(); $('#intro').classList.remove('gaar'); gave.className = 'gave inn'; scene('intro'); scrollTo(0, 0); pakke.nullstill(); }, STILLE ? 0 : 360); });
 // trykk på bildet på kortet: det plasker, bobler og drysser litt
 $('#gkbilde').addEventListener('click', () => { lydStart(); spaLyd(); const v = vann($('#gkspa')); bobleSprut(v.x, v.y, v.b, 22, 2.2); konfetti(v.x, v.y, 24, 11); glimtRundt(v.x, v.y, v.w * .4, 6); vibrer(15); });
 
@@ -820,7 +973,14 @@ if (STILLE) { const s = document.createElement('style'); s.textContent = '*,*::b
 if (q.get('demo') === 'kort') visKort();
 if (q.get('demo') === 'show') { frys = STILLE && q.get('t') !== null && !FX; kjorShow(Math.max(0, +(q.get('t') || 0)) / 1000); }
 if (q.get('demo') === 'spa') { frys = true; kjorShow(22.5 * B); }
-if (q.get('demo') === 'slutt') { frys = true; kjorShow(26.5 * B); }
+if (q.get('demo') === 'slutt') { frys = true; kjorShow((26.5 + E) * B); }
+// ?riv=0.5 fryser innpakningen halvveis revet. ?demo=sveip sveiper tre ganger over pakken og ?demo=trykk trykker tre ganger (ekte pekerhendelser, så showet starter).
+// ?demo=bobler fryser boblespillet, og &pop=3 trykker på tre av boblene (ekte pekerhendelser)
+if (q.get('riv')) pakke.frysVed(+q.get('riv'));
+if (DEMO === 'sveip') pakke.demoSveip();
+if (DEMO === 'trykk') pakke.demoTrykk();
+if (DEMO === 'bobler') { frys = true; kjorShow(29 * B);
+  setTimeout(() => { console.log('TEST bobler=' + PB.length + ' spill=' + spillPaa); for (let i = 0; i < (+q.get('pop') || 0); i++) { const p = PB[PB.length - 1]; if (p) p.el.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, clientX: p.x, clientY: p.y, pointerId: 1, pointerType: 'touch', isPrimary: true})); } }, 500); }
 </script>
 </body>
 </html>
