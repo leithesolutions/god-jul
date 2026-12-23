@@ -57,7 +57,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .scene.on{display:flex}
 
 /* ---------- intro ---------- */
-#intro{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
+#intro{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}
+/* gavepapiret: et lerret oppå esken som rives i stykker der fingeren stryker */
+.papir{position:absolute;left:-5%;top:-5%;width:110%;height:110%;z-index:2;pointer-events:none;transition:opacity .28s,transform .28s}
+.papir.av{opacity:0;transform:scale(1.3) rotate(5deg)}
+.finger{position:absolute;left:50%;top:50%;z-index:3;font-size:calc(var(--S)*.3);line-height:1;pointer-events:none;transform:translate(-50%,-10%);
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));animation:stryk 2.4s ease-in-out infinite}
+@keyframes stryk{0%{transform:translate(-190%,15%) rotate(-14deg);opacity:0}14%{opacity:1}62%{transform:translate(70%,-30%) rotate(10deg);opacity:1}80%,100%{transform:translate(90%,-36%) rotate(10deg);opacity:0}}
+.finger.skjult{display:none}
+.trykk.mas{animation:puls 1.6s infinite,napp .8s ease-in-out infinite}
+@keyframes napp{0%,100%{transform:none}30%{transform:scale(1.13) rotate(-2deg)}60%{transform:scale(1.04) rotate(2deg)}}
 #intro.on > :not(.gave){animation:innopp .6s cubic-bezier(.2,.9,.3,1) both}
 #intro.on > :nth-child(3){animation-delay:.12s}
 #intro.on > :nth-child(4){animation-delay:.2s}
@@ -116,7 +126,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes vekk{from{opacity:1;transform:none}to{opacity:0;transform:scale(2.4)}}
 #intro h1{font-size:clamp(28px,8.5vw,44px);font-weight:900;line-height:1.05;text-shadow:0 0 26px rgba(255,47,179,.55)}
 #intro p{margin-top:12px;font-size:clamp(16px,4.6vw,20px);color:#e6d9ff}
-.trykk{display:inline-block;margin-top:24px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:18px;color:var(--mork);
+.trykk{display:inline-block;margin-top:24px;padding:14px 22px;border-radius:999px;font-weight:800;font-size:clamp(15px,4.5vw,18px);white-space:nowrap;color:var(--mork);
   background:var(--gul);box-shadow:0 0 0 0 rgba(255,230,0,.7);animation:puls 1.6s infinite}
 @keyframes puls{70%{box-shadow:0 0 0 18px rgba(255,230,0,0)}100%{box-shadow:0 0 0 0 rgba(255,230,0,0)}}
 .fra{margin-top:22px;font-size:15px;color:#bfa9e8}
@@ -183,6 +193,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #pass{flex-direction:column;align-items:center;min-height:100vh;min-height:100svh;
   padding:calc(84px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));text-align:center;transition:opacity .34s,transform .34s}
 #pass.farvel{opacity:0;transform:scale(.96)}
+/* billettene venter over skjermen til hun sveiper ned (eller det har gått noen sekunder) */
+#pass.venter{height:100vh;height:100svh;min-height:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+#pass.venter .heng{visibility:hidden;animation:none!important}
+#pass.venter .hint,#pass.venter .knapper,#pass.venter footer{visibility:hidden}
+#dra{display:none;position:fixed;left:0;right:0;top:50%;z-index:3;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
+#pass.venter #dra{display:flex}
+.drafinger{font-size:54px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));animation:dra 1.3s ease-in-out infinite}
+@keyframes dra{0%{transform:translateY(-34px);opacity:0}20%{opacity:1}70%{transform:translateY(40px);opacity:1}100%{transform:translateY(52px);opacity:0}}
+.dratekst{padding:10px 20px;border-radius:999px;background:var(--gul);color:var(--mork);font-weight:800;font-size:clamp(17px,5vw,21px);box-shadow:0 0 0 0 rgba(255,230,0,.7);animation:puls 1.6s infinite}
 #pass.on .topp > *{animation:innopp .6s cubic-bezier(.2,.9,.3,1) both}
 #pass.on .topp > :nth-child(2){animation-delay:.12s}
 #pass.on .topp > :nth-child(3){animation-delay:.24s}
@@ -260,6 +279,9 @@ footer b{color:#fff}
 /* rolig modus: prefers-reduced-motion */
 .rolig .gave,.rolig .g3,.rolig .straale,.rolig .kule::before,.rolig .kule::after,.rolig .ticker div,.rolig .midt .vip,.rolig .hode,.rolig .stj,.rolig .trykk{animation:none!important}
 .rolig #pass.on .heng{animation:none!important}
+.rolig .finger,.rolig .drafinger,.rolig .dratekst,.rolig .trykk.mas{animation:none!important}
+.rolig .trykk.mas{box-shadow:0 0 0 6px rgba(255,255,255,.65)}
+.rolig .papir{transition:none}
 .rolig .ord .o,.rolig .ord .b,.rolig .chip,.rolig .liten .gull,.rolig .tut{animation:tone .35s both!important}
 .rolig .boom .o::before,.rolig .boom .o::after{display:none}
 @keyframes tone{from{opacity:0}}
@@ -297,7 +319,7 @@ footer b{color:#fff}
   <div class="kule" id="kule"></div>
 </div>
 
-<section id="intro" class="scene on" role="button" aria-label="Trykk for å åpne gaven">
+<section id="intro" class="scene on" role="button" tabindex="0" aria-label="Sveip over pakken for å åpne gaven">
   <div class="til" id="til">Til deg 🎄</div>
   <div class="gave" id="gave">
     <div class="aura"></div><div class="kjegle"></div>
@@ -305,10 +327,12 @@ footer b{color:#fff}
       <div class="kasse"><i class="f ba"></i><i class="f ve"></i><i class="f ho"></i><i class="f fr"></i><i class="inni"></i></div>
       <div class="lokk3"><i class="l ba"></i><i class="l ve"></i><i class="l ho"></i><i class="l fr"></i><i class="lb"></i><i class="lt"></i><div class="sloyfe">🎀</div></div>
     </div>
+    <canvas class="papir" id="papir" aria-hidden="true"></canvas>
+    <div class="finger" id="finger" aria-hidden="true">👆</div>
   </div>
   <h1>Du har fått en gave fra kjæresten&nbsp;din!</h1>
   <p>Skru opp lyden 🔊</p>
-  <div><span class="trykk">Trykk for å åpne</span></div>
+  <div><span class="trykk">Sveip over pakken for å åpne 👆</span></div>
   <div class="fra">Fra Fredrik ♥</div>
 </section>
 
@@ -332,6 +356,7 @@ footer b{color:#fff}
     <h2>Du + meg på <span>VENGABOYS</span>!</h2>
     <div id="nedtelling"></div>
   </div>
+  <div id="dra"><div class="drafinger" aria-hidden="true">👇</div><div class="dratekst">Sveip ned for billettene</div></div>
   <div class="passer" id="passer"></div>
   <p class="hint">👆 Trykk på en billett for å snu den</p>
   <div class="knapper">
@@ -642,7 +667,7 @@ function bygg() { const c = [], pa = (b, f) => c.push({t: b * B, f});
   // beat 24: bare fest, ingen «backstage-pass»-tekst (de har vanlige billetter, Fredrik 22.12)
   pa(24, () => { blitz('#fff3b0', .5); konfetti(W / 2, H * .36, 80, 15); konfetti(W / 2, -10, 40, 6, 3, Math.PI / 2, 1); ring(W / 2, H * .34, '#ffe600', 5, 15); });
   pa(25, () => { rakett(W * .2, H * .16, B); rakett(W * .8, H * .2, B * 1.5); });
-  pa(28, () => { blitz('#fff', .45); visPass(); });
+  pa(28, () => { blitz('#fff', .45); visPass(true); });   // true: billettene venter til hun sveiper ned
   return c; }
 
 function bussTegn() { const b = st / B;
@@ -678,24 +703,134 @@ requestAnimationFrame(loop); setInterval(klokke, 100);   // reserve hvis nettles
 
 function kjorShow(fra = 0) {
   lydStart(); stoppMusikk();
+  apnet = true; nede = false; ventSlipp = false; clearTimeout(ventT); papirVekk(); fingerEl.classList.add('skjult'); hintEl.classList.remove('mas');
+  clearTimeout(draT); passEl.classList.remove('venter');
   ordEl.innerHTML = ''; $('#info').innerHTML = ''; document.querySelectorAll('.tut').forEach(t => t.remove()); bussEl.style.transform = 'translate3d(-130%,0,0)'; bussUte = true; bussW = 0;
   $('#intro').classList.remove('gaar'); gave.className = 'gave'; lys(''); K = []; L = []; straaler = null;
   cues = bygg(); ci = 0; st = fra; kSist = performance.now(); acSist = -1; showOn = true; klokkeGaar = true;
   if (AC) { try { nyeBusser(); t0AC = AC.currentTime + .08 - fra; sfxPlan(fra); musikk(fra); } catch (e) { console.error('FEIL: lyd ' + e.message); } } }
-function visPass() {
+/* ---------- billettene: på slutten av showet sveiper hun ned for å hente dem (går av seg selv etter 7 s) ---------- */
+const passEl = $('#pass');
+let draT = null, draY = null;
+function visPass(vent = false) {
   showOn = false; scene('pass'); scrollTo(0, 0); lys('on'); gyroStart(false);
-  if (!AV()) { regn(80); setTimeout(() => rakett(W * .24, H * .2, .5), 250); setTimeout(() => rakett(W * .76, H * .16, .5), 700); setTimeout(() => konfetti(W / 2, H * .3, 50, 12), 1000); }
-  if (lydGaar() && sfx && !SEN) { UT = sfx; const t = AC.currentTime + .03; krasj(t, .5); pling(t); svisj(t + .15); svisj(t + .75); }
+  if (!AV()) regn(80);
+  if (lydGaar() && sfx && !SEN) { UT = sfx; const t = AC.currentTime + .03; krasj(t, .5); pling(t); }
+  clearTimeout(draT); draY = null;
+  if (vent && !SEN) { passEl.classList.add('venter'); draT = setTimeout(billettFall, 7000); vibrer(30); }
+  else { passEl.classList.remove('venter'); fallFx(false); } }
+function fallFx(selv) {
+  if (!AV()) { setTimeout(() => rakett(W * .24, H * .2, .5), 250); setTimeout(() => rakett(W * .76, H * .16, .5), 700); setTimeout(() => konfetti(W / 2, H * .3, 50, 12), 1000); if (selv) konfetti(W / 2, -10, 40, 7, 3, Math.PI / 2); }
+  if (lydGaar() && sfx && !SEN) { UT = sfx; const t = AC.currentTime + .03; svisj(t + .15); svisj(t + .75); if (selv) glitter(t); }
   vibrer(30); }
-$('#intro').addEventListener('click', () => { if (showOn || sceneNaa !== 'intro') return; kjorShow(0); });
+function billettFall() { if (!passEl.classList.contains('venter')) return; clearTimeout(draT); draY = null; passEl.classList.remove('venter'); fallFx(true); }
+passEl.addEventListener('pointerdown', e => { if (passEl.classList.contains('venter')) draY = e.clientY; });
+passEl.addEventListener('pointermove', e => { if (draY !== null && e.clientY - draY > 32) billettFall(); });
+['pointerup', 'pointercancel'].forEach(n => passEl.addEventListener(n, () => { if (draY !== null) billettFall(); }));   // et vanlig trykk slipper dem også ned
+
+/* ---------- pakk opp: sveip (eller trykk) for å rive av gavepapiret ---------- */
+const introEl = $('#intro'), pc = $('#papir'), pg = pc.getContext('2d'), fingerEl = $('#finger'), hintEl = $('.trykk');
+const PN = 10, RIVMAAL = .58, PAPIRF = ['#3d7bff', '#7a3df0', '#9b1fe8', '#ffe600'];
+let celle = new Uint8Array(PN * PN), revet = 0, rivTrykk = 0, apnet = false, rivFrys = false, nede = false, dro = 0, sx = 0, sy = 0, lx = 0, ly = 0, sistRivFx = 0, sistRort = performance.now(), ventSlipp = false, ventT = null;
+function papirTegn() { const P = pc.width, c = pg, m = P * .035, r = P * .08, a = P - 2 * m;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, P, P);
+  const form = () => { c.beginPath(); c.moveTo(m + r, m); c.arcTo(m + a, m, m + a, m + a, r); c.arcTo(m + a, m + a, m, m + a, r); c.arcTo(m, m + a, m, m, r); c.arcTo(m, m, m + a, m, r); c.closePath(); };
+  c.save(); form(); c.clip();
+  const gr = c.createLinearGradient(0, 0, P, P); gr.addColorStop(0, '#3d7bff'); gr.addColorStop(1, '#9b1fe8'); c.fillStyle = gr; c.fillRect(0, 0, P, P);
+  c.fillStyle = 'rgba(255,255,255,.09)'; for (let i = -6; i < 6; i++) { const x = i * P * .22; c.beginPath(); c.moveTo(x, 0); c.lineTo(x + P * .09, 0); c.lineTo(x + P * 1.09, P); c.lineTo(x + P, P); c.closePath(); c.fill(); }
+  for (let j = 0; j < 6; j++) for (let i = -1; i < 6; i++) { const x = (i + (j % 2 ? .5 : 0)) * P * .2 + P * .1, y = j * P * .185 + P * .09;
+    if ((i + j) % 2) { c.fillStyle = '#00e5ff'; c.beginPath(); c.arc(x, y, P * .016, 0, 6.3); c.fill(); }
+    else { c.fillStyle = '#ffe600'; c.beginPath(); for (let k = 0; k < 10; k++) { const an = k / 10 * 6.283 - 1.571, rr = P * (k % 2 ? .02 : .046); c.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } c.closePath(); c.fill(); } }
+  // gavebånd i kryss, med sløyfe
+  const bw = P * .085; c.fillStyle = '#ff2fb3'; c.fillRect(P / 2 - bw / 2, 0, bw, P); c.fillRect(0, P / 2 - bw / 2, P, bw);
+  c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect(P / 2 - bw / 2, 0, bw * .28, P); c.fillRect(0, P / 2 - bw / 2, P, bw * .28);
+  c.lineWidth = P * .012; c.strokeStyle = '#2a0050'; c.fillStyle = '#ff5cc8';
+  [-1, 1].forEach(s => { c.beginPath(); c.ellipse(P / 2 + s * P * .1, P / 2 - P * .035, P * .105, P * .06, s * -.45, 0, 6.3); c.fill(); c.stroke(); });
+  c.fillStyle = '#ff9be2'; c.beginPath(); c.arc(P / 2, P / 2, P * .048, 0, 6.3); c.fill(); c.stroke();
+  const gl = c.createLinearGradient(0, 0, 0, P * .5); gl.addColorStop(0, 'rgba(255,255,255,.22)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gl; c.fillRect(0, 0, P, P * .5);
+  c.restore(); form(); c.lineWidth = P * .02; c.strokeStyle = '#2a0050'; c.stroke(); }
+function papirNy() { const S = gave.offsetWidth || 220, d = Math.min(2, devicePixelRatio || 1); pc.width = pc.height = Math.round(S * 1.1 * d);
+  papirTegn(); celle = new Uint8Array(PN * PN); revet = 0; rivTrykk = 0; apnet = false; nede = false; ventSlipp = false; clearTimeout(ventT);
+  pc.classList.remove('av'); pc.style.visibility = ''; fingerEl.classList.remove('skjult'); hintEl.classList.remove('mas'); sistRort = performance.now(); }
+function papirVekk() { if (pc.classList.contains('av')) return; pc.classList.add('av'); setTimeout(() => { if (apnet) pc.style.visibility = 'hidden'; }, 320); }
+const andel = () => revet / (PN * PN);
+// ett riv: et ujevnt hull i papiret med hvit, revet kant
+function riv(px, py, R) { const n = 11, fase = rnd(6.28), pts = [];
+  for (let i = 0; i < n; i++) { const a = fase + i / n * 6.283, rr = R * rnd(.72, 1.12); pts.push(Math.cos(a) * rr, Math.sin(a) * rr); }
+  const poly = k => { pg.beginPath(); for (let i = 0; i < n; i++) pg.lineTo(px + pts[i * 2] * k, py + pts[i * 2 + 1] * k); pg.closePath(); pg.fill(); };
+  pg.globalCompositeOperation = 'source-atop'; pg.fillStyle = '#f4ecff'; poly(1.17);
+  pg.globalCompositeOperation = 'destination-out'; pg.fillStyle = '#000'; poly(1);
+  const P = pc.width, R2 = R * R * .9;
+  for (let j = 0; j < PN; j++) for (let i = 0; i < PN; i++) { if (celle[j * PN + i]) continue; const dx = (i + .5) / PN * P - px, dy = (j + .5) / PN * P - py; if (dx * dx + dy * dy < R2) { celle[j * PN + i] = 1; revet++; } } }
+function rivLangs(x0, y0, x1, y1) { const r = pc.getBoundingClientRect(); if (!r.width) return false; const k = pc.width / r.width, R = pc.width * .125, P = pc.width, f = revet;
+  const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * k / (R * .35)));
+  for (let i = 1; i <= n; i++) { const px = (x0 + (x1 - x0) * i / n - r.left) * k, py = (y0 + (y1 - y0) * i / n - r.top) * k; if (px < -R || py < -R || px > P + R || py > P + R) continue; riv(px, py, R); }
+  return revet > f; }
+function strimmel(x, y, vx, vy) { if (AV()) return; bit(x, y, vx, vy, 0, .011, .22); const p = K[K.length - 1]; p.w = rnd(16, 32); p.h = rnd(5, 9); p.c = tilf(PAPIRF); p.c2 = '#f4ecff'; }
+function riveLyd(v = 1, lang = false) { if (!lydGaar()) return; UT = sfx || master; const t = AC.currentTime + .005, d = lang ? .26 : .1;
+  const f = brus(t, 'bandpass', rnd(2400, 3600), .22 * v, d, .004, .9); f.frequency.exponentialRampToValueAtTime(rnd(600, 1000), t + d); brus(t, 'highpass', 5200, .07 * v, d * .7, .002); }
+function rivFx(x, y, vx, vy, stor) { fingerEl.classList.add('skjult'); const n = performance.now(); if (!stor && n - sistRivFx < 70) return; sistRivFx = n;
+  riveLyd(stor ? 1.3 : 1, stor); vibrer(12);
+  const l = Math.hypot(vx, vy) || 1; for (let i = 0; i < (stor ? 6 : 2); i++) strimmel(x + rnd(-14, 14), y + rnd(-14, 14), vx / l * rnd(1, 4) + rnd(-3, 3), vy / l * rnd(1, 4) - rnd(2, 6));
+  konfetti(x, y, stor ? 8 : 2, 8); }
+// et trykk river av en hel bit; tre trykk åpner alltid pakken
+function trykkRiv(x, y) { const r = pc.getBoundingClientRect(), k = pc.width / r.width, P = pc.width; let px = (x - r.left) * k, py = (y - r.top) * k;
+  const ci = Math.floor(px / P * PN), cj = Math.floor(py / P * PN);
+  if (ci < 0 || cj < 0 || ci >= PN || cj >= PN || celle[cj * PN + ci]) { const ledig = []; for (let i = 0; i < PN * PN; i++) if (!celle[i]) ledig.push(i);
+    if (ledig.length) { const c = tilf(ledig); px = (c % PN + .5) / PN * P; py = (Math.floor(c / PN) + .5) / PN * P; } }
+  riv(px, py, P * .2); for (let i = 0; i < 4; i++) { const a = rnd(6.28); riv(px + Math.cos(a) * P * .16, py + Math.sin(a) * P * .16, P * .12); }
+  rivTrykk++; rivFx(r.left + px / k, r.top + py / k, rnd(-1, 1), -1, true);
+  if (rivTrykk >= 3 || andel() >= RIVMAAL) aapne(); }
+function aapne() { if (apnet || rivFrys || showOn || sceneNaa !== 'intro') return; apnet = true; fingerEl.classList.add('skjult'); hintEl.classList.remove('mas');
+  const r = pc.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; papirVekk();
+  for (let i = 0; i < 26; i++) { const a = rnd(6.28), v = rnd(4, 11); strimmel(cx + Math.cos(a) * r.width * rnd(.1, .45), cy + Math.sin(a) * r.height * rnd(.1, .45), Math.cos(a) * v, Math.sin(a) * v - 3); }
+  konfetti(cx, cy, 30, 14); riveLyd(1.5, true); vibrer(25);
+  if (lydGaar() || !nede) startShow(); else { ventSlipp = true; ventT = setTimeout(startShow, 900); } }   // lyden låses opp når fingeren slipper, så vi venter på det
+function startShow() { clearTimeout(ventT); ventSlipp = false; if (showOn || sceneNaa !== 'intro') return; kjorShow(0); }
+const rort = () => { sistRort = performance.now(); hintEl.classList.remove('mas'); };
+introEl.addEventListener('pointerdown', e => { if (sceneNaa !== 'intro' || showOn) return; lydStart(); rort(); if (apnet || rivFrys) return;
+  nede = true; dro = 0; sx = lx = e.clientX; sy = ly = e.clientY; try { introEl.setPointerCapture(e.pointerId); } catch (_) {} });
+introEl.addEventListener('pointermove', e => { if (!nede || apnet) return; const x = e.clientX, y = e.clientY; dro = Math.max(dro, Math.hypot(x - sx, y - sy)); if (dro < 8) return;
+  rort(); const vx = x - lx, vy = y - ly, traff = rivLangs(lx, ly, x, y); lx = x; ly = y;
+  if (traff) { rivFx(x, y, vx, vy, false); if (andel() >= RIVMAAL) aapne(); } });
+function slipp(e) { if (sceneNaa !== 'intro') return; lydStart(); const var_nede = nede; nede = false; if (ventSlipp) { startShow(); return; }
+  if (var_nede && !apnet && !showOn && dro < 8 && e.type === 'pointerup') trykkRiv(e.clientX, e.clientY); }
+introEl.addEventListener('pointerup', slipp); introEl.addEventListener('pointercancel', slipp);
+introEl.addEventListener('touchend', () => { if (sceneNaa !== 'intro') return; lydStart(); if (ventSlipp) startShow(); }, {passive: true});
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; if (e.target && e.target.closest && e.target.closest('button,a')) return;
+  if (sceneNaa === 'intro' && !showOn && !rivFrys) { e.preventDefault(); lydStart(); nede = false; if (ventSlipp) startShow(); else aapne(); }
+  else if (passEl.classList.contains('venter')) { e.preventDefault(); billettFall(); } });
+// hvis lyden ikke kom i gang ved første berøring, prøver vi igjen på neste
+['pointerup', 'touchend', 'click', 'keydown'].forEach(n => document.addEventListener(n, () => { if (AC && AC.state === 'suspended' && !document.hidden) { try { AC.resume(); } catch (_) {} } }, {capture: true, passive: true}));
+// ingenting skjer på 6 s: hintet pulserer og fingeren viser sveipet igjen
+setInterval(() => { if (sceneNaa === 'intro' && !apnet && !rivFrys && performance.now() - sistRort > 6000) { hintEl.classList.add('mas'); fingerEl.classList.remove('skjult'); } }, 500);
+addEventListener('resize', () => { if (sceneNaa === 'intro' && !apnet && !revet) papirNy(); });
+papirNy();
+
 $('#hopp').addEventListener('click', () => { showOn = false; if (AC && sfx) { drep(sfx); sfx = nyBuss(); } visPass(); });
 $('#igjen').addEventListener('click', () => { lydStart(); stoppMusikk(); drep(mus); mus = null; klokkeGaar = false; const p = $('#pass'); p.classList.add('farvel');
   setTimeout(() => { p.classList.remove('farvel'); document.querySelectorAll('.kort.snudd').forEach(k => k.classList.remove('snudd'));
-    lys(''); K = []; L = []; $('#intro').classList.remove('gaar'); gave.className = 'gave inn'; scene('intro'); scrollTo(0, 0);
-    setTimeout(() => { if (sceneNaa === 'intro' && !showOn) kjorShow(0); }, 750); }, STILLE ? 0 : 360); });
+    lys(''); K = []; L = []; straaler = null; $('#intro').classList.remove('gaar'); gave.className = 'gave inn'; scene('intro'); scrollTo(0, 0); papirNy();   // pakken er pakket inn igjen
+    setTimeout(() => { if (gave.className === 'gave inn') gave.className = 'gave'; }, 650); }, STILLE ? 0 : 360); });
 
 // testmodus: ?demo=pass viser passene rett, ?demo=show kjører showet uten trykk (&t=<ms> hopper inn i showet), ?demo=snudd snur pass 1, &stille=1 skrur av animasjoner
+// ?riv=0.5 fryser papiret halvveis revet, ?demo=sveip sveiper over pakken med syntetiske pekerhendelser (ekte kodevei), ?demo=dra viser «sveip ned for billettene»
 if (STILLE) { const s = document.createElement('style'); s.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}#fx{display:none}'; document.head.appendChild(s); }
+const SVEIP = [[0, .3, 1, .45], [1, .75, 0, .6], [.2, 0, .75, 1], [.9, .05, .3, 1], [0, .5, 1, .52], [.5, 0, .5, 1], [0, .1, 1, .12], [0, .9, 1, .88]];
+if (q.get('riv') !== null) { rivFrys = true; fingerEl.classList.add('skjult'); const maal = Math.min(.97, Math.max(0, +q.get('riv') || 0)), r = pc.getBoundingClientRect();
+  ytre: for (const s of SVEIP) for (let i = 0; i < 24; i++) { if (andel() >= maal) break ytre;
+    rivLangs(r.left + r.width * (s[0] + (s[2] - s[0]) * i / 24), r.top + r.height * (s[1] + (s[3] - s[1]) * i / 24), r.left + r.width * (s[0] + (s[2] - s[0]) * (i + 1) / 24), r.top + r.height * (s[1] + (s[3] - s[1]) * (i + 1) / 24)); } }
+if (q.get('demo') === 'sveip') setTimeout(() => { let n = 0;
+  const send = (type, x, y) => introEl.dispatchEvent(new PointerEvent(type, {bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y}));
+  const strok = () => { if (showOn || sceneNaa !== 'intro' || n >= SVEIP.length) return; const s = SVEIP[n++], r = pc.getBoundingClientRect(), X = f => r.left + r.width * f, Y = f => r.top + r.height * f;
+    send('pointerdown', X(s[0]), Y(s[1]));
+    for (let i = 1; i <= 12; i++) setTimeout(() => send('pointermove', X(s[0] + (s[2] - s[0]) * i / 12), Y(s[1] + (s[3] - s[1]) * i / 12)), i * 22);
+    setTimeout(() => { send('pointerup', X(s[2]), Y(s[3])); setTimeout(strok, 260); }, 13 * 22); };
+  strok(); }, 500);
+if (q.get('demo') === 'trykk') setTimeout(() => { let n = 0; const r = pc.getBoundingClientRect();
+  const ett = () => { if (showOn || n++ >= 3) return; ['pointerdown', 'pointerup'].forEach(t => introEl.dispatchEvent(new PointerEvent(t, {bubbles: true, pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: r.left + r.width * .5, clientY: r.top + r.height * .5}))); setTimeout(ett, 350); }; ett(); }, 500);
+if (q.get('demo') === 'dra') visPass(true);
+if (q.get('demo') === 'igjen') { visPass(); setTimeout(() => $('#igjen').click(), 300); }   // «en gang til»: skal ende på introen med pakken pakket inn igjen
 if (q.get('demo') === 'pass') visPass();
 if (q.get('demo') === 'show') kjorShow(Math.max(0, +(q.get('t') || 0)) / 1000);
 if (q.get('demo') === 'snudd') { visPass(); document.querySelector('.kort').classList.add('snudd'); }
