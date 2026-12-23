@@ -496,10 +496,14 @@ var showPaa = false, festPaa = false, sceneNaa = 'intro', s0 = 0, R = {left: 0, 
 var GULL = ['#ffe9a8', '#f7d774', '#e8b84a', '#fff6d8'];
 var PAPIR = [['#f7d774', '#b98a2a'], ['#fff3c4', '#d9b85a'], ['#e8b84a', '#9a7220'], ['#fffaf0', '#d8cfc0'], ['#f7d774', '#b98a2a'], ['#e0505a', '#8c141d']];
 function maal() { var r = $('#sofa').getBoundingClientRect(); if (r.width) R = r; }
-function storrelse() { D = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; fx.width = W * D; fx.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); maal(); }
+function storrelse() { D = Math.min(1.5, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; fx.width = W * D; fx.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); maal(); }
 addEventListener('resize', storrelse); storrelse();
 function loop() { if (!loopPaa) { loopPaa = true; forrige = performance.now(); requestAnimationFrame(tikk); } }
-function leggTil(p) { if (!TEGN) return; if (P.length > 420) P.shift(); P.push(p); loop(); }
+// sparemodus: går bildene tregt på telefonen, lager vi færre nye partikler til det går jevnt igjen (ved 60 bilder/s skjer ingenting)
+var KVAL = 1, snittMs = 16.7;
+function maalFart(ms) { if (ms <= 0 || ms > 250) return; snittMs += (ms - snittMs) * .1;
+  if (snittMs > 22) KVAL = Math.max(.35, KVAL - .03); else if (snittMs < 18.5) KVAL = Math.min(1, KVAL + .01); }
+function leggTil(p) { if (!TEGN) return; if (p.t !== 'o' && KVAL < 1 && Math.random() > KVAL) return; if (P.length > 420) P.shift(); P.push(p); loop(); }
 function sno() { if (!TEGN || snoPaa) return; snoPaa = true; SNO = [];
   var n = W < 400 ? 46 : 60;
   for (var i = 0; i < n; i++) { var z = Math.random(); SNO.push({x: Math.random() * W, y: Math.random() * H, r: 1 + z * 2.8, vy: .35 + z * .9, ph: Math.random() * 6, a: .25 + z * .55}); }
@@ -524,7 +528,7 @@ function smaating() {   // små glimt som holder scenen levende
   else if (sceneNaa === 'kort') { if (ramme % 30 === 0) stjerne(Math.random() * W, Math.random() * H, 6 + Math.random() * 10);
     if (ramme % 40 === 0) papir(Math.random() * W, -12, (Math.random() - .5) * .6, .6 + Math.random() * .7, .002); } }
 function tikk(na) {
-  var k = Math.min(3, (na - forrige) / 16.67); if (!(k > 0)) k = 1; forrige = na; ramme++;
+  var k = Math.min(3, (na - forrige) / 16.67); if (!(k > 0)) k = 1; maalFart(na - forrige); forrige = na; ramme++;
   if (showPaa) oppdater(na - s0);
   if (TEGN) {
     smaating();
