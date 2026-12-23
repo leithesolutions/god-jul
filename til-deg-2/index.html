@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2c0f2a">
+<title>🎁 Du har fått en gave fra kjæresten din!</title>
+<meta property="og:title" content="🎁 Du har fått en gave fra kjæresten din!">
+<meta property="og:description" content="Skru opp lyden og åpne pakken 🔊">
+<style>
+:root{--gull:#f1cf7a;--krem:#fff4f8;--rosa:#f7a8c4;--rosa2:#e57fa3;--lilla:#d9c3f0;--mork:#4a1838;--blekk:#b03f6e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#160716;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;color:var(--krem);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+/* ---------- bakgrunn, lyslenke, lerret ---------- */
+#bak{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 75% at 50% 0%,#6a2a5c 0%,#2c0f2a 55%,#160716 100%)}
+#lenke{position:absolute;top:0;left:0;right:0;height:60px;z-index:3;pointer-events:none}
+#lenke svg{position:absolute;top:0;left:0;width:100%;height:50px}
+.paere{position:absolute;width:12px;height:15px;margin-left:-6px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:blunk 2.8s ease-in-out infinite}
+@keyframes blunk{50%{opacity:.35}}
+#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#fx.bak{z-index:1}
+#lyd{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:8;width:52px;height:52px;border-radius:50%;
+  background:rgba(22,7,22,.6);border:2px solid rgba(247,168,196,.6);font-size:24px;display:none}
+#hopp{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;
+  padding:10px 22px;border-radius:999px;background:rgba(22,7,22,.55);border:1px solid rgba(247,168,196,.5);font-size:16px;color:var(--krem);display:none}
+
+.scene{display:none;position:relative;z-index:2}
+.scene.on{display:flex}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;top:0;left:0;right:0;bottom:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:60px 20px 24px;cursor:pointer}
+.til{font-size:clamp(22px,6.4vw,28px);font-weight:700;color:var(--rosa);letter-spacing:.02em}
+.gave{position:relative;width:min(52vw,210px,30vh);height:min(52vw,210px,30vh);margin:5vh auto 4vh;animation:vrikk 3s infinite}
+.gave::before{content:"";position:absolute;left:-30%;right:-30%;top:-30%;bottom:-30%;border-radius:50%;
+  background:radial-gradient(circle,rgba(247,168,196,.4) 0%,rgba(247,168,196,0) 65%)}
+.boks{position:absolute;left:8%;right:8%;bottom:0;height:68%;border-radius:10px;
+  background:linear-gradient(90deg,transparent 42%,#e2b84f 42%,#f8e39c 50%,#e2b84f 58%,transparent 58%),linear-gradient(135deg,#f59bbd,#c9527f);
+  box-shadow:0 20px 44px rgba(0,0,0,.5),inset 0 -12px 0 rgba(0,0,0,.14)}
+.lokk{position:absolute;left:0;right:0;top:14%;height:21%;border-radius:9px;z-index:2;
+  background:linear-gradient(90deg,transparent 42%,#e9c257 42%,#fbe9a8 50%,#e9c257 58%,transparent 58%),linear-gradient(135deg,#ffb3cd,#dc6a96);
+  box-shadow:0 7px 0 rgba(0,0,0,.18)}
+.sloyfe{position:absolute;left:50%;bottom:78%;width:62%;margin-left:-31%}
+.sloyfe svg{display:block;width:100%;height:auto}
+@keyframes vrikk{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-5deg)}78%{transform:rotate(5deg)}82%{transform:rotate(-3deg)}86%{transform:rotate(2deg)}90%{transform:rotate(0)}}
+.gave.rist{animation:rist .6s ease-in-out}
+@keyframes rist{0%,100%{transform:none}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.gave.apen{animation:none}
+.gave.apen .lokk{animation:lokk .9s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes lokk{to{transform:translateY(-60vh) rotate(-28deg);opacity:0}}
+.gave.apen .boks{animation:boks .7s .1s ease-in forwards}
+@keyframes boks{to{transform:scale(1.4);opacity:0}}
+#intro h1{font-size:clamp(30px,8.8vw,44px);font-weight:700;line-height:1.12}
+#intro p{margin-top:10px;font-size:clamp(17px,4.8vw,20px);color:#f0dbe6}
+.trykk{position:relative;display:inline-block;margin-top:3.5vh;padding:17px 34px;border-radius:999px;font-weight:800;font-size:clamp(20px,5.8vw,24px);color:var(--mork);
+  background:linear-gradient(180deg,#ffd6e5,#f08bb0);box-shadow:0 6px 0 #a8466f,0 12px 26px rgba(0,0,0,.4)}
+.trykk::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:999px;border:3px solid var(--rosa);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.25,1.55);opacity:0}}
+.fra{margin-top:3.5vh;font-size:clamp(18px,5vw,21px);color:var(--rosa)}
+
+/* ---------- showet ---------- */
+#show{position:fixed;top:0;left:0;right:0;bottom:0;flex-direction:column;align-items:center;justify-content:center;padding:56px 0 64px;overflow:hidden}
+#tekst{position:relative;width:100%;height:20vh;min-height:110px;max-height:190px;flex:0 0 auto}
+.linje{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px;
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.22;font-size:clamp(25px,7.2vw,35px);color:var(--krem);
+  text-shadow:0 3px 14px rgba(0,0,0,.55);animation:inn .7s ease-out both}
+.linje.ut{animation:ut .35s ease-in forwards}
+@keyframes inn{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ut{from{opacity:1}to{transform:translateY(-14px);opacity:0}}
+#vei{position:relative;width:100%;height:54px;flex:0 0 auto}
+#bil{position:absolute;left:0;bottom:2px;width:100px;transform:translateX(-130px);pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+#bil svg{display:block;width:100%;height:auto}
+#bil.kjor{animation:kjor 3.6s linear forwards}
+#bil.kjor svg{animation:dump .28s ease-in-out infinite alternate}
+@keyframes kjor{from{transform:translateX(-130px)}to{transform:translateX(calc(100vw + 30px))}}
+@keyframes dump{to{transform:translateY(-2px)}}
+#pult{position:relative;width:min(96vw,560px);flex:0 0 auto;margin-bottom:5vh}
+#glod{position:absolute;left:-10%;right:-10%;top:-10%;bottom:-10%;border-radius:50%;opacity:.3;transition:opacity 1.2s;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,190,220,.5),rgba(255,190,220,0))}
+#pult.glad #glod{opacity:1}
+#ark{position:relative;display:flex;align-items:center;justify-content:center;width:76%;min-height:78px;margin:0 auto -6px;padding:14px 14px 18px;
+  border-radius:5px 5px 2px 2px;color:var(--blekk);text-align:center;line-height:1.3;
+  font-family:"Courier New",Courier,monospace;font-weight:700;font-size:clamp(16px,4.6vw,22px);
+  background:repeating-linear-gradient(180deg,#fffdf9 0,#fffdf9 25px,#f7dbe6 25px,#f7dbe6 26px);
+  box-shadow:0 8px 22px rgba(0,0,0,.35);transform-origin:50% 100%;animation:arkinn .8s .5s both}
+@keyframes arkinn{from{transform:translateY(34px) scaleY(.3);opacity:0}to{transform:none;opacity:1}}
+.mark{display:inline-block;width:.5em;height:1.05em;margin-left:2px;vertical-align:-.17em;background:var(--rosa2);animation:mark 1s steps(1) infinite}
+@keyframes mark{50%{opacity:0}}
+#tast{position:relative;animation:tastinn 1s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tastinn{from{transform:translateY(40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+#tast svg,.gk-tast svg{display:block;width:100%;height:auto;overflow:visible}
+.tast .topp,.tast text{transition:transform .06s,fill .06s}
+.tast.ned .topp,.tast.ned text{transform:translateY(2.2px)}
+.tast.ned .topp{fill:#fff6cf}
+#musrad{display:flex;justify-content:flex-end;padding:8px 7% 0}
+#mus{width:15%;min-width:52px;opacity:0;transform:translateX(70vw) rotate(25deg);transition:transform .9s cubic-bezier(.2,.9,.3,1),opacity .3s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+#mus.inn{opacity:1;transform:rotate(-10deg)}
+#mus svg{display:block;width:100%;height:auto}
+#mus.klikk svg{animation:klikk .16s ease-in-out 2}
+@keyframes klikk{50%{transform:scale(.92)}}
+
+/* ---------- gavekortet ---------- */
+#kort{flex-direction:column;align-items:center;min-height:100vh;min-height:100svh;text-align:center;
+  padding:calc(70px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom))}
+#kort h2{font-size:clamp(28px,8vw,38px);font-weight:700;color:var(--krem);line-height:1.15;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.gavekort{position:relative;width:min(100%,400px);margin-top:22px;padding:26px 18px 24px;border-radius:20px;overflow:hidden;color:var(--mork);
+  border:6px solid transparent;
+  background:linear-gradient(170deg,#fffafc,#fbe3ed) padding-box,linear-gradient(135deg,#a87420,#f7e39a 22%,#c9982f 45%,#fff3b8 62%,#b8862b 80%,#f3dc8c) border-box;
+  box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 40px rgba(247,168,196,.3)}
+#kort.on .gavekort{animation:kortinn 1s cubic-bezier(.2,.9,.3,1) both}
+@keyframes kortinn{from{transform:translateY(50px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.gavekort::before{content:"";position:absolute;top:7px;left:7px;right:7px;bottom:7px;border:1.5px solid #e2b9c9;border-radius:11px;pointer-events:none}
+.gavekort::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,245,250,.75) 50%,rgba(255,255,255,0));transform:translateX(-140%) skewX(-16deg);animation:skimmer 5s ease-in-out 1.2s infinite}
+@keyframes skimmer{0%{transform:translateX(-140%) skewX(-16deg)}45%,100%{transform:translateX(340%) skewX(-16deg)}}
+.gk-tittel{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(30px,9.4vw,42px);letter-spacing:.18em;padding-left:.18em;line-height:1.1;
+  color:#a87420;background:linear-gradient(100deg,#8a5a12,#d9a93a 28%,#f3d77a 46%,#b47d1e 62%,#8a5a12);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gk-pynt{display:flex;align-items:center;justify-content:center;margin:8px auto 4px;color:#c9982f;font-size:16px}
+.gk-pynt::before,.gk-pynt::after{content:"";height:1.5px;width:22%;margin:0 10px;background:linear-gradient(90deg,transparent,#c9982f)}
+.gk-pynt::after{background:linear-gradient(90deg,#c9982f,transparent)}
+.gk-bilde{position:relative;width:84%;margin:12px 9% 30px 4%}
+.gk-mus{position:absolute;right:-13%;bottom:-42%;width:17%;transform:rotate(-10deg);filter:drop-shadow(0 4px 5px rgba(0,0,0,.25))}
+.gk-mus svg{display:block;width:100%;height:auto}
+.gk-hva{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(23px,6.6vw,28px);line-height:1.2;margin-top:6px}
+.gk-lov{margin-top:10px;font-size:clamp(18px,5.1vw,21px);line-height:1.4}
+.spor{position:relative;display:flex;margin:18px 0 2px;padding-top:14px;border-top:1.5px solid #ecc6d5}
+.spor::before{content:"";position:absolute;top:29px;left:17%;right:17%;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--rosa2) 50%,#f3c5d6 50%)}
+.steg{position:relative;z-index:1;flex:1;font-size:clamp(15px,4.3vw,17px);font-weight:700;line-height:1.25}
+.prikk{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 auto 6px;border-radius:50%;font-size:16px;color:#fff;background:var(--rosa2)}
+.steg.na .prikk{animation:puls 1.6s ease-in-out infinite}
+@keyframes puls{50%{box-shadow:0 0 0 7px rgba(229,127,163,.25)}}
+.steg.snart{color:#9c6a82}
+.steg.snart .prikk{background:#fff;border:2px dashed var(--rosa2)}
+.gk-klem{margin-top:18px;font-family:"Snell Roundhand","Segoe Script","Dancing Script","Brush Script MT",cursive;font-size:clamp(28px,8vw,34px);font-weight:700;color:var(--blekk);line-height:1.2}
+.knapper{width:min(100%,400px);margin-top:26px}
+.knapp{display:block;width:100%;margin-top:14px;padding:16px;border-radius:18px;font-weight:800;font-size:clamp(19px,5.4vw,22px);line-height:1.2;text-align:center;
+  color:var(--krem);background:rgba(255,244,248,.1);border:2px solid rgba(247,168,196,.55)}
+.knapp:active{transform:translateY(2px)}
+footer{margin-top:28px;font-size:17px;color:var(--rosa)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-kropp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbc3d5"/><stop offset="1" stop-color="#ec9db8"/></linearGradient>
+    <linearGradient id="g-mus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbc6d6"/><stop offset="1" stop-color="#e68eae"/></linearGradient>
+  </defs>
+</svg>
+
+<div id="bak"></div>
+<div id="lenke" aria-hidden="true"><svg viewBox="0 0 360 50" preserveAspectRatio="none"><path d="M0 6Q90 44 180 14Q270 44 360 6" fill="none" stroke="#14060f" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+
+<section id="intro" class="scene on" role="button" tabindex="0" aria-label="Trykk for å åpne gaven">
+  <div class="til serif" id="til">Til deg 🎄</div>
+  <div class="gave" id="gave">
+    <div class="lokk"><div class="sloyfe"><svg viewBox="0 0 120 60" aria-hidden="true">
+      <path d="M60 46C40 10 8 2 6 24C4 46 38 50 60 46Z" fill="#f1cf7a" stroke="#a87420" stroke-width="3"/>
+      <path d="M60 46C80 10 112 2 114 24C116 46 82 50 60 46Z" fill="#f1cf7a" stroke="#a87420" stroke-width="3"/>
+      <path d="M60 44C46 30 26 22 18 26M60 44C74 30 94 22 102 26" fill="none" stroke="#a87420" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="60" cy="46" rx="11" ry="10" fill="#fbe9a8" stroke="#a87420" stroke-width="3"/>
+    </svg></div></div>
+    <div class="boks"></div>
+  </div>
+  <h1 class="serif">Du har fått en gave fra kjæresten&nbsp;din!</h1>
+  <p>Skru gjerne på lyden 🔊</p>
+  <div><span class="trykk">Trykk for å åpne</span></div>
+  <div class="fra serif">Fra Fredrik ♥</div>
+</section>
+
+<section id="show" class="scene" aria-live="polite">
+  <div id="tekst"></div>
+  <div id="vei"><div id="bil"><svg viewBox="0 0 120 64" aria-hidden="true">
+    <rect x="2" y="6" width="76" height="40" rx="6" fill="#fff4f8" stroke="#b03f6e" stroke-width="2.5"/>
+    <rect x="27" y="13" width="26" height="24" rx="3" fill="#f7a8c4" stroke="#b03f6e" stroke-width="2"/>
+    <path d="M40 13V37M27 24H53" stroke="#e2b84f" stroke-width="3.5"/>
+    <path d="M40 13C33 5 27 7 30 11C32 14 37 13 40 13C43 13 48 14 50 11C53 7 47 5 40 13Z" fill="#f1cf7a" stroke="#a87420" stroke-width="1.5"/>
+    <path d="M80 18H100L115 33V46H80Z" fill="#e57fa3" stroke="#b03f6e" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M86 22H98L109 33H86Z" fill="#dff1ff" stroke="#b03f6e" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="111" y="38" width="6" height="5" rx="1.5" fill="#fff3b0"/>
+    <circle cx="24" cy="48" r="9" fill="#3a2430"/><circle cx="24" cy="48" r="3.5" fill="#e9dbe2"/>
+    <circle cx="96" cy="48" r="9" fill="#3a2430"/><circle cx="96" cy="48" r="3.5" fill="#e9dbe2"/>
+  </svg></div></div>
+  <div id="pult">
+    <div id="glod"></div>
+    <div id="ark"><div><span id="arktekst"></span><span class="mark"></span></div></div>
+    <div id="tast"></div>
+    <div id="musrad"><div id="mus"></div></div>
+  </div>
+</section>
+
+<section id="kort" class="scene">
+  <h2 class="serif" id="hilsen">God jul! 🎄</h2>
+  <div class="gavekort">
+    <div class="gk-tittel">JULEGAVE</div>
+    <div class="gk-pynt" aria-hidden="true">♥</div>
+    <div class="gk-bilde"><div class="gk-tast" id="gktast"></div><div class="gk-mus" id="gkmus"></div></div>
+    <div class="gk-hva">Rosa tastatur og mus&nbsp;💗</div>
+    <p class="gk-lov">Runde taster som på en gammel skrivemaskin, og helt trådløst. Den er på vei og kommer&nbsp;snart!</p>
+    <div class="spor">
+      <div class="steg"><div class="prikk">✓</div>Kjøpt</div>
+      <div class="steg na"><div class="prikk">🚚</div>På vei</div>
+      <div class="steg snart"><div class="prikk">🎁</div>Hos deg snart</div>
+    </div>
+    <div class="gk-klem">Klem fra Fredrik ♥</div>
+  </div>
+  <div class="knapper">
+    <button class="knapp" id="igjen">🔁 Se det en gang til</button>
+    <button class="knapp" id="lyd2" aria-pressed="true">🔊 Lyden er på</button>
+  </div>
+  <footer class="serif">God jul! 🎄</footer>
+</section>
+
+<canvas id="fx"></canvas>
+<button id="lyd" aria-label="Lyd av eller på">🔊</button>
+<button id="hopp">Hopp over ›</button>
+
+<script>
+"use strict";
+window.addEventListener('error', function (e) { console.error('FEIL: ' + e.message + ' @' + e.lineno); });
+var $ = function (s) { return document.querySelector(s); };
+var q = new URLSearchParams(location.search);
+var esc = function (s) { return s.replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var navnRa = (q.get('navn') || '').trim().slice(0, 24);          // navnet står bare i lenken, aldri i koden
+var navn = esc(navnRa);
+var STILLE = !!q.get('stille');
+var MINDRE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var TEGN = !STILLE && !MINDRE;
+if (STILLE) { var st = document.createElement('style'); st.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}#fx{display:none}'; document.head.appendChild(st); }
+var HILSEN = navnRa ? 'God jul, ' + navnRa + ' ♥' : 'God jul ♥';
+$('#til').innerHTML = navn ? 'Til ' + navn + ' 🎄' : 'Til deg 🎄';
+$('#hilsen').innerHTML = navn ? 'God jul, ' + navn + '! 🎄' : 'God jul! 🎄';
+
+/* ---------- tastaturet (tegnet etter bildene: rosa skrivemaskin-tastatur med runde taster i rosa, lilla og gult) ---------- */
+function lagTastatur() {
+  var U = 26, G = 5, H = 21, X0 = 24, XN = X0 + 15 * U + 12, XP = XN + 3 * U + 12;
+  var Y = [37, 72, 98, 124, 150, 176], T = [];
+  var GUL = {A: 1, S: 1, D: 1, F: 1, ENTER: 1, N4: 1, N5: 1, N6: 1};
+  var TOPP = {r: '#fbd2df', l: '#fde8f0', v: '#e4d0f5', y: '#fbe3a1'}, SIDE = {r: '#df92ae', l: '#e3a6bd', v: '#bfa2db', y: '#dcb76a'};
+  function k(id, lab, x, y, w, h) { T.push({id: id, lab: lab, x: x, y: y, w: w || 1, h: h || 1}); }
+  k('ESC', 'Esc', X0, Y[0]);
+  for (var i = 0; i < 12; i++) k('F' + (i + 1), 'F' + (i + 1), X0 + (i < 4 ? 1.5 + i : i < 8 ? 6 + i - 4 : 10.5 + i - 8) * U, Y[0]);
+  k('PRT', 'PrtSc', XN, Y[0]); k('SCR', 'ScrLk', XN + U, Y[0]); k('PAU', 'Pause', XN + 2 * U, Y[0]);
+  ['«', '▶', '»', '♪'].forEach(function (s, i) { k('M' + i, s, XP + i * U, Y[0]); });
+  function rad(y, liste) { var x = X0; liste.forEach(function (e) { var w = e[1] || 1; k(e[2] || e[0].toUpperCase(), e[0], x, y, w); x += w * U; }); }
+  var bokst = function (s) { return s.split('').map(function (c) { return [c]; }); };
+  rad(Y[1], [['`', 1, 'GRAV']].concat(bokst('1234567890-='), [['Back', 2, 'BACK']]));
+  rad(Y[2], [['Tab', 1.5, 'TAB']].concat(bokst('QWERTYUIOP[]'), [['\\', 1.5, 'BSL']]));
+  rad(Y[3], [['Caps', 1.75, 'CAPS']].concat(bokst('ASDFGHJKL;'), [["'", 1, 'APO'], ['Enter', 2.25, 'ENTER']]));
+  rad(Y[4], [['Shift', 2.25, 'SHIFT']].concat(bokst('ZXCVBNM,./'), [['Shift', 2.75, 'SHIFT2']]));
+  rad(Y[5], [['Ctrl', 1.25, 'CTRL'], ['❖', 1.25, 'WIN'], ['Alt', 1.25, 'ALT'], ['', 7.5, 'SPC'], ['Alt', 1.25, 'ALT2'], ['Fn', 1.25, 'FN'], ['Ctrl', 1.25, 'CTRL2']]);
+  [['Ins', 'Home', 'PgUp'], ['Del', 'End', 'PgDn']].forEach(function (r, j) { r.forEach(function (l, i) { k('NAV' + j + i, l, XN + i * U, Y[1 + j]); }); });
+  k('UP', '▲', XN + U, Y[4]); k('LEFT', '◀', XN, Y[5]); k('DOWN', '▼', XN + U, Y[5]); k('RIGHT', '▶', XN + 2 * U, Y[5]);
+  [['Num', '/', '*', '−'], ['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3']].forEach(function (r, j) {
+    r.forEach(function (l, i) { k(j === 0 ? 'NP' + i : 'N' + l, l, XP + i * U, Y[1 + j]); }); });
+  k('NPLUS', '+', XP + 3 * U, Y[2], 1, 2); k('NENT', '↵', XP + 3 * U, Y[4], 1, 2); k('N0', '0 Ins', XP, Y[5], 2); k('NDOT', '.', XP + 2 * U, Y[5]);
+
+  var s = '<svg viewBox="0 0 640 212" aria-hidden="true">' +
+    '<ellipse cx="320" cy="203" rx="306" ry="8" fill="#000" opacity=".25"/>' +
+    '<rect x="8" y="14" width="624" height="184" rx="20" fill="url(#g-kropp)" stroke="#cf7d9c" stroke-width="2"/>' +
+    '<rect x="16" y="19" width="608" height="30" rx="13" fill="#fff" opacity=".22"/>' +
+    '<rect x="16" y="57" width="608" height="134" rx="12" fill="#ee9fba" opacity=".75"/>';
+  T.forEach(function (t, n) {
+    var f = GUL[t.id] ? 'y' : ['r', 'v', 'l'][(n * 5 + (n / 3 | 0)) % 3];
+    var x = t.x + G / 2, w = t.w * U - G, hh = t.h === 2 ? H + U : H, y = t.y - H / 2, rx = Math.min(w, H) / 2;
+    var fs = t.lab.length <= 1 ? 9 : t.lab.length <= 4 ? 6.4 : 5.2;
+    s += '<g class="tast" data-k="' + esc(t.id) + '">' +
+      '<rect x="' + x + '" y="' + (y + 2.6) + '" width="' + w + '" height="' + hh + '" rx="' + rx + '" fill="' + SIDE[f] + '"/>' +
+      '<rect class="topp" x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="' + rx + '" fill="' + TOPP[f] + '"/>' +
+      (t.lab ? '<text x="' + (x + w / 2) + '" y="' + (y + hh / 2 + fs * .36) + '" font-size="' + fs + '" font-weight="700" font-family="system-ui,sans-serif" text-anchor="middle" fill="#cf6690">' + esc(t.lab) + '</text>' : '') +
+      '</g>';
+  });
+  return s + '</svg>';
+}
+function lagMus() {
+  return '<svg viewBox="0 0 100 140" aria-hidden="true">' +
+    '<path d="M50 4C78 4 92 26 92 60C92 104 76 132 50 132C24 132 8 104 8 60C8 26 22 4 50 4Z" fill="url(#g-mus)" stroke="#c96f92" stroke-width="2.5"/>' +
+    '<path d="M50 6C75 6 89 25 90 52H10C11 25 25 6 50 6Z" fill="#fcd6e2" stroke="#d98aa8" stroke-width="1.5"/>' +
+    '<path d="M50 8V51" stroke="#d98aa8" stroke-width="1.5"/>' +
+    '<rect x="44" y="15" width="12" height="22" rx="6" fill="#fff" stroke="#d8b3c3" stroke-width="1.5"/>' +
+    '<rect x="45" y="41" width="10" height="6" rx="3" fill="#f2b0c6"/>' +
+    '<path d="M22 66C20 88 26 108 38 120" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>' +
+    '</svg>';
+}
+$('#tast').innerHTML = lagTastatur(); $('#gktast').innerHTML = lagTastatur();
+$('#mus').innerHTML = lagMus(); $('#gkmus').innerHTML = lagMus();
+
+/* ---------- lyslenke ---------- */
+(function () { var box = $('#lenke'), farger = ['#ffd978', '#ff8fb8', '#d9c3f0', '#7be08f'], n = 10, h = '';
+  for (var i = 0; i < n; i++) { var x = (i + .5) / n * 360, t = (x % 180) / 180, v = x < 180 ? [6, 44, 14] : [14, 44, 6];
+    var y = (1 - t) * (1 - t) * v[0] + 2 * t * (1 - t) * v[1] + t * t * v[2];
+    h += '<span class="paere" style="left:' + (x / 3.6).toFixed(1) + '%;top:' + (y + 1).toFixed(1) + 'px;--c:' + farger[i % 4] + ';animation-delay:' + (i * .37 % 2.8).toFixed(2) + 's"></span>'; }
+  box.insertAdjacentHTML('beforeend', h); })();
+
+/* ---------- lerret: snø, rosa og gull gnister, stjerner (én rAF-løkke) ---------- */
+var fx = $('#fx'), g = fx.getContext('2d');
+var W = 0, H = 0, P = [], SNO = [], snoPaa = false, loopPaa = false, forrige = 0;
+var R = {left: 0, top: 0, width: 1, height: 1};
+var GNIST = ['#ffd1e1', '#f7a8c4', '#ffe9a8', '#fff6d8'];
+var tilf = function (a) { return a[Math.random() * a.length | 0]; };
+function maal() { var r = $('#pult').getBoundingClientRect(); if (r.width) R = r; }
+function storrelse() { var d = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; fx.width = W * d; fx.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); maal(); }
+addEventListener('resize', storrelse); storrelse();
+function loop() { if (!loopPaa) { loopPaa = true; forrige = performance.now(); requestAnimationFrame(tikk); } }
+function leggTil(p) { if (!TEGN) return; if (P.length > 260) P.shift(); P.push(p); loop(); }
+function sno() { if (!TEGN || snoPaa) return; snoPaa = true; SNO = [];
+  var n = W < 400 ? 42 : 56;
+  for (var i = 0; i < n; i++) SNO.push({x: Math.random() * W, y: -Math.random() * H, r: 1.2 + Math.random() * 2.6, vy: .5 + Math.random() * .9, ph: Math.random() * 6, a: .35 + Math.random() * .5});
+  loop(); }
+function gnist(x, y, n, fart) { for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, v = fart * (.25 + Math.random() * .9);
+  leggTil({t: 'g', x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - fart * .25, s: 1.4 + Math.random() * 2.2, c: tilf(GNIST), liv: 1, f: .009 + Math.random() * .009, ph: Math.random() * 6}); } }
+function stjerne(x, y, s) { leggTil({t: 'x', x: x, y: y, s: s, liv: 1, f: .022, rot: Math.random() * .6}); }
+function stjerneform(x, y, r, rot) { g.beginPath(); for (var i = 0; i < 8; i++) { var rr = i % 2 ? r * .24 : r, a = rot + i * Math.PI / 4; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fill(); }
+function tikk(na) {
+  var k = Math.min(3, (na - forrige) / 16.67); if (!(k > 0)) k = 1; forrige = na;
+  if (TEGN) {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#fff';
+    for (var j = 0; j < SNO.length; j++) { var s = SNO[j]; s.ph += .018 * k; s.y += s.vy * k; s.x += Math.sin(s.ph) * .45 * k;
+      if (s.y > H + 6) { s.y = -6; s.x = Math.random() * W; }
+      g.globalAlpha = s.a; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.3); g.fill(); }
+    for (var i = P.length - 1; i >= 0; i--) { var p = P[i]; p.liv -= p.f * k;
+      if (p.liv <= 0) { P.splice(i, 1); continue; }
+      if (p.t === 'g') { p.vy += .055 * k; p.vx *= .975; p.vy *= .975; p.x += p.vx * k; p.y += p.vy * k; p.ph += .3 * k;
+        g.globalAlpha = Math.min(1, p.liv * 2) * (.65 + .35 * Math.sin(p.ph)); g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.3); g.fill(); }
+      else { var u = Math.sin(p.liv * Math.PI); p.rot += .012 * k;
+        g.globalAlpha = u * .55; g.fillStyle = '#f7a8c4'; stjerneform(p.x, p.y, p.s * u * 1.25, p.rot);
+        g.globalAlpha = u; g.fillStyle = '#fffdf2'; stjerneform(p.x, p.y, p.s * u * .8, p.rot); }
+    }
+    g.globalAlpha = 1;
+  }
+  if (snoPaa || P.length) requestAnimationFrame(tikk); else { loopPaa = false; g.clearRect(0, 0, W, H); }
+}
+
+/* ---------- lyd: spilledåse, bjeller, tasteklikk og tut, laget i nettleseren ---------- */
+var AC = null, master = null, mus = null, mutet = false, stoy = null;
+var hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+function lydStart() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}  // iPhone: spill selv om lydløs-bryteren er på
+  try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); var c = AC.createDynamicsCompressor(); master = AC.createGain(); master.gain.value = mutet ? 0 : .8; master.connect(c); c.connect(AC.destination); }
+    AC.resume(); } catch (e) { AC = null; } }
+function stoyBuf() { if (stoy) return stoy; var b = AC.createBuffer(1, AC.sampleRate * .3 | 0, AC.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return stoy = b; }
+function env(gn, t, a, top, ned) { gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(Math.max(.0002, top), t + a); gn.gain.exponentialRampToValueAtTime(.0001, t + a + ned); }
+function sinus(t, f, vol, ned, ut) { var o = AC.createOscillator(), gn = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t); env(gn, t, .004, vol, ned); o.connect(gn); gn.connect(ut || master); o.start(t); o.stop(t + ned + .06); return o; }
+function klang(t, m, vol, ut) { var f = hz(m); sinus(t, f, vol, 1.1, ut); sinus(t, f * 4, vol * .2, .3, ut); }          // spilledåse-tone
+function bjelle(t, vol, ut) { var s = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); s.buffer = stoyBuf(); f.type = 'bandpass'; f.frequency.value = 7000; f.Q.value = 4;
+  env(gn, t, .002, vol, .07); s.connect(f); f.connect(gn); gn.connect(ut || master); s.start(t); s.stop(t + .1); }
+function ting(t, stor) { if (!AC) return; t = t || AC.currentTime;
+  if (stor) { [84, 88, 91, 96, 100].forEach(function (m, i) { sinus(t + i * .07, hz(m), .09, 1.3); sinus(t + i * .07, hz(m) * 2.76, .02, .5); }); }
+  else { var m = tilf([96, 98, 100, 103]); sinus(t, hz(m), .07, .8); sinus(t, hz(m) * 2.76, .018, .35); } }
+function klikk(t) { if (!AC) return; t = t || AC.currentTime;                                                        // tasteklikk
+  var s = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); s.buffer = stoyBuf(); f.type = 'bandpass'; f.frequency.value = 2200 + Math.random() * 1400; f.Q.value = 1.3;
+  env(gn, t, .001, .3, .035); s.connect(f); f.connect(gn); gn.connect(master); s.start(t); s.stop(t + .07); sinus(t, 150 + Math.random() * 40, .05, .04); }
+function musKlikk() { if (!AC) return; var t = AC.currentTime; klikk(t); klikk(t + .16); }
+function tut() { if (!AC) return; var t = AC.currentTime;
+  [0, .24].forEach(function (d) { var o = AC.createOscillator(), gn = AC.createGain(); o.type = 'square'; o.frequency.setValueAtTime(523, t + d);
+    env(gn, t + d, .01, .03, .16); o.connect(gn); gn.connect(master); o.start(t + d); o.stop(t + d + .22); }); }
+function harpe(t) { [72, 76, 79, 84, 88, 91].forEach(function (m, i) { klang(t + i * .08, m, .1); }); }
+/* «Jingle Bells» (J. L. Pierpont, 1857, fri bruk), refrenget: [tone, antall slag] */
+var MEL = [[76,1],[76,1],[76,2], [76,1],[76,1],[76,2], [76,1],[79,1],[72,1.5],[74,.5], [76,4],
+  [77,1],[77,1],[77,1.5],[77,.5], [77,1],[76,1],[76,1],[76,.5],[76,.5], [76,1],[74,1],[74,1],[76,1], [74,2],[79,2],
+  [76,1],[76,1],[76,2], [76,1],[76,1],[76,2], [76,1],[79,1],[72,1.5],[74,.5], [76,4],
+  [77,1],[77,1],[77,1.5],[77,.5], [77,1],[76,1],[76,1],[76,.5],[76,.5], [79,1],[79,1],[77,1],[74,1], [72,4]];
+var AKK = { C: [60, 67], F: [60, 69], D: [62, 66], G: [59, 67] };
+var TAKT = ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'];
+function musikk(fra) { if (!AC) return; stoppMusikk();
+  mus = AC.createGain(); mus.gain.value = .8; mus.connect(master);
+  var B = 60 / 150, t = fra;
+  MEL.forEach(function (n) { klang(t, n[0] + 12, .15, mus); t += n[1] * B; });
+  TAKT.forEach(function (a, i) { var tt = fra + i * 4 * B, v = i > 13 ? .5 : 1;
+    klang(tt, AKK[a][0], .075, mus); klang(tt + 2 * B, AKK[a][1], .06, mus);
+    for (var s = 0; s < 4; s++) bjelle(tt + s * B, (s % 2 ? .02 : .032) * v, mus); });
+  [72, 76, 79, 84].forEach(function (m, i) { klang(t + i * .09, m + 12, .08, mus); }); }
+function stoppMusikk() { if (!mus) return; var m = mus; mus = null; try { m.gain.setValueAtTime(m.gain.value, AC.currentTime); m.gain.linearRampToValueAtTime(0, AC.currentTime + .15); setTimeout(function () { m.disconnect(); }, 400); } catch (e) {} }
+function lydKnapp() { mutet = !mutet; $('#lyd').textContent = mutet ? '🔇' : '🔊'; $('#lyd2').textContent = mutet ? '🔇 Lyden er av' : '🔊 Lyden er på'; $('#lyd2').setAttribute('aria-pressed', String(!mutet));
+  if (!AC && !mutet) lydStart(); if (master) master.gain.setValueAtTime(mutet ? 0 : .8, AC.currentTime); }
+$('#lyd').onclick = lydKnapp; $('#lyd2').onclick = lydKnapp;
+
+/* ---------- showet ---------- */
+var kjoring = 0;
+var vent = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+function scene(id) { ['intro', 'show', 'kort'].forEach(function (s) { $('#' + s).classList.toggle('on', s === id); });
+  $('#hopp').style.display = id === 'show' ? 'block' : 'none'; $('#lyd').style.display = id === 'show' ? 'block' : 'none'; fx.classList.remove('bak'); }
+function tekst(html) { var box = $('#tekst');
+  Array.prototype.forEach.call(box.querySelectorAll('.linje'), function (o) { o.classList.add('ut'); setTimeout(function () { o.remove(); }, 340); });
+  var d = document.createElement('div'); d.className = 'linje'; d.innerHTML = html; box.appendChild(d); }
+function tastId(c) { var u = c.toUpperCase();
+  if (/^[A-Z0-9]$/.test(u)) return u; if (c === ' ') return 'SPC'; if (',./;-='.indexOf(c) >= 0) return c; return null; }
+function trykk(id) { if (!id) return; var el = $('#tast [data-k="' + id + '"]'); if (!el) return;
+  el.classList.add('ned'); setTimeout(function () { el.classList.remove('ned'); }, 110); }
+async function skriv(s, ok) {                                                       // tastene trykkes ned mens teksten kommer på arket
+  var ut = $('#arktekst'), tegn = Array.from(s);
+  for (var i = 0; i < tegn.length; i++) { if (!ok()) return;
+    var c = tegn[i];
+    if (c !== c.toLowerCase()) trykk('SHIFT');
+    trykk(tastId(c)); klikk(); ut.textContent += c;
+    if (i % 4 === 2) { var r = $('#tast').getBoundingClientRect(); gnist(r.left + r.width * (.15 + Math.random() * .5), r.top + r.height * .55, 4, 2.5); }
+    await vent(c === ' ' ? 230 : 150 + Math.random() * 70); }
+}
+function nullstill() { $('#tekst').innerHTML = ''; $('#arktekst').textContent = ''; $('#mus').className = ''; $('#bil').className = ''; $('#pult').className = '';
+  Array.prototype.forEach.call(document.querySelectorAll('#tast .ned'), function (e) { e.classList.remove('ned'); }); }
+
+async function kjorShow() {
+  var id = ++kjoring, ok = function () { return id === kjoring; };
+  lydStart(); nullstill();
+  var gave = $('#gave'); gave.className = 'gave rist'; if (AC) harpe(AC.currentTime + .05);
+  await vent(650); if (!ok()) return;
+  gave.className = 'gave apen'; gnist(W / 2, H * .45, 70, 7); stjerne(W * .3, H * .36, 22); stjerne(W * .7, H * .4, 18); stjerne(W * .5, H * .28, 26);
+  if (AC) { ting(0, true); musikk(AC.currentTime + .55); } sno();
+  await vent(650); if (!ok()) return;
+  scene('show'); maal();
+  tekst('Et rosa tastatur med runde taster&nbsp;💗');
+  await vent(1500); if (!ok()) return;
+  await skriv(HILSEN, ok); if (!ok()) return;
+  ting(); maal(); $('#pult').className = 'glad';
+  var a = $('#ark').getBoundingClientRect(); gnist(a.left + a.width / 2, a.top + a.height / 2, 34, 5); stjerne(a.left + 8, a.top + 6, 16); stjerne(a.right - 8, a.top + 10, 20);
+  await vent(700); if (!ok()) return;
+  $('#mus').className = 'inn';
+  await vent(950); if (!ok()) return;
+  $('#mus').className = 'inn klikk'; musKlikk(); tekst('… og en mus som matcher!&nbsp;🖱️');
+  var m = $('#mus').getBoundingClientRect(); stjerne(m.left + m.width / 2, m.top, 18); gnist(m.left + m.width / 2, m.top + m.height / 2, 18, 4);
+  await vent(2700); if (!ok()) return;
+  tekst('📦 Den er på vei, og kommer&nbsp;snart!'); $('#bil').className = 'kjor'; tut();
+  await vent(3700); if (!ok()) return;
+  visKort();
+}
+function visKort() {
+  scene('kort'); scrollTo(0, 0); sno();
+  gnist(W * .5, H * .22, 60, 7); stjerne(W * .16, H * .2, 20); stjerne(W * .86, H * .26, 24);
+  var id = kjoring; setTimeout(function () { if (id === kjoring) fx.classList.add('bak'); }, 2600);   // snøen legger seg bak kortet, så teksten er lett å lese
+}
+function start() { if (!$('#gave').classList.contains('apen') && !$('#gave').classList.contains('rist')) kjorShow(); }
+$('#intro').addEventListener('click', start);
+$('#intro').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } });
+$('#hopp').addEventListener('click', function () { kjoring++; visKort(); });
+$('#igjen').addEventListener('click', function () { kjoring++; stoppMusikk(); $('#gave').className = 'gave'; scene('intro'); scrollTo(0, 0); setTimeout(kjorShow, 500); });
+
+// testmodus: ?demo=kort viser gavekortet, ?demo=show kjører showet uten trykk, ?demo=pult viser tastaturet ferdig skrevet; &stille=1 skrur av animasjoner
+if (q.get('demo') === 'kort') visKort();
+if (q.get('demo') === 'show') kjorShow();
+if (q.get('demo') === 'pult') { scene('show'); $('#arktekst').textContent = HILSEN; $('#mus').className = 'inn'; $('#pult').className = 'glad'; tekst('… og en mus som matcher!&nbsp;🖱️');
+  if (q.get('tast')) trykk(q.get('tast')); }
+</script>
+</body>
+</html>
