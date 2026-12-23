@@ -20,6 +20,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   background:radial-gradient(130% 80% at 50% 0%,#ff5fa8 0%,#d63a8a 38%,#8a1f80 74%,#4a0d5c 100%)}
 #glod{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
   background:radial-gradient(95% 55% at 50% 100%,rgba(255,225,74,.6),rgba(255,79,163,.35) 45%,transparent 72%)}
+#stjerner{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stj{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:50%;background:transparent;animation:blink 3.1s ease-in-out infinite}
+.stj:nth-child(2){animation-duration:4.3s;animation-delay:-1.2s}
+.stj:nth-child(3){animation-duration:5.2s;animation-delay:-2.6s}
+@keyframes blink{50%{opacity:.15}}
+/* dansegulv: rutete gulv i perspektiv nederst */
+#gulv{position:fixed;left:-40%;right:-40%;bottom:0;height:86vh;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s;
+  transform-origin:50% 100%;transform:perspective(300px) rotateX(56deg);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 2px,transparent 2px 64px),repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 2px,transparent 2px 64px),
+    repeating-conic-gradient(rgba(255,120,190,.55) 0 25%,rgba(201,166,255,.5) 0 50%) 0 0/128px 128px;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 92%);mask-image:linear-gradient(to top,#000 10%,transparent 92%)}
+#gulv.on{opacity:.8}
+#gulv.on.dempet{opacity:.4}
 #lys{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .9s;overflow:hidden}
 #lys.on{opacity:1}
 #lys.on.dempet{opacity:.35}
@@ -30,13 +43,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes sveip{from{transform:translateX(-50%) rotate(var(--a1))}to{transform:translateX(-50%) rotate(var(--a2))}}
 .kulesnor{position:absolute;top:0;left:50%;width:2px;height:22px;margin-left:-1px;background:#ffe9a8}
 .kulehette{position:absolute;top:17px;left:50%;width:18px;height:10px;margin-left:-9px;border-radius:4px 4px 2px 2px;background:linear-gradient(#fff3b0,#d9a93a);z-index:1}
-.kule{position:absolute;top:24px;left:50%;width:58px;height:58px;margin-left:-29px;border-radius:50%;overflow:hidden;
-  background:radial-gradient(circle at 32% 28%,#fff 0,#ffd9ea 16%,#ff7fbd 52%,#8a1466 100%);
-  box-shadow:0 0 26px rgba(255,255,255,.6),0 0 60px rgba(255,225,74,.45)}
-.kule::before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:0;
-  background:repeating-linear-gradient(0deg,rgba(90,0,70,.4) 0 1.5px,transparent 1.5px 8px),repeating-linear-gradient(90deg,rgba(90,0,70,.4) 0 1.5px,transparent 1.5px 8px);
-  animation:kulerull 1.1s linear infinite}
-@keyframes kulerull{to{transform:translateX(8px)}}
+.kule{position:absolute;top:24px;left:50%;width:78px;height:78px;margin-left:-39px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 32% 28%,#fff 0,#ffe3f0 14%,#ff8fc6 46%,#b0277f 78%,#6d0f55 100%);
+  box-shadow:0 0 30px rgba(255,255,255,.75),0 0 80px rgba(255,225,74,.55),0 0 130px rgba(255,120,200,.5)}
+.kule::before{content:"";position:absolute;top:0;bottom:0;left:-20px;right:0;
+  background:repeating-linear-gradient(0deg,rgba(90,0,70,.42) 0 1.5px,transparent 1.5px 10px),repeating-linear-gradient(90deg,rgba(90,0,70,.42) 0 1.5px,transparent 1.5px 10px),
+    repeating-conic-gradient(rgba(255,255,255,.2) 0 25%,transparent 0 50%) 0 0/20px 20px;
+  animation:kulerull 1.3s linear infinite}
+@keyframes kulerull{to{transform:translateX(20px)}}
+.kuleglimt{position:absolute;top:63px;left:50%;width:0;height:0;z-index:2}
+.kuleglimt i{position:absolute;left:var(--x);top:var(--y);width:var(--d,26px);height:var(--d,26px);margin:calc(var(--d,26px)/-2);
+  background:radial-gradient(closest-side,#fff 0 12%,rgba(255,255,255,0) 60%),linear-gradient(90deg,transparent 46%,#fff 50%,transparent 54%),linear-gradient(0deg,transparent 46%,#fff 50%,transparent 54%);
+  animation:gnist 1.875s ease-in-out infinite;animation-delay:var(--f,0s)}
+@keyframes gnist{0%,100%{transform:scale(.25) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
 .kule::after{content:"";position:absolute;inset:0;border-radius:50%;
   background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0 5%,transparent 13%),radial-gradient(circle at 66% 44%,rgba(255,255,255,.8) 0 3%,transparent 8%),radial-gradient(circle at 44% 72%,rgba(255,240,150,.85) 0 3%,transparent 9%),radial-gradient(circle at 76% 70%,rgba(201,166,255,.9) 0 3%,transparent 8%);
   animation:glint 1.9s ease-in-out infinite alternate}
@@ -75,6 +94,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes sveve{50%{transform:translateY(-10px)}}
 .gave.inn{animation:gaveinn .55s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes gaveinn{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.stral{position:absolute;inset:-85%;border-radius:50%;pointer-events:none;opacity:.9;transition:opacity .4s;
+  background:repeating-conic-gradient(rgba(255,244,190,.3) 0 9deg,transparent 9deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 12%,transparent 66%);mask-image:radial-gradient(circle,#000 12%,transparent 66%);animation:snurr 28s linear infinite}
+.gave.vekk .stral{opacity:0}
 .aura{position:absolute;inset:-40%;border-radius:50%;pointer-events:none;opacity:.75;transition:opacity .9s,transform .9s;
   background:radial-gradient(circle,rgba(255,244,170,.75),rgba(255,255,255,.3) 40%,transparent 68%)}
 .gave.rist .aura,.gave.apen .aura{opacity:1;transform:scale(1.35)}
@@ -119,8 +142,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes vekk{from{opacity:1;transform:none}to{opacity:0;transform:scale(2.4)}}
 #intro h1{font-size:clamp(29px,8.6vw,44px);font-weight:900;line-height:1.08;text-shadow:3px 3px 0 var(--mork),0 0 26px rgba(255,255,255,.35)}
 #intro p{margin-top:12px;font-size:clamp(17px,4.8vw,20px);font-weight:600;color:#ffe6f1}
-.trykk{display:inline-block;margin-top:22px;padding:16px 32px;border-radius:999px;font-weight:900;font-size:clamp(20px,5.6vw,23px);color:var(--mork);
-  background:var(--gul);border:3px solid var(--mork);box-shadow:0 6px 0 var(--mork),0 0 0 0 rgba(255,225,74,.8);animation:puls 1.3s infinite,dunk 1.3s ease-in-out infinite}
+.trykk{display:inline-block;position:relative;overflow:hidden;margin-top:22px;padding:16px 32px;border-radius:999px;font-weight:900;font-size:clamp(20px,5.6vw,23px);color:var(--mork);
+  background:linear-gradient(#fff08a,var(--gul) 55%,#ffcf2e);border:3px solid var(--mork);box-shadow:0 6px 0 var(--mork),0 0 0 0 rgba(255,225,74,.8);animation:puls 1.3s infinite,dunk 1.3s ease-in-out infinite}
+.trykk::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:skinn 2.6s ease-in-out infinite}
+@keyframes skinn{0%,50%{left:-70%}100%{left:140%}}
 @keyframes puls{70%{box-shadow:0 6px 0 var(--mork),0 0 0 20px rgba(255,225,74,0)}100%{box-shadow:0 6px 0 var(--mork),0 0 0 0 rgba(255,225,74,0)}}
 @keyframes dunk{50%{transform:scale(1.06) rotate(-1.5deg)}}
 .fra{margin-top:24px;font-size:clamp(18px,5vw,21px);font-weight:800;font-style:italic;color:#ffe6f1}
@@ -164,11 +189,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .krad{display:flex;justify-content:center;gap:2.4vw}
 .krad + .krad{margin-top:3.4vw;padding-left:12vw}
 .kt{--d:min(25vw,112px);display:flex;align-items:center;justify-content:center;width:var(--d);height:var(--d);border-radius:50%;
-  font-weight:900;font-size:calc(var(--d)*.54);color:#c2317f;
-  background:radial-gradient(circle at 50% 44%,var(--ci) 0 57%,var(--r) 59% 100%);
-  box-shadow:0 calc(var(--d)*.1) 0 var(--s),0 calc(var(--d)*.2) 20px rgba(61,10,63,.45),inset 0 3px 0 rgba(255,255,255,.75);
-  animation:bokst .5s cubic-bezier(.2,1.5,.4,1) both,hopp .46875s ease-in-out infinite alternate;
-  animation-delay:calc(var(--i)*60ms),calc(.5s + var(--i)*117ms)}
+  font-weight:900;font-size:calc(var(--d)*.54);color:#c2317f;text-shadow:0 2px 0 rgba(255,255,255,.9);
+  background:radial-gradient(ellipse 58% 30% at 50% 21%,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),radial-gradient(circle at 50% 44%,var(--ci) 0 57%,var(--r) 59% 100%);
+  box-shadow:0 calc(var(--d)*.1) 0 var(--s),0 calc(var(--d)*.2) 20px rgba(61,10,63,.45),0 0 26px rgba(255,255,255,.55),inset 0 3px 0 rgba(255,255,255,.75),inset 0 -5px 8px rgba(194,49,127,.18);
+  animation:bokst .5s cubic-bezier(.2,1.5,.4,1) both,hopp .46875s ease-in-out infinite alternate,tastned .3s ease-out both;
+  animation-delay:calc(var(--i)*60ms),calc(.5s + var(--i)*117ms),calc(.469s + var(--i)*117ms)}
+@keyframes tastned{0%,100%{translate:0 0;filter:none}35%{translate:0 9%;filter:brightness(1.18)}}
 .navn .o{font-size:clamp(40px,13vw,90px);white-space:nowrap;color:var(--gul);-webkit-text-stroke:2.5px var(--mork);paint-order:stroke fill;
   text-shadow:4px 4px 0 var(--rosa),7px 7px 0 var(--mork);animation:gullinn .55s .45s cubic-bezier(.2,1.25,.4,1) both}
 @keyframes gullinn{from{transform:scale(0) rotate(-8deg);opacity:0}}
@@ -179,6 +205,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes kbinn{from{transform:scale(3) rotate(-18deg);opacity:0}45%{opacity:1}}
 #kbv.ut,#mus.ut{opacity:0;animation:kbut .4s ease-in both}
 @keyframes kbut{from{opacity:1}to{opacity:0;transform:translateY(30vh) scale(.3) rotate(14deg)}}
+#kbsol{position:absolute;left:50%;top:50%;width:150vw;height:150vw;max-width:760px;max-height:760px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:repeating-conic-gradient(rgba(255,246,200,.34) 0 7.5deg,transparent 7.5deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,#000 8%,transparent 68%);mask-image:radial-gradient(circle,#000 8%,transparent 68%);animation:solsnurr 34s linear infinite}
+@keyframes solsnurr{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+#kbsol.on{opacity:1}
+#kbz{position:relative}
 #kbglod{position:absolute;inset:-34% -8%;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,236,150,.45) 45%,rgba(255,255,255,0))}
 #tast{position:relative;will-change:transform}
@@ -194,6 +226,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes musvrikk{from{transform:rotate(-12deg)}to{transform:rotate(-2deg) translateY(-5px)}}
 #mus svg,.gk-mus svg{display:block;width:100%;height:auto}
 
+#vei{position:absolute;left:0;right:0;top:calc(44% + min(66vw,300px)*.5);height:5px;border-radius:3px;opacity:0;transition:opacity .4s;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 30px,transparent 30px 58px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+#vei.on{opacity:.7}
 #bil{position:absolute;left:0;top:44%;width:min(66vw,300px);transform:translate3d(-130%,0,0);transform-origin:50% 90%;will-change:transform}
 #bil svg{width:100%;height:auto;display:block;position:relative}
 .skygge{position:absolute;left:8%;right:6%;bottom:-3%;height:9%;border-radius:50%;background:rgba(40,0,50,.45);filter:blur(5px)}
@@ -229,6 +265,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   background:repeating-conic-gradient(#ffe773 0 10deg,#ffd0e4 10deg 20deg);animation:snurr 36s linear infinite}
 @keyframes snurr{to{transform:rotate(360deg)}}
 .sol::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 70%)}
+.gk-bilde::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.75) 49%,transparent 60%) 130% 0/300% 100% no-repeat;animation:glans 4.2s ease-in-out infinite}
+@keyframes glans{0%,35%{background-position:130% 0}100%{background-position:-60% 0}}
 .gk-tast{position:relative;width:95%;margin:0 auto;transform:rotate(-3deg);filter:drop-shadow(0 8px 6px rgba(61,10,63,.3));animation:dupp 1.875s ease-in-out infinite}
 @keyframes dupp{50%{transform:rotate(-1.5deg) translateY(-5px)}}
 .gk-mus{position:absolute;right:5%;bottom:5px;width:14%;transform:rotate(-12deg);filter:drop-shadow(0 5px 5px rgba(61,10,63,.35));animation:musvrikk .9375s ease-in-out infinite alternate}
@@ -259,7 +298,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .knapp.to{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none}
 
 /* rolig modus: prefers-reduced-motion */
-.rolig .gave,.rolig .g3,.rolig .straale,.rolig .kule::before,.rolig .kule::after,.rolig .paere,.rolig .trykk,.rolig .sol::before,.rolig .gk-tast,.rolig .gk-mus,.rolig .spor::before,.rolig .prikk,.rolig .prikk svg{animation:none!important}
+.rolig .stj,.rolig .stral,.rolig #kbsol,.rolig .kuleglimt i,.rolig .trykk::after,.rolig .gk-bilde::after,.rolig .gave,.rolig .g3,.rolig .straale,.rolig .kule::before,.rolig .kule::after,.rolig .paere,.rolig .trykk,.rolig .sol::before,.rolig .gk-tast,.rolig .gk-mus,.rolig .spor::before,.rolig .prikk,.rolig .prikk svg{animation:none!important}
 .rolig #kort.on .gavekort,.rolig #kort.on h2{animation:tone .35s both!important}
 .rolig .ord .o,.rolig .ord .b,.rolig .kt,.rolig .chip,.rolig .tut,.rolig #kbv.inn,.rolig #mus.inn{animation:tone .35s both!important}
 .rolig .boom .o::before,.rolig .boom .o::after{display:none}
@@ -291,6 +330,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </svg>
 
 <div id="bak"></div>
+<div id="stjerner"><div class="stj"></div><div class="stj"></div><div class="stj"></div></div>
+<div id="gulv"></div>
 <div id="glod"></div>
 <div id="lys">
   <div class="straale" style="--c:rgba(255,255,255,.85);--a1:-38deg;--a2:22deg;--s:2.8s"></div>
@@ -299,13 +340,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div class="straale" style="--c:rgba(125,240,200,.8);--a1:44deg;--a2:-8deg;--s:3.9s"></div>
   <div class="kulesnor"></div><div class="kulehette"></div>
   <div class="kule" id="kule"></div>
+  <div class="kuleglimt"><i style="--x:-17px;--y:-19px;--d:34px"></i><i style="--x:24px;--y:-4px;--d:22px;--f:-.6s"></i><i style="--x:-6px;--y:22px;--d:20px;--f:-1.2s"></i></div>
 </div>
 <div id="lenke" aria-hidden="true"><svg viewBox="0 0 360 50" preserveAspectRatio="none"><path d="M0 6Q90 44 180 14Q270 44 360 6" fill="none" stroke="#3d0a3f" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
 
 <section id="intro" class="scene on" role="button" tabindex="0" aria-label="Trykk for å åpne gaven">
   <div class="til" id="til">Til deg 🎄</div>
   <div class="gave" id="gave">
-    <div class="aura"></div><div class="kjegle"></div>
+    <div class="stral"></div><div class="aura"></div><div class="kjegle"></div>
     <div class="g3">
       <div class="kasse"><i class="f ba"></i><i class="f ve"></i><i class="f ho"></i><i class="f fr"></i><i class="inni"></i></div>
       <div class="lokk3"><i class="l ba"></i><i class="l ve"></i><i class="l ho"></i><i class="l fr"></i><i class="lb"></i><i class="lt"></i>
@@ -325,8 +367,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 <section id="show" class="scene">
   <div id="ord" aria-live="polite"></div>
-  <div id="kb"><div id="kbv"><div id="kbglod"></div><div id="tast"></div></div></div>
+  <div id="kb"><div id="kbsol"></div><div id="kbz"><div id="kbv"><div id="kbglod"></div><div id="tast"></div></div></div></div>
   <div id="musw"><div id="mus"></div></div>
+  <div id="vei"></div>
   <div id="bil">
     <div class="skygge"></div>
     <svg viewBox="0 0 240 130" aria-hidden="true"><use href="#bilform"/></svg>
@@ -375,6 +418,12 @@ $('#til').textContent = navnRa ? 'Til ' + navnRa + ' 🎄' : 'Til deg 🎄';
 $('#hilsen').textContent = navnRa ? 'God jul, ' + navnRa + '! 🎄' : 'God jul! 🎄';
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const tilf = a => a[Math.random() * a.length | 0];
+const glatt = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+
+/* ---------- små stjerner i bakgrunnen: tre lag med box-shadow ---------- */
+document.querySelectorAll('.stj').forEach(lag => { const s = [];
+  for (let i = 0; i < 16; i++) s.push(`${rnd(100).toFixed(1)}vw ${rnd(100).toFixed(1)}vh 0 ${rnd(1.2).toFixed(1)}px rgba(255,255,255,${rnd(.4, .9).toFixed(2)})`);
+  lag.style.boxShadow = s.join(','); });
 
 /* ---------- tastaturet (tegnet etter bildene: rosa skrivemaskin-tastatur med runde taster i rosa, lilla og gult) ---------- */
 function lagTastatur() {
@@ -416,6 +465,7 @@ function lagTastatur() {
       '<rect x="' + x + '" y="' + (y + 3.4) + '" width="' + w + '" height="' + hh + '" rx="' + rx + '" fill="' + SIDE[f] + '"/>' +
       '<g class="kn"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="' + rx + '" fill="' + RAND[f] + '"/>' +
       '<rect class="inn" x="' + (x + i) + '" y="' + (y + i - .6) + '" width="' + (w - 2 * i) + '" height="' + (hh - 2 * i) + '" rx="' + (rx - i) + '" fill="' + INN[f] + '"/>' +
+      '<rect x="' + (x + i + 3) + '" y="' + (y + i + .4) + '" width="' + (w - 2 * i - 6) + '" height="2.4" rx="1.2" fill="#fff" opacity=".85"/>' +
       (t.lab ? '<text x="' + (x + w / 2) + '" y="' + (y + hh / 2 + fs * .34 - .4) + '" font-size="' + fs + '" font-weight="800" font-family="system-ui,sans-serif" text-anchor="middle" fill="#d0558a">' + esc(t.lab) + '</text>' : '') +
       '</g></g>';
   });
@@ -458,6 +508,7 @@ if (!MINDRE && (!STILLE || FX)) for (let i = 0; i < 34; i++) SNO.push({x: rnd(W)
 const FARGER = [['#ff4fa3', '#c2317f'], ['#ffe14a', '#d9b100'], ['#c9a6ff', '#9a6fe0'], ['#7df0c8', '#3fbf95'], ['#ffffff', '#f3c9dc'], ['#ffb3d1', '#e57fa3'], ['#ffb86b', '#d98a2f']];
 const TASTF = [['#ffe9f1', '#f79dbf'], ['#eadcfb', '#b995e8'], ['#fff0b3', '#f0c44f'], ['#fff6f9', '#f9b5cd']];
 const HJERTE = ['#ff4fa3', '#ff86b9', '#ffffff', '#ff2f6e'];
+const LYSPRIKK = ['#ffffff', '#ffe9a0', '#ffd3e4', '#e2ccff'];
 const AV = () => MINDRE || (STILLE && !FX) || SEN;
 // form: 0 papirbit, 1 rund tast, 2 serpentin, 3 eksosdott, 4 hjerte
 function bit(x, y, vx, vy, form = 0, f = .004, gr = .15) {
@@ -481,7 +532,13 @@ function fyrverkeri(x, y, c) { if (AV()) return; const f1 = c || tilf(FARGER)[0]
   for (let i = 0; i < 12; i++) { const a = rnd(6.28), v = rnd(.5, 2.4); glo({t: 'g', x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: '#fff', liv: 1, f: rnd(.008, .013), s: 1.4, blink: true}); }
   ring(x, y, f1, 3, 7); glimt(x, y, 34, '#fff'); }
 // raketten bruker `varig` sekunder opp, så den kan smelle akkurat på et taktslag
-function rakett(x, y, varig = .47, c) { if (AV()) return; glo({t: 'r', x0: x, x, y: H + 10, px: x, py: H + 10, ty: y, a: 0, varig, c: c || tilf(FARGER)[0]}); }
+function rakett(x, y, varig = .47, c, hj = false) { if (AV()) return; glo({t: 'r', x0: x, x, y: H + 10, px: x, py: H + 10, ty: y, a: 0, varig, hj, c: c || tilf(FARGER)[0]}); }
+// fyrverkeri som åpner seg som et hjerte
+function hjertefyr(x, y, st = 1, c = '#ff4fa3') { if (AV()) return; const n = 46;
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283, hx = 16 * Math.pow(Math.sin(a), 3), hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+    glo({t: 'g', x, y, px: x, py: y, vx: hx * .25 * st, vy: hy * .25 * st - .6, c: i % 4 ? c : '#fff', liv: 1, f: .012, s: 2.8}); }
+  for (let i = 0; i < 10; i++) { const a = rnd(6.28), v = rnd(.4, 1.8); glo({t: 'g', x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: '#ffe14a', liv: 1, f: rnd(.008, .013), s: 1.4, blink: true}); }
+  ring(x, y, '#fff', 3, 7); glimt(x, y, 34, '#fff'); }
 
 function tegn(dt) {
   const noe = K.length || L.length || straaler || SNO.length;
@@ -493,6 +550,9 @@ function tegn(dt) {
     if (s.y > H + 6) { s.y = -6; s.x = rnd(W); }
     g.globalAlpha = s.a; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.3); g.fill(); }
   g.globalCompositeOperation = 'lighter';
+  if (lysPaa && !MINDRE) { const t = performance.now() / 1000, da = sceneNaa === 'kort' ? .1 : .2;   // lysprikker fra speilkula
+    for (let i = 0; i < 18; i++) { const an = t * .34 + i * 1.7, x = W / 2 + Math.cos(an) * W * (.16 + .44 * ((i * 37 % 10) / 10)), y = H * (.14 + .8 * ((i * 53 % 17) / 17)) + Math.sin(an * 1.3 + i) * 26;
+      g.globalAlpha = da; g.fillStyle = LYSPRIKK[i % 4]; g.beginPath(); g.ellipse(x, y, 7 + (i % 4) * 2.5, 4.5 + (i % 4) * 1.6, an, 0, 6.3); g.fill(); } }
   if (straaler) { const s = straaler; s.liv -= dt / 1.05; s.rot += dt * .5;
     if (s.liv <= 0) straaler = null; else { const R = Math.max(W, H) * .95, a = Math.min(1, s.liv * 1.7) * .55, gr = g.createRadialGradient(s.x, s.y, 0, s.x, s.y, R * (1.1 - s.liv * .6));
       gr.addColorStop(0, `rgba(255,250,210,${a})`); gr.addColorStop(.5, `rgba(255,225,110,${a * .45})`); gr.addColorStop(1, 'rgba(255,79,163,0)');
@@ -506,7 +566,7 @@ function tegn(dt) {
     else if (p.t === 'r') { p.a += dt / p.varig; const e = 1 - Math.pow(1 - Math.min(1, p.a), 2); p.px = p.x; p.py = p.y; p.y = H + 10 - (H + 10 - p.ty) * e; p.x = p.x0 + Math.sin(p.a * 9) * 3;
       g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(p.px, p.py); g.lineTo(p.x, p.y); g.stroke();
       if (L.length < MAXL) L.push({t: 'g', x: p.x, y: p.y, px: p.x, py: p.y, vx: rnd(-.5, .5), vy: rnd(.4, 1.6), c: p.c, liv: .8, f: .05, s: 2});
-      if (p.a >= 1) { dod = true; fyrverkeri(p.x, p.ty, p.c); smell(); } }
+      if (p.a >= 1) { dod = true; if (p.hj) hjertefyr(p.x, p.ty, 1, p.c); else fyrverkeri(p.x, p.ty, p.c); smell(); } }
     else if (p.t === 'o') { p.r += p.vr * k; p.vr *= 1 - .05 * k; p.liv -= p.f * k; if (p.liv > 0) { g.globalAlpha = p.liv; g.strokeStyle = p.c; g.lineWidth = Math.max(.5, p.lw * p.liv); g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.3); g.stroke(); } dod = p.liv <= 0; }
     else { p.liv -= p.f * k; if (p.liv > 0) { const s = p.s * Math.sin(Math.PI * p.liv), x = p.x, y = p.y; g.globalAlpha = .95; g.fillStyle = p.c; g.beginPath(); g.moveTo(x, y - s); g.quadraticCurveTo(x, y, x + s, y); g.quadraticCurveTo(x, y, x, y + s); g.quadraticCurveTo(x, y, x - s, y); g.quadraticCurveTo(x, y, x, y - s); g.fill(); } dod = p.liv <= 0; }
     if (dod) L.splice(i, 1); }
@@ -526,6 +586,7 @@ function tegn(dt) {
   g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = 1; }
 
 /* ---------- lyd (laget i nettleseren, ingen lydfiler) ---------- */
+let rom = null, romB = null;
 let AC = null, master = null, mutet = false, stoy = null, UT = null, sfx = null, mus = null, pump = null, ekko = null, t0AC = 0, mKlokke = null, mBeat = 0;
 const B = 60 / 128, hz = m => 440 * Math.pow(2, (m - 69) / 12), SLUTT = 80;
 function lydStart() {
@@ -536,7 +597,11 @@ const lydGaar = () => AC && AC.state === 'running';
 function nyBuss(til) { const n = AC.createGain(); n.connect(til || master); return n; }
 function drep(n) { if (!n || !AC) return; const t = AC.currentTime; try { n.gain.cancelScheduledValues(t); n.gain.setValueAtTime(n.gain.value, t); n.gain.linearRampToValueAtTime(0, t + .12); } catch (e) {} setTimeout(() => { try { n.disconnect(); } catch (e) {} }, 400); }
 function nyeBusser() { drep(sfx); drep(mus); sfx = nyBuss(); mus = nyBuss(); pump = nyBuss(mus);
-  ekko = AC.createGain(); const d = AC.createDelay(1), fb = AC.createGain(), ut = AC.createGain(); d.delayTime.value = B * .75; fb.gain.value = .28; ut.gain.value = .3; ekko.connect(d); d.connect(fb); fb.connect(d); d.connect(ut); ut.connect(mus); }
+  ekko = AC.createGain(); const d = AC.createDelay(1), fb = AC.createGain(), ut = AC.createGain(); d.delayTime.value = B * .75; fb.gain.value = .28; ut.gain.value = .3; ekko.connect(d); d.connect(fb); fb.connect(d); d.connect(ut); ut.connect(mus);
+  rom = null; try { const cv = AC.createConvolver(), ru = AC.createGain(); cv.buffer = romBuf(); ru.gain.value = .55; rom = AC.createGain(); rom.connect(cv); cv.connect(ru); ru.connect(mus); } catch (e) { rom = null; } }
+// klang: et lite rom laget av støy som dør ut (ingen lydfil)
+function romBuf() { if (romB) return romB; const sr = AC.sampleRate, n = sr * 1.5 | 0, b = AC.createBuffer(2, n, sr);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); } return romB = b; }
 function stoyBuf() { if (stoy) return stoy; const b = AC.createBuffer(1, AC.sampleRate | 0, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return stoy = b; }
 function env(gn, t, a, top, ned) { gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(Math.max(.0002, top), t + a); gn.gain.exponentialRampToValueAtTime(.0001, t + a + ned); }
 function brus(t, type, fr, vol, ned, a = .002, Q = .7) { const s = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); s.buffer = stoyBuf(); s.loop = true; f.type = type; f.frequency.setValueAtTime(fr, t); f.Q.value = Q; env(gn, t, a, vol, ned); s.connect(f); f.connect(gn); gn.connect(UT); s.start(t); s.stop(t + a + ned + .05); return f; }
@@ -554,7 +619,9 @@ function stigning(t, varig, vol = .2) { const f = brus(t, 'bandpass', 350, vol, 
   const o = AC.createOscillator(), gn = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(880, t + varig); env(gn, t, varig, vol * .25, .06); o.connect(gn); gn.connect(UT); o.start(t); o.stop(t + varig + .1); }
 function svisj(t) { const f = brus(t, 'bandpass', 3200, .16, .3, .1, 1.2); f.frequency.exponentialRampToValueAtTime(400, t + .4); }
 function tone(t, fr, varig, type, vol, kutt) { const o = AC.createOscillator(), gn = AC.createGain(), f = AC.createBiquadFilter(); o.type = type; o.frequency.setValueAtTime(fr, t); f.type = 'lowpass'; f.frequency.value = kutt; env(gn, t, .006, vol, varig); o.connect(f); f.connect(gn); gn.connect(UT); o.start(t); o.stop(t + varig + .05); }
-function klokketone(t, m, vol, ned = .9) { [1, 2.76, 5.4].forEach((d, i) => { const o = AC.createOscillator(), gn = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(hz(m) * d, t); env(gn, t, .003, vol / (1 + i * 2.5), ned / (1 + i)); o.connect(gn); gn.connect(UT); o.start(t); o.stop(t + ned + .1); }); }
+function klokketone(t, m, vol, ned = .9) { [1, 2.76, 5.4].forEach((d, i) => { const o = AC.createOscillator(), gn = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(hz(m) * d, t); env(gn, t, .003, vol / (1 + i * 2.5), ned / (1 + i)); o.connect(gn); gn.connect(UT); if (rom && i === 0) gn.connect(rom); o.start(t); o.stop(t + ned + .1); }); }
+function tada(t, rot = 60, v = 1) { [0, 4, 7, 12, 16].forEach((d, i) => { tone(t, hz(rot + d), .8, 'sawtooth', .05 * v, 3000); tone(t, hz(rot + d) * 1.008, .8, 'sawtooth', .035 * v, 3000); }); tone(t, hz(rot - 24), .9, 'sine', .5 * v, 300); }
+function fyll(t, v = 1) { for (let j = 0; j < 8; j++) skarp(t + j * B / 4, (.08 + .03 * j) * v); spark(t, false, .7 * v); spark(t + B, false, .8 * v); spark(t + B * 1.5, false, .9 * v); }
 function stab(t, ak, v) { ak.forEach(m => { tone(t, hz(m), .17, 'sawtooth', .05 * v, 2800); tone(t, hz(m) * 1.007, .17, 'sawtooth', .036 * v, 2800); }); }
 function fanfare(t) { [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => tone(t + i * .065, hz(m), .22, 'square', .05, 4200)); [72, 76, 79].forEach(m => tone(t + .5, hz(m), .7, 'sawtooth', .05, 3200)); }
 function tut(t) { [0, B / 2].forEach(d => { tone(t + d, hz(72), .17, 'square', .09, 2200); tone(t + d, hz(76), .17, 'square', .07, 2200); }); }
@@ -574,11 +641,12 @@ const NOTER = []; (() => { let p = 16; MELJ.forEach(n => { NOTER.push({p, m: n[0
 const AKK = {C: [36, [64, 67, 72]], F: [41, [65, 69, 72]], D: [38, [66, 69, 72]], G: [43, [62, 67, 71]]};
 const TAKT = ['C', 'C', 'C', 'C', 'F', 'C', 'D', 'G', 'C', 'C', 'C', 'C', 'F', 'C', 'G', 'C'];
 function melodi(t, m, d, v) { const ned = Math.min(.55, d * B * .9);
-  [1, 1.006].forEach(dt => { const o = AC.createOscillator(), f = AC.createBiquadFilter(), gn = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(hz(m) * dt, t); f.type = 'lowpass'; f.frequency.value = 3600; env(gn, t, .005, .055 * v, ned); o.connect(f); f.connect(gn); gn.connect(pump); gn.connect(ekko); o.start(t); o.stop(t + ned + .1); });
+  [1, 1.006].forEach(dt => { const o = AC.createOscillator(), f = AC.createBiquadFilter(), gn = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(hz(m) * dt, t); f.type = 'lowpass'; f.frequency.value = 3600; env(gn, t, .005, .055 * v, ned); o.connect(f); f.connect(gn); gn.connect(pump); gn.connect(ekko); if (rom) gn.connect(rom); o.start(t); o.stop(t + ned + .1); });
   UT = mus; klokketone(t, m + 12, .07 * v, .6); }
 function spill(k) {
   const t = t0AC + k * B, v = k >= SLUTT - 4 ? .35 + .65 * (SLUTT - k) / 4 : 1, i = k % 4;
-  const ak = AKK[k < 12 ? 'C' : k < 16 ? 'G' : TAKT[Math.floor((k - 16) / 4) % 16]], rot = ak[0];
+  const LOFT = k >= 48 ? 2 : 0;   // siste runde: hele sangen løftes en tone, og det kommer flere lag
+  const ak0 = AKK[k < 12 ? 'C' : k < 16 ? 'G' : TAKT[Math.floor((k - 16) / 4) % 16]], ak = [ak0[0] + LOFT, ak0[1].map(m => m + LOFT)], rot = ak[0];
   if (k >= 12 && k < 16) {   // oppbygging før gaven vises: ingen stortromme, trommevirvel som stiger
     UT = mus; if (k === 12) { ak[1].forEach(m => tone(t, hz(m), B * 3.6, 'sawtooth', .04, 1400)); stigning(t, B * 4, .17); }
     const n = k < 14 ? 2 : 4; for (let j = 0; j < n; j++) { skarp(t + j * B / n, .07 + .2 * ((k - 12) + j / n) / 4); bjelle(t + j * B / n, .05); } return; }
@@ -588,12 +656,16 @@ function spill(k) {
   pump.gain.setValueAtTime(.5, t); pump.gain.linearRampToValueAtTime(1, t + B * .6);
   UT = pump; tone(t + B / 2, hz(rot + 12), .2, 'sawtooth', .16 * v, 650); tone(t + B / 2, hz(rot + 24), .18, 'square', .04 * v, 900);
   if (i === 0) { stab(t, ak[1], v); stab(t + B * .75, ak[1], v); } else if (i === 1 || i === 2) stab(t + B * .5, ak[1], v);
-  for (const n of NOTER) if (n.p >= k && n.p < k + 1) melodi(t0AC + n.p * B, n.m, n.d, v); }
+  if (k === 46) { UT = mus; fyll(t); stigning(t, B * 2, .15); }
+  if (LOFT) { UT = pump; tone(t, hz(rot + 12), .16, 'sawtooth', .13 * v, 600);   // rullende bass og glitrende arpeggio
+    UT = mus; hat(t + B / 4, .04 * v); hat(t + B * .75, .05 * v);
+    for (let j = 0; j < 4; j++) tone(t + j * B / 4, hz(ak[1][(k * 4 + j) % 3] + 12 + (j === 3 ? 12 : 0)), .11, 'triangle', .035 * v, 7000); }
+  for (const n of NOTER) if (n.p >= k && n.p < k + 1) melodi(t0AC + n.p * B, n.m + LOFT, n.d, v); }
 function musikk(fra) { stoppMusikk(); if (!AC) return; mBeat = Math.max(8, Math.ceil(fra / B - .001)); mKlokke = setInterval(planlegg, 25); }
 function stoppMusikk() { clearInterval(mKlokke); mKlokke = null; }
 function planlegg() { if (!lydGaar()) return;
   while (t0AC + mBeat * B < AC.currentTime + .2) {
-    if (mBeat >= SLUTT) { UT = mus; const t = t0AC + SLUTT * B; [72, 76, 79, 84, 88].forEach((m, i) => klokketone(t + i * .07, m, .09, 1.4)); krasj(t, .5); stoppMusikk(); return; }
+    if (mBeat >= SLUTT) { UT = mus; const t = t0AC + SLUTT * B; [74, 78, 81, 86, 90].forEach((m, i) => klokketone(t + i * .07, m, .09, 1.6)); tada(t + .3, 62, .7); krasj(t, .5); stoppMusikk(); return; }
     if (t0AC + mBeat * B > AC.currentTime - .05) spill(mBeat); mBeat++; } }
 function sfxPlan(fra) { const S = (b, f) => { if (b * B >= fra - .02) { UT = sfx; f(t0AC + b * B); } };
   S(0, t => { pling(t); stigning(t, B * 2, .2); });
@@ -601,12 +673,16 @@ function sfxPlan(fra) { const S = (b, f) => { if (b * B >= fra - .02) { UT = sfx
   S(3, t => stigning(t, B, .16));
   [48, 52, 55, 60].forEach((m, i) => S(4 + i, t => { spark(t, true); tasteklikk(t, 1); tone(t, hz(m), .34, 'sawtooth', .13, 900 + i * 300); tone(t, hz(m + 7), .34, 'sawtooth', .09, 900 + i * 300); }));
   S(7, t => klokketone(t + .05, 96, .16, 1.2));
-  S(8, fanfare); S(16, t => { spark(t, true); glitter(t + .1); });
+  S(8, fanfare);
+  [72, 76, 79, 84, 88, 91].forEach((m, i) => S(9 + i * .25, t => { tasteklikk(t, .7); klokketone(t, m, .1, .5); }));   // G-O-D-J-U-L tastes inn
+  S(16, t => { spark(t, true); glitter(t + .1); tada(t); glitter(t + B); });
+  S(17.5, t => svisj(t)); S(19.4, t => svisj(t));
   for (let b = 16.5; b < 20; b += .5) S(b, t => tasteklikk(t, .22));
   S(20, t => { svisj(t - .1); museklikk(t + B * .9); museklikk(t + B * 1.4); });
   S(21, t => plingKort(t, 88));
   S(24, t => svisj(t)); S(27, tut); S(28, t => plingKort(t, 84));
-  S(30, t => { [67, 72, 76, 79, 84].forEach((m, i) => tone(t + i * .06, hz(m), .25, 'square', .05, 4200)); krasj(t, .6); }); }
+  S(30, t => { [67, 72, 76, 79, 84].forEach((m, i) => tone(t + i * .06, hz(m), .25, 'square', .05, 4200)); krasj(t, .6); });
+  S(31, t => { stigning(t, B, .16); glitter(t); }); }
 function lydKnapp() { mutet = !mutet; $('#lyd').textContent = mutet ? '🔇' : '🔊'; $('#lyd2').textContent = mutet ? '🔇 Lyden er av' : '🔊 Lyden er på'; $('#lyd2').setAttribute('aria-pressed', String(!mutet));
   if (!AC && !mutet) lydStart(); if (master) master.gain.setValueAtTime(mutet ? 0 : .8, AC.currentTime); }
 $('#lyd').onclick = lydKnapp; $('#lyd2').onclick = lydKnapp;
@@ -617,7 +693,15 @@ let sceneNaa = 'intro', showOn = false, klokkeGaar = false, frys = false, st = 0
 const gave = $('#gave'), bilEl = $('#bil'), hjul = [...document.querySelectorAll('.hjul')], ordEl = $('#ord'), glodEl = $('#glod'), kuleEl = $('#kule'), lysEl = $('#lys'), kbv = $('#kbv'), tastEl = $('#tast'), musEl = $('#mus');
 function scene(id) { sceneNaa = id; ['intro', 'show', 'kort'].forEach(s => $('#' + s).classList.toggle('on', s === id));
   $('#hopp').style.display = id === 'show' ? 'block' : 'none'; $('#lyd').style.display = id === 'show' ? 'block' : 'none'; }
-function lys(kl) { lysEl.className = kl; lysPaa = kl !== ''; }
+const gulvEl = $('#gulv'), kbz = $('#kbz'), kbsol = $('#kbsol'), veiEl = $('#vei');
+let kbW = 0, sistKam = '';
+function lys(kl) { lysEl.className = kl; gulvEl.className = kl; lysPaa = kl !== ''; }
+// kamera: zoomer inn på de runde tastene og sveiper fra de gule A-S-D-F bort til talltastene
+function kamera() { const b = st / B; let z = 0, f = .5;
+  if (!MINDRE && kbW && b > 17.5 && b < 20) { z = glatt((b - 17.5) / .6) * (1 - glatt((b - 19.4) / .6)); f = .5 + (.2 + .64 * glatt((b - 18) / 1.4) - .5) * z; }
+  const s = 1 + 1.25 * z, n = s.toFixed(3) + f.toFixed(3); if (n === sistKam) return; sistKam = n;
+  tastEl.style.willChange = z ? 'auto' : ''; if (z) tastEl.style.transform = '';
+  kbz.style.transform = z ? `translateX(${((.5 - f) * kbW * s).toFixed(1)}px) scale(${s.toFixed(3)})` : ''; }
 function blitz(farge = '#fff', a = .7) { if (MINDRE || SEN || STILLE) return; const b = $('#blitz'); b.style.background = farge; b.style.setProperty('--a', a); b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
 function rist() { if (MINDRE || SEN) return; const s = $('#show'); s.classList.remove('rist'); void s.offsetWidth; s.classList.add('rist'); }
 function vibrer(m) { if (SEN) return; try { navigator.vibrate && navigator.vibrate(m); } catch (e) {} }
@@ -653,6 +737,7 @@ function bygg() { const c = [], pa = (b, f) => c.push({t: b * B, f});
     lys('on'); blitz('#fff', .75); vibrer([30, 50, 30]); regn(110);
     serpentiner(-10, H * .7, 6, -1.0); serpentiner(W + 10, H * .7, 6, -2.14); konfetti(W / 2, H + 10, 70, 22, .9); rakett(W * .5, H * .2, B); });
   pa(9, () => { rakett(W * .2, H * .3, B); rakett(W * .82, H * .24, B * 1.5); });
+  for (let i = 0; i < 6; i++) pa(9 + i * .25, () => { const e = ordEl.querySelectorAll('.kt')[i]; if (!e) return; const m = midt(e); ring(m.x, m.y, '#fff', 4, 6); glimt(m.x - m.w * .3, m.y - m.h * .34, 22, '#fff'); konfetti(m.x, m.y, 7, 9, 6.28, -Math.PI / 2, 4); vibrer(12); });
   pa(10, () => { konfetti(-10, H * .5, 40, 16, .9, -.7); konfetti(W + 10, H * .5, 40, 16, .9, -2.44); rakett(W * .6, H * .14, B); });
   pa(11, () => konfetti(W / 2, H * .4, 40, 12, 6.28, -Math.PI / 2, 4));
   pa(12, () => { bortOrd(); lys('on dempet'); ord(`<span class="o">${ordvis('Du får et\u00a0…')}</span>`, 'liten', 36); });
@@ -661,7 +746,8 @@ function bygg() { const c = [], pa = (b, f) => c.push({t: b * B, f});
   pa(15, () => { glimtRundt(W / 2, H * .45, W * .35, 6); rakett(W * .22, H * .2, B); rakett(W * .78, H * .2, B); });
   pa(15.5, () => glimtRundt(W / 2, H * .45, W * .3, 8));
   pa(16, () => { bortOrd(); tilpass(ord(`<span class="o"><span class="rl r1">${bokst('ROSA')}</span><span class="rl">${bokst('TASTATUR!', null, 4)}</span></span>`, 'neon', 24).firstChild, .9);
-    kbv.className = 'inn'; lys('on'); blitz('#ffd0e8', .8); rist(); vibrer(60); ring(W / 2, H * .53, '#ff4fa3', 7, 20); ring(W / 2, H * .53, '#ffe14a', 4, 13);
+    kbv.className = 'inn'; kbsol.className = 'on'; kbW = $('#kb').offsetWidth; lys('on'); blitz('#ffd0e8', .8); rist(); vibrer([60, 40, 90]); ring(W / 2, H * .53, '#ff4fa3', 7, 20); ring(W / 2, H * .53, '#ffe14a', 4, 13); ring(W / 2, H * .53, '#fff', 9, 27);
+    if (!AV()) straaler = {x: W / 2, y: H * .53, liv: 1, rot: rnd(6)}; regn(70); rakett(W * .5, H * .3, B * 2, '#ff4fa3', true);
     konfetti(-10, H * .5, 60, 19, .9, -.7); konfetti(W + 10, H * .5, 60, 19, .9, -2.44); serpentiner(-10, H * .6, 4, -.9); serpentiner(W + 10, H * .6, 4, -2.24);
     rakett(W * .5, H * .1, B); });
   pa(17, () => { rakett(W * .15, H * .14, B); rakett(W * .85, H * .12, B); glimtRundt(W / 2, H * .53, W * .45, 8); });
@@ -671,17 +757,20 @@ function bygg() { const c = [], pa = (b, f) => c.push({t: b * B, f});
   pa(21, () => { const m = midt(musEl); ring(m.x, m.y, '#fff', 4, 7); ring(m.x, m.y, '#ffe14a', 3, 5); glimtRundt(m.x, m.y, m.w, 7); konfetti(m.x, m.y, 26, 10, 6.28, -Math.PI / 2, 4); });
   pa(22, () => { rakett(W * .3, H * .14, B); konfetti(-10, H * .5, 30, 15, .9, -.7); konfetti(W + 10, H * .5, 30, 15, .9, -2.44); });
   pa(23, () => rakett(W * .72, H * .12, B));
-  pa(24, () => { bortOrd(); $('#info').innerHTML = ''; kbv.className = 'ut'; musEl.className = 'ut';
+  pa(24, () => { bortOrd(); $('#info').innerHTML = ''; kbv.className = 'ut'; musEl.className = 'ut'; kbsol.className = ''; veiEl.className = 'on';
     tilpass(ord(`<span class="o">${bokst('PÅ VEI!', ['#ffe14a', '#ffffff', '#ffe14a', '#ff8fc4', '#ffffff', '#c9a6ff', '#ffe14a'])}</span>`, 'hurra', 26).firstChild);
     blitz('#fff3b0', .5); bilW = bilEl.offsetWidth; bilY = bilEl.offsetTop; konfetti(W / 2, H * .3, 50, 14); });
   [27, 27.5].forEach((b, i) => pa(b, () => { const x = (W - bilW) / 2 + bilW * .97, y = bilY + bilW * .36; ring(x, y, '#ffe14a', 3, 6); vibrer(20);
     if (i === 0) { const t = document.createElement('div'); t.className = 'tut'; t.textContent = 'TUT! TUT!'; $('#show').appendChild(t); } }));
   pa(28, () => { chip('🎁 Kommer snart!', 'gul'); glimtRundt(W / 2, H * .8, W * .4, 6); rakett(W * .25, H * .12, B); });
   pa(29, () => { document.querySelectorAll('.tut').forEach(t => t.remove()); for (let i = 0; i < 9; i++) puff((W - bilW) / 2 + bilW * .04, bilY + bilW * .4, 1.8); rakett(W * .75, H * .1, B); });
-  pa(30, () => { konfetti(W / 2, H * .36, 80, 15); konfetti(W / 2, -10, 40, 6, 3, Math.PI / 2, 4); ring(W / 2, H * .34, '#ffe14a', 5, 15); });
-  pa(31, () => { rakett(W * .2, H * .16, B); rakett(W * .8, H * .2, B); });
-  pa(32, () => { blitz('#fff', .45); visKort(); });
-  return c; }
+  // finale: hjertefyrverkeri i takt før kortet faller ned
+  pa(30, () => { konfetti(W / 2, H * .36, 80, 15); konfetti(W / 2, -10, 40, 6, 3, Math.PI / 2, 4); ring(W / 2, H * .34, '#ffe14a', 5, 15); rakett(W * .5, H * .3, B, '#ff4fa3', true); });
+  pa(30.5, () => { rakett(W * .22, H * .2, B, '#ffe14a', true); serpentiner(-10, H * .7, 5, -1.0); });
+  pa(31, () => { veiEl.className = ''; rakett(W * .78, H * .18, B, '#c9a6ff', true); rakett(W * .5, H * .12, B); serpentiner(W + 10, H * .7, 5, -2.14); });
+  pa(31.5, () => { rakett(W * .3, H * .4, B * .5, '#ffffff', true); rakett(W * .7, H * .42, B * .5, '#ff86b9', true); });
+  pa(32, () => { blitz('#fff', .6); visKort(); });
+  return c.sort((a, b) => a.t - b.t); }
 
 function bilTegn() { const b = st / B;
   if (b < 24.3 || b > 31.4 || !bilW) { if (!bilUte) { bilEl.style.transform = 'translate3d(-130%,0,0)'; bilUte = true; } return; }
@@ -691,6 +780,7 @@ function bilTegn() { const b = st / B;
     for (const h of [27, 27.5]) if (b >= h) { const e = Math.exp(-(b - h) * 7); sc += .07 * e; tilt += Math.sin((b - h) * 42) * 2.2 * e; } }
   else { const p = (b - 29) / 2.4; x = mid + (til - mid) * p * p * p; tilt = -7 * Math.exp(-p * 5) * Math.min(1, p * 14); y = -Math.abs(Math.sin(b * Math.PI * 3)) * 4; }   // gir gass: steiler litt
   bilEl.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${tilt.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+  if (kjorer) veiEl.style.backgroundPosition = (-x * 1.4).toFixed(0) + 'px 0';
   const grader = (x / (bilW * 16 / 240) * 57.3).toFixed(0); hjul[0].style.transform = hjul[1].style.transform = `rotate(${grader}deg)`;
   const n = performance.now(); if (kjorer && n - sistPuff > 70) { sistPuff = n; puff(x + bilW * .03, bilY + bilW * .4); } }
 // tastene spiller med: en bølge over tastaturet i takt, og de gule blinker på hvert slag
@@ -702,14 +792,14 @@ function klokke() { const n = performance.now(); let dt = (n - kSist) / 1000; kS
   if (lydGaar()) { if (AC.currentTime !== acSist) { acSist = AC.currentTime; acEndret = n; }   // følg lydklokka mykt, men bare mens den faktisk går
     if (n - acEndret < 300) { const lat = Math.min(.25, AC.outputLatency || AC.baseLatency || 0), e = AC.currentTime - t0AC - lat - st; st += Math.abs(e) > .3 ? e : e * .08; } }
   if (showOn) while (ci < cues.length && cues[ci].t <= st) { const c = cues[ci++]; SEN = st - c.t > .6; try { c.f(); } catch (e) { console.error('FEIL: steg ' + ci + ': ' + e.message); } SEN = false; if (!showOn) break; }
-  if (sceneNaa === 'show') { bilTegn(); tastShow(); }
+  if (sceneNaa === 'show') { bilTegn(); tastShow(); kamera(); }
   if (frys) { klokkeGaar = false; return; }
   if (st > (SLUTT + 1) * B) klokkeGaar = false; }
 function puls() { const b = st / B; let p = 0;
   if (klokkeGaar && b >= 8 && b < SLUTT && !(b >= 12 && b < 16)) p = Math.exp(-(b - Math.floor(b)) * 4.5);
   if (MINDRE || STILLE) p = 0; const a = Math.round(p * 50); if (a === sistPuls) return; sistPuls = a;
   glodEl.style.opacity = (lysPaa ? .2 : 0) + p * .5; kuleEl.style.transform = `scale(${(1 + p * .09).toFixed(3)})`;
-  if (sceneNaa === 'show') { ordEl.style.transform = `scale(${(1 + p * .03).toFixed(3)})`; tastEl.style.transform = `scale(${(1 + p * .04).toFixed(3)})`; } else ordEl.style.transform = ''; }
+  if (sceneNaa === 'show') { ordEl.style.transform = `scale(${(1 + p * .03).toFixed(3)})`; if (b <= 17.5 || b >= 20) tastEl.style.transform = `scale(${(1 + p * .04).toFixed(3)})`; } else ordEl.style.transform = ''; }
 let idleA = 0, idleB = 0, idleC = 0;
 function idle(dt) { if (MINDRE || STILLE) return; idleA += dt; idleB += dt; idleC += dt;
   if (sceneNaa === 'kort') { if (idleA > .4 && K.length < 24) { idleA = 0; const u = Math.random(); bit(rnd(W), -12, rnd(-.4, .4), rnd(.4, 1), u < .4 ? 1 : u < .7 ? 4 : 0, .0018, .035); }
@@ -723,13 +813,14 @@ requestAnimationFrame(loop); setInterval(klokke, 100);   // reserve hvis nettles
 function kjorShow(fra = 0) {
   lydStart(); stoppMusikk();
   ordEl.innerHTML = ''; $('#info').innerHTML = ''; document.querySelectorAll('.tut').forEach(t => t.remove()); bilEl.style.transform = 'translate3d(-130%,0,0)'; bilUte = true; bilW = 0;
-  kbv.className = ''; musEl.className = ''; sistSteg = -1;
+  kbv.className = ''; musEl.className = ''; kbsol.className = ''; veiEl.className = ''; kbz.style.transform = ''; sistKam = ''; sistSteg = -1;
   $('#intro').classList.remove('gaar'); gave.className = 'gave'; lys(''); K = []; L = []; straaler = null;
   cues = bygg(); ci = 0; st = fra; kSist = performance.now(); acSist = -1; showOn = true; klokkeGaar = true;
   if (AC) { try { nyeBusser(); t0AC = AC.currentTime + .08 - fra; sfxPlan(fra); musikk(fra); } catch (e) { console.error('FEIL: lyd ' + e.message); } } }
 function visKort() {
   showOn = false; scene('kort'); scrollTo(0, 0); lys('on dempet');
-  if (!AV()) { regn(80); setTimeout(() => rakett(W * .24, H * .2, .5), 250); setTimeout(() => rakett(W * .76, H * .16, .5), 700); setTimeout(() => konfetti(W / 2, H * .3, 50, 12), 1000); setTimeout(() => bolge(GKB), 1300); }
+  if (!AV()) { regn(80); setTimeout(() => rakett(W * .24, H * .2, .5, '#ff4fa3', true), 250); setTimeout(() => rakett(W * .76, H * .16, .5, '#ffe14a', true), 700); setTimeout(() => konfetti(W / 2, H * .3, 50, 12), 1000); setTimeout(() => bolge(GKB), 1300);
+    setTimeout(() => { if (sceneNaa === 'kort') { serpentiner(-10, H * .8, 5, -1.0); serpentiner(W + 10, H * .8, 5, -2.14); } }, 1500); }
   if (lydGaar() && sfx && !SEN) { UT = sfx; const t = AC.currentTime + .03; krasj(t, .5); pling(t); svisj(t + .15); }
   vibrer(30); }
 function start() { if (showOn || sceneNaa !== 'intro') return; kjorShow(0); }
